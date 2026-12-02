@@ -7,7 +7,7 @@ import { SITE_NAME } from "@/lib/seo";
 export const Route = createFileRoute("/schools/$kind/$name")({
   component: SchoolPage,
   head: ({ params }) => {
-    const label = params.kind === "uni" ? "大学" : "高校";
+    const label = params.kind === "uni" ? "大学" : params.kind === "rs" ? "ラグビースクール" : "高校";
     const title = `${decodeURIComponent(params.name)}｜${label}出身選手｜${SITE_NAME}`;
     return {
       meta: [
@@ -22,8 +22,8 @@ function SchoolPage() {
   const { kind, name } = Route.useParams();
   const { players, countBySlug } = useCatalog();
   const schoolName = decodeURIComponent(name);
-  const schoolKind = kind === "uni" ? "uni" : "hs";
-  const label = schoolKind === "uni" ? "大学" : "高校";
+  const schoolKind = kind === "uni" ? "uni" : kind === "rs" ? "rs" : "hs";
+  const label = schoolKind === "uni" ? "大学" : schoolKind === "rs" ? "ラグビースクール" : "高校";
   const list = playersBySchool(players, schoolKind, schoolName);
 
   return (
