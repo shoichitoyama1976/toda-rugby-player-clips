@@ -1121,3 +1121,19 @@ export function playerCareer(player: Player): {
 export function playerBySlug(slug: string): Player | undefined {
   return PLAYER_BY_SLUG[slug];
 }
+
+export function playersBySchool(
+  players: Player[],
+  kind: "hs" | "uni",
+  name: string,
+): Player[] {
+  const target = name.trim();
+  if (!target) return [];
+  return players
+    .filter((p) => {
+      const career = playerCareer(p);
+      const value = kind === "hs" ? career.highSchool : career.university;
+      return value === target;
+    })
+    .sort(comparePlayers);
+}
