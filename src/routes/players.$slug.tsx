@@ -34,7 +34,7 @@ export const Route = createFileRoute("/players/$slug")({
 
 function PlayerPage() {
   const { slug } = Route.useParams();
-  const { articles, players, origin, notices } = useCatalog();
+  const { articles, players, origin, notices, teams } = useCatalog();
   const player = findPlayer(players, slug);
   if (player && player.slug !== slug) {
     return <Navigate to="/players/$slug" params={{ slug: player.slug }} replace />;
@@ -196,11 +196,11 @@ function PlayerPage() {
                     {lines.length > 1 ? (
                       <span className="flex flex-col gap-1">
                         {lines.map((line) => (
-                          <span key={line}>{line}</span>
+                          <CareerLine key={line} line={line} teams={teams} />
                         ))}
                       </span>
                     ) : (
-                      fact.value
+                      <CareerLine line={fact.value} teams={teams} />
                     )}
                   </dd>
                 </div>
@@ -249,6 +249,43 @@ function careerLines(value: string): string[] {
     .split(/\n+|、/)
     .map((part) => part.trim())
     .filter(Boolean);
+}
+
+function stripYears(name: string): string {
+  return name.replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").trim();
+}
+
+function findTeamForCareer(teams: readonly { official?: string; short?: string; team?: string; aliases?: string[]; logo?: string }[], raw: string) {
+  const cleaned = stripYears(raw);
+  if (!cleaned) return undefined;
+  // Prefer exact match on cleaned name
+  const exact = teams.find((t) =>
+    [t.official, t.short, t.team, ...(t.aliases ?? [])].some((n) => n && n === cleaned),
+  );
+  if (exact) return exact;
+  // Fallback: cleaned name starts with or contains official/short name
+  return teams.find((t) => {
+    const names = [t.official, t.short, t.team, ...(t.aliases ?? [])].filter(Boolean) as string[];
+    return names.some((n) => cleaned.startsWith(n) || cleaned.includes(n));
+  });
+}
+
+function CareerLine({
+  line,
+  teams,
+}: {
+  line: string;
+  teams: readonly { official?: string; short?: string; team?: string; aliases?: string[]; logo?: string }[];
+}) {
+  const hit = findTeamForCareer(teams, line);
+  const logo = hit?.logo;
+  if (!logo) return <span>{line}</span>;
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <img src={logo} alt="" className="size-5 shrink-0 rounded-sm object-contain" />
+      <span>{line}</span>
+    </span>
+  );
 }
 
 function ProfileLink({ href, label }: { href: string; label: string }) {
