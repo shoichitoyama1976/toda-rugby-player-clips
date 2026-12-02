@@ -26,6 +26,7 @@ import { Route as MatchesIndexRouteImport } from './routes/matches.index'
 import { Route as MatchesIdRouteImport } from './routes/matches.$id'
 import { Route as PlayersIndexRouteImport } from './routes/players.index'
 import { Route as PlayersSlugRouteImport } from './routes/players.$slug'
+import { Route as SchoolsKindNameRouteImport } from './routes/schools.$kind.$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -112,6 +113,11 @@ const PlayersSlugRoute = PlayersSlugRouteImport.update({
   path: '/players/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SchoolsKindNameRoute = SchoolsKindNameRouteImport.update({
+  id: '/schools/$kind/$name',
+  path: '/schools/$kind/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/articles/': typeof ArticlesIndexRoute
   '/matches/': typeof MatchesIndexRoute
   '/players/': typeof PlayersIndexRoute
+  '/schools/$kind/$name': typeof SchoolsKindNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesIndexRoute
   '/matches': typeof MatchesIndexRoute
   '/players': typeof PlayersIndexRoute
+  '/schools/$kind/$name': typeof SchoolsKindNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -170,6 +178,7 @@ export interface FileRoutesById {
   '/articles/': typeof ArticlesIndexRoute
   '/matches/': typeof MatchesIndexRoute
   '/players/': typeof PlayersIndexRoute
+  '/schools/$kind/$name': typeof SchoolsKindNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -191,6 +200,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/matches/'
     | '/players/'
+    | '/schools/$kind/$name'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/matches'
     | '/players'
+    | '/schools/$kind/$name'
   id:
     | '__root__'
     | '/'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/matches/'
     | '/players/'
+    | '/schools/$kind/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -249,6 +261,7 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   MatchesIndexRoute: typeof MatchesIndexRoute
   PlayersIndexRoute: typeof PlayersIndexRoute
+  SchoolsKindNameRoute: typeof SchoolsKindNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -372,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlayersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/schools/$kind/$name': {
+      id: '/schools/$kind/$name'
+      path: '/schools/$kind/$name'
+      fullPath: '/schools/$kind/$name'
+      preLoaderRoute: typeof SchoolsKindNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -393,6 +413,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   MatchesIndexRoute: MatchesIndexRoute,
   PlayersIndexRoute: PlayersIndexRoute,
+  SchoolsKindNameRoute: SchoolsKindNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
