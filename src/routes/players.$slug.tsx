@@ -186,7 +186,7 @@ function PlayerPage() {
           <dl>
             {facts.map((fact) => {
               const lines = fact.label === "経歴" ? careerLines(fact.value) : [fact.value];
-              const schoolKind = fact.label === "高校" ? "hs" : fact.label === "大学" ? "uni" : null;
+              const schoolKind = fact.label === "ラグビースクール" ? "rs" : fact.label === "高校" ? "hs" : fact.label === "大学" ? "uni" : null;
               return (
                 <div
                   key={fact.label}
