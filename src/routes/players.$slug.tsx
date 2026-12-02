@@ -58,6 +58,9 @@ function PlayerPage() {
   const handle = player.xUrl ? xHandle(player.xUrl) : undefined;
   const ig = player.instagramUrl ? instagramHandle(player.instagramUrl) : undefined;
   const note = player.noteUrl ? noteHandle(player.noteUrl) : undefined;
+  const gettyUrl = player.slug === "hayden-cripps"
+    ? "https://www.gettyimages.com/photos/hayden-cripps"
+    : undefined;
   const personLd = playerJsonLd(origin, player, clips);
   const notice = notices.find((item) => item.playerSlug === player.slug);
 
@@ -138,7 +141,7 @@ function PlayerPage() {
           </dl>
         ) : null}
 
-        {player.profileUrl || player.xUrl || player.instagramUrl || player.noteUrl ? (
+        {player.profileUrl || player.xUrl || player.instagramUrl || player.noteUrl || gettyUrl ? (
           <div className="mt-6 flex flex-wrap gap-2">
             {player.profileUrl ? (
               <ProfileLink href={player.profileUrl} label="公式プロフィール" />
@@ -159,6 +162,11 @@ function PlayerPage() {
               <SocialLink href={player.noteUrl} label={note ? `note ${note}` : "note"}>
                 <NoteLogo />
                 <span>note</span>
+              </SocialLink>
+            ) : null}
+            {gettyUrl ? (
+              <SocialLink href={gettyUrl} label="Getty Images">
+                <span>Getty</span>
               </SocialLink>
             ) : null}
           </div>
