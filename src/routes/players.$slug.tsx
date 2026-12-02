@@ -186,6 +186,7 @@ function PlayerPage() {
           <dl>
             {facts.map((fact) => {
               const lines = fact.label === "経歴" ? careerLines(fact.value) : [fact.value];
+              const schoolKind = fact.label === "高校" ? "hs" : fact.label === "大学" ? "uni" : null;
               return (
                 <div
                   key={fact.label}
@@ -193,7 +194,15 @@ function PlayerPage() {
                 >
                   <dt className="text-[11px] tracking-[0.14em] text-muted-foreground">{fact.label}</dt>
                   <dd className="mt-1 text-sm leading-relaxed sm:mt-0">
-                    {lines.length > 1 ? (
+                    {schoolKind ? (
+                      <Link
+                        to="/schools/$kind/$name"
+                        params={{ kind: schoolKind, name: encodeURIComponent(fact.value) }}
+                        className="text-accent hover:underline"
+                      >
+                        {fact.value}
+                      </Link>
+                    ) : lines.length > 1 ? (
                       <span className="flex flex-col gap-1">
                         {lines.map((line) => (
                           <CareerLine key={line} line={line} teams={teams} />
