@@ -1124,7 +1124,7 @@ export function playerBySlug(slug: string): Player | undefined {
 
 export function playersBySchool(
   players: Player[],
-  kind: "hs" | "uni",
+  kind: "rs" | "hs" | "uni",
   name: string,
 ): Player[] {
   const target = name.trim();
@@ -1132,8 +1132,18 @@ export function playersBySchool(
   return players
     .filter((p) => {
       const career = playerCareer(p);
-      const value = kind === "hs" ? career.highSchool : career.university;
+      const value =
+        kind === "rs" ? career.rugbySchool : kind === "hs" ? career.highSchool : career.university;
       return value === target;
     })
-    .sort(comparePlayers);
+    .sort((a, b) => {
+      // former last
+      const status = Number(a.status === "former") - Number(b.status === "former");
+      if (status !== 0) return status;
+      // birthday ascending (older first); missing birthday last
+      const ba = a.birthday || "9999-99-99";
+      const bb = b.birthday || "9999-99-99";
+      if (ba !== bb) return ba < bb ? -1 : 1;
+      return a.name.localeCompare(b.name, "ja");
+    });
 }
