@@ -36,6 +36,16 @@ export function MatchHeading({
         <p>
           {lineup.venue}
           {lineup.side ? `（${lineup.side}）` : ""}
+          {lineup.venue ? (
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lineup.venue)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="ml-2 text-accent hover:underline"
+            >
+              地図
+            </a>
+          ) : null}
         </p>
       </div>
     </>
