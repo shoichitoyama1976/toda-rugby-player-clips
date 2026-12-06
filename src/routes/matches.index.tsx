@@ -45,13 +45,16 @@ function MatchCard({ lineup, teams }: { lineup: Lineup; teams: readonly SheetTea
         <MatchHeading lineup={lineup} teams={teams} />
       </Link>
       <div className="px-4 pb-4">
-        <Link
-          to="/h2h/$opponent"
-          params={{ opponent: encodeURIComponent(lineup.opponent) }}
-          className="inline-flex items-center text-sm text-accent hover:underline"
-        >
-          📊 過去の対戦記録
-        </Link>
+        <span className="inline-flex items-center text-sm">
+          📊{" "}
+          <Link
+            to="/h2h/$opponent"
+            params={{ opponent: encodeURIComponent(lineup.opponent) }}
+            className="text-accent hover:underline"
+          >
+            過去の対戦記録
+          </Link>
+        </span>
         {lineup.reportUrl ? <ReportLink href={lineup.reportUrl} /> : null}
       </div>
     </div>
