@@ -1147,3 +1147,20 @@ export function playersBySchool(
       return a.name.localeCompare(b.name, "ja");
     });
 }
+
+/** 今期の対戦相手との試合一覧。今期は9月始まり。 */
+export function matchesAgainst(lineups: Lineup[], opponent: string, currentDate?: string): Lineup[] {
+  const target = opponent.trim();
+  if (!target) return [];
+  const seasonStart = currentDate ? seasonStartOf(currentDate) : null;
+  return lineups
+    .filter((l) => l.opponent.trim() === target)
+    .filter((l) => !seasonStart || l.date >= seasonStart)
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+function seasonStartOf(iso: string): string {
+  const [y, m] = iso.split("-").map(Number);
+  const year = m >= 9 ? y : y - 1;
+  return `${year}-09-01`;
+}
