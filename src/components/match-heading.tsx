@@ -43,7 +43,7 @@ export function MatchHeading({
               rel="noreferrer"
               className="ml-2 text-accent hover:underline"
             >
-              地図
+              Google Map
             </a>
           ) : null}
         </p>
