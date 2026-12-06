@@ -22,6 +22,7 @@ import { Route as SourceRouteImport } from './routes/source'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesIdRouteImport } from './routes/articles.$id'
+import { Route as H2hOpponentRouteImport } from './routes/h2h.$opponent'
 import { Route as MatchesIndexRouteImport } from './routes/matches.index'
 import { Route as MatchesIdRouteImport } from './routes/matches.$id'
 import { Route as PlayersIndexRouteImport } from './routes/players.index'
@@ -93,6 +94,11 @@ const ArticlesIdRoute = ArticlesIdRouteImport.update({
   path: '/articles/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const H2hOpponentRoute = H2hOpponentRouteImport.update({
+  id: '/h2h/$opponent',
+  path: '/h2h/$opponent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MatchesIndexRoute = MatchesIndexRouteImport.update({
   id: '/matches/',
   path: '/matches/',
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/source': typeof SourceRoute
   '/sources': typeof SourcesRoute
   '/articles/$id': typeof ArticlesIdRoute
+  '/h2h/$opponent': typeof H2hOpponentRoute
   '/matches/$id': typeof MatchesIdRoute
   '/players/$slug': typeof PlayersSlugRoute
   '/articles/': typeof ArticlesIndexRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/source': typeof SourceRoute
   '/sources': typeof SourcesRoute
   '/articles/$id': typeof ArticlesIdRoute
+  '/h2h/$opponent': typeof H2hOpponentRoute
   '/matches/$id': typeof MatchesIdRoute
   '/players/$slug': typeof PlayersSlugRoute
   '/articles': typeof ArticlesIndexRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/source': typeof SourceRoute
   '/sources': typeof SourcesRoute
   '/articles/$id': typeof ArticlesIdRoute
+  '/h2h/$opponent': typeof H2hOpponentRoute
   '/matches/$id': typeof MatchesIdRoute
   '/players/$slug': typeof PlayersSlugRoute
   '/articles/': typeof ArticlesIndexRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/source'
     | '/sources'
     | '/articles/$id'
+    | '/h2h/$opponent'
     | '/matches/$id'
     | '/players/$slug'
     | '/articles/'
@@ -215,6 +225,7 @@ export interface FileRouteTypes {
     | '/source'
     | '/sources'
     | '/articles/$id'
+    | '/h2h/$opponent'
     | '/matches/$id'
     | '/players/$slug'
     | '/articles'
@@ -235,6 +246,7 @@ export interface FileRouteTypes {
     | '/source'
     | '/sources'
     | '/articles/$id'
+    | '/h2h/$opponent'
     | '/matches/$id'
     | '/players/$slug'
     | '/articles/'
@@ -256,6 +268,7 @@ export interface RootRouteChildren {
   SourceRoute: typeof SourceRoute
   SourcesRoute: typeof SourcesRoute
   ArticlesIdRoute: typeof ArticlesIdRoute
+  H2hOpponentRoute: typeof H2hOpponentRoute
   MatchesIdRoute: typeof MatchesIdRoute
   PlayersSlugRoute: typeof PlayersSlugRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
@@ -357,6 +370,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticlesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/h2h/$opponent': {
+      id: '/h2h/$opponent'
+      path: '/h2h/$opponent'
+      fullPath: '/h2h/$opponent'
+      preLoaderRoute: typeof H2hOpponentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/matches/': {
       id: '/matches/'
       path: '/matches'
@@ -408,6 +428,7 @@ const rootRouteChildren: RootRouteChildren = {
   SourceRoute: SourceRoute,
   SourcesRoute: SourcesRoute,
   ArticlesIdRoute: ArticlesIdRoute,
+  H2hOpponentRoute: H2hOpponentRoute,
   MatchesIdRoute: MatchesIdRoute,
   PlayersSlugRoute: PlayersSlugRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
