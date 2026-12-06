@@ -32,7 +32,7 @@ export function MatchHeading({
         <p>
           📆 {formatDate(lineup.date)}（{day}）
         </p>
-        <p>⏰ {lineup.kickoff} K.O.</p>
+        <p>🕜 {lineup.kickoff} K.O.</p>
         <p>
           🏟️ {lineup.venue}
           {lineup.side ? `（${lineup.side}）` : ""}
