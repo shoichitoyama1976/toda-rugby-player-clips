@@ -13,7 +13,7 @@ export function MatchHeading({
   titleAs?: "h1" | "p";
 }) {
   const Title = titleAs;
-  const day = lineup.weekday || weekday(lineup.date);
+  const day = lineup.weekday || (lineup.date === "未定" ? "" : weekday(lineup.date));
   return (
     <>
       <p className="text-[11px] tracking-[0.18em] text-accent">{lineup.label}</p>
@@ -30,13 +30,13 @@ export function MatchHeading({
       />
       <div className="mt-3 space-y-1 text-sm text-muted-foreground">
         <p>
-          📆 {formatDate(lineup.date)}（{day}）
+          📆 {lineup.date === "未定" ? "未定" : `${formatDate(lineup.date)}（${day}）`}
         </p>
-        <p>🕜 {lineup.kickoff} K.O.</p>
+        <p>🕜 {lineup.kickoff === "未定" || !lineup.kickoff ? "未定" : `${lineup.kickoff} K.O.`}</p>
         <p>
-          🏟️ {lineup.venue}
+          🏟️ {lineup.venue || "未定"}
           {lineup.side ? `（${lineup.side}）` : ""}
-          {lineup.venue ? (
+          {lineup.venue && lineup.venue !== "未定" ? (
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lineup.venue)}`}
               target="_blank"
