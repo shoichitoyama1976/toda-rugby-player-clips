@@ -36,10 +36,27 @@ const UNITS: Array<{ id: LineupUnit; label: string; note?: string }> = [
   { id: "P", label: "変更前", note: "最初に発表されていた人です。" },
 ];
 
+const LEGACY_MATCH_IDS: Record<string, string> = {
+  "20261031-akishima": "20261031-water-gush",
+  "20261213-leleo": "20261213-luriro",
+  "20261220-hino": "20261220-red-dolphins",
+  "20270117-akishima": "20270117-water-gush",
+  "20270131-narita": "20270131-momotaro",
+  "20270213-chugoku": "20270213-red-regulions",
+  "20270227-kamaishi": "20270227-seawaves",
+  "20270307-hino": "20270307-red-dolphins",
+  "202703-narita": "202703-momotaro",
+  "20270327-akishima": "20270327-water-gush",
+  "202704-leleo": "202704-luriro",
+  "202705-kamaishi": "202705-seawaves",
+  "202705-chugoku": "202705-red-regulions",
+};
+
 function MatchPage() {
   const { id } = Route.useParams();
+  const resolved = LEGACY_MATCH_IDS[id] ?? id;
   const { players, countBySlug, lineups, teams } = useCatalog();
-  const lineup = lineups.find((item) => item.id === id);
+  const lineup = lineups.find((item) => item.id === resolved);
 
   if (!lineup) {
     return (
