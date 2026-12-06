@@ -30,11 +30,11 @@ export function MatchHeading({
       />
       <div className="mt-3 space-y-1 text-sm text-muted-foreground">
         <p>
-          {formatDate(lineup.date)}（{day}）
+          📆 {formatDate(lineup.date)}（{day}）
         </p>
-        <p>{lineup.kickoff} K.O.</p>
+        <p>⏰ {lineup.kickoff} K.O.</p>
         <p>
-          {lineup.venue}
+          🏟️ {lineup.venue}
           {lineup.side ? `（${lineup.side}）` : ""}
           {lineup.venue ? (
             <a
