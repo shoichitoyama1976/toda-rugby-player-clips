@@ -46,13 +46,16 @@ function Home() {
   const nextEvent =
     events.find((event) => event.date >= today && event.date <= horizon) ?? null;
   const recentMatch = lastMatch ? addDays(lastMatch.date, 21) >= today : false;
+  const inSeason = isLeagueOneSeason(today);
   const homeNote = upcomingMatch
     ? null
     : nextEvent
       ? "event"
-      : laterMatch || recentMatch
-        ? "bye"
-        : "off";
+      : inSeason
+        ? "byeweek"
+        : laterMatch || recentMatch
+          ? "bye"
+          : "off";
 
   const roster = useMemo(() => {
     return [...searchPlayers(players, query)].sort(comparePlayers);
@@ -119,18 +122,38 @@ function Home() {
           でイベント情報が出ています。{nextEvent.summary}
         </p>
       ) : null}
+      {homeNote === "byeweek" ? (
+        <div className="max-w-xl space-y-1 text-sm leading-relaxed text-muted-foreground">
+          <p>バイ・ウィーク</p>
+          <p>
+            <Link to="/matches" className="text-accent hover:text-foreground">
+              直近の試合結果
+            </Link>
+          </p>
+        </div>
+      ) : null}
       {homeNote === "bye" ? (
-        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-          今週は試合がありません。
-          {laterMatch ? `次の試合は${formatDate(laterMatch.date)}です。` : ""}
-        </p>
+        <div className="max-w-xl space-y-1 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            今週は試合がありません。
+            {laterMatch ? `次の試合は${formatDate(laterMatch.date)}です。` : ""}
+          </p>
+          <p>
+            <Link to="/matches" className="text-accent hover:text-foreground">
+              直近の試合結果
+            </Link>
+          </p>
+        </div>
       ) : null}
       {homeNote === "off" ? (
-        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-          <Link to="/matches" className="text-accent hover:text-foreground">
-            過去の試合情報
-          </Link>
-        </p>
+        <div className="max-w-xl space-y-1 text-sm leading-relaxed text-muted-foreground">
+          <p>オフシーズンです。</p>
+          <p>
+            <Link to="/matches" className="text-accent hover:text-foreground">
+              直近の試合結果
+            </Link>
+          </p>
+        </div>
       ) : null}
 
       {upcomingMatch ? (
@@ -225,4 +248,12 @@ function SectionHead({ title, to }: { title: string; to: string }) {
       </Link>
     </div>
   );
+}
+
+function isLeagueOneSeason(iso: string): boolean {
+  // 2026-27シーズン: 12月開幕〜5月終了
+  const [y, m] = iso.split("-").map(Number);
+  if (y === 2026 && m >= 12) return true;
+  if (y === 2027 && m <= 5) return true;
+  return false;
 }
