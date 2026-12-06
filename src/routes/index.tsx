@@ -127,7 +127,7 @@ function Home() {
           <p>バイ・ウィーク</p>
           <p>
             <Link to="/matches" className="text-accent hover:text-foreground">
-              直近の試合結果
+              過去の試合結果
             </Link>
           </p>
         </div>
@@ -140,7 +140,7 @@ function Home() {
           </p>
           <p>
             <Link to="/matches" className="text-accent hover:text-foreground">
-              直近の試合結果
+              過去の試合結果
             </Link>
           </p>
         </div>
@@ -150,7 +150,7 @@ function Home() {
           <p>オフシーズンです。</p>
           <p>
             <Link to="/matches" className="text-accent hover:text-foreground">
-              直近の試合結果
+              過去の試合結果
             </Link>
           </p>
         </div>
@@ -251,9 +251,6 @@ function SectionHead({ title, to }: { title: string; to: string }) {
 }
 
 function isLeagueOneSeason(iso: string): boolean {
-  // 2026-27シーズン: 12月開幕〜5月終了
-  const [y, m] = iso.split("-").map(Number);
-  if (y === 2026 && m >= 12) return true;
-  if (y === 2027 && m <= 5) return true;
-  return false;
+  // 2026-27シーズン: 12月13日開幕〜5月9日終了
+  return iso >= "2026-12-13" && iso <= "2027-05-09";
 }
