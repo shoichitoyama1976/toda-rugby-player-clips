@@ -426,6 +426,7 @@ export type SheetTeam = {
   official: string;
   short: string;
   team: string;
+  english: string;
   region: string;
   aliases: string[];
   logo: string;
@@ -453,6 +454,7 @@ export function teamSheet(csv: string | null | undefined): SheetTeam[] {
       official,
       short,
       team,
+      english: pick(row, index, ["チーム英語名", "英語名"]),
       region: pick(row, index, ["地域名", "地域"]),
       aliases: splitAliases(pick(row, index, ["その他の呼び名"])),
       logo: pick(row, index, ["Logo", "ロゴ", "logo"]),
