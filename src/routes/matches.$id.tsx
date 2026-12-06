@@ -58,6 +58,15 @@ function MatchPage() {
     <div className="space-y-6">
       <header className="max-w-2xl">
         <MatchHeading lineup={lineup} teams={teams} titleAs="h1" />
+        <p className="mt-3">
+          <Link
+            to="/h2h/$opponent"
+            params={{ opponent: encodeURIComponent(lineup.opponent) }}
+            className="inline-flex items-center text-sm text-accent hover:underline"
+          >
+            📊 過去の対戦記録
+          </Link>
+        </p>
         {lineup.reportUrl ? (
           <p className="mt-3">
             <ReportLink href={lineup.reportUrl} />
