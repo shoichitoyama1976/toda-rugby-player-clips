@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { LineupSlot, LineupUnit } from "@/data/lineups";
-import { matchPlayerSlug } from "@/lib/catalog";
+import { matchPlayerSlug, matchesAgainst } from "@/lib/catalog";
 import { MatchHeading, ReportLink } from "@/components/match-heading";
 import { formatMonthDay } from "@/lib/format";
 import { catalogFromHeadMatches, SITE_NAME } from "@/lib/seo";
@@ -75,18 +75,20 @@ function MatchPage() {
     <div className="space-y-6">
       <header className="max-w-2xl">
         <MatchHeading lineup={lineup} teams={teams} titleAs="h1" />
-        <p className="mt-3">
-          <span className="inline-flex items-center text-sm">
-            📊{" "}
-            <Link
-              to="/h2h/$opponent"
-              params={{ opponent: encodeURIComponent(lineup.opponent) }}
-              className="text-accent hover:underline"
-            >
-              過去の対戦記録
-            </Link>
-          </span>
-        </p>
+        {matchesAgainst(lineups, lineup.opponent).length >= 2 ? (
+          <p className="mt-3">
+            <span className="inline-flex items-center text-sm">
+              📊{" "}
+              <Link
+                to="/h2h/$opponent"
+                params={{ opponent: encodeURIComponent(lineup.opponent) }}
+                className="text-accent hover:underline"
+              >
+                過去の対戦記録
+              </Link>
+            </span>
+          </p>
+        ) : null}
         {lineup.reportUrl ? (
           <p className="mt-3">
             <ReportLink href={lineup.reportUrl} />
