@@ -580,6 +580,26 @@ export function buildSheetLineups(
     };
     lineup.slots.push(slot);
   }
+  // メンバー未発表の試合もホーム判定に使う
+  for (const [id, meta] of Object.entries(matches)) {
+    if (byId.has(id)) continue;
+    byId.set(id, {
+      id,
+      date: meta.date || dateFromMatchId(id),
+      kickoff: meta.kickoff || "",
+      opponent: meta.opponent || "",
+      venue: meta.venue || "",
+      label: meta.label || "試合",
+      postUrl: meta.postUrl || "",
+      opponentUrl: meta.opponentUrl || "",
+      weekday: meta.weekday || "",
+      levinsScore: meta.levinsScore,
+      opponentScore: meta.opponentScore,
+      side: meta.side || "",
+      reportUrl: meta.reportUrl || "",
+      slots: [],
+    });
+  }
   return [...byId.values()].sort((a, b) => {
     const aTbd = a.date === "未定" || !/^\d{4}-\d{2}-\d{2}$/.test(a.date);
     const bTbd = b.date === "未定" || !/^\d{4}-\d{2}-\d{2}$/.test(b.date);
