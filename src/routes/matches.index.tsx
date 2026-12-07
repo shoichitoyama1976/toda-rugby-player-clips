@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { Lineup } from "@/data/lineups";
 import { MatchHeading, ReportLink } from "@/components/match-heading";
-import type { SheetTeam } from "@/lib/catalog";
+import { matchesAgainst, type SheetTeam } from "@/lib/catalog";
 import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
 
@@ -31,32 +31,45 @@ function MatchesPage() {
       </header>
       <div className="grid gap-3">
         {lineups.map((lineup) => (
-          <MatchCard key={lineup.id} lineup={lineup} teams={teams} />
+          <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
         ))}
       </div>
     </div>
   );
 }
 
-function MatchCard({ lineup, teams }: { lineup: Lineup; teams: readonly SheetTeam[] }) {
+function MatchCard({
+  lineup,
+  teams,
+  lineups,
+}: {
+  lineup: Lineup;
+  teams: readonly SheetTeam[];
+  lineups: Lineup[];
+}) {
+  const h2hCount = matchesAgainst(lineups, lineup.opponent).length;
   return (
     <div className="rounded-[var(--radius-lg)] bg-card shadow-[var(--shadow-border)] transition-[box-shadow] duration-150 hover:shadow-[var(--shadow-border-hover)]">
       <Link to="/matches/$id" params={{ id: lineup.id }} className="block p-4">
         <MatchHeading lineup={lineup} teams={teams} />
       </Link>
-      <div className="px-4 pb-4">
-        <span className="inline-flex items-center text-sm">
-          📊{" "}
-          <Link
-            to="/h2h/$opponent"
-            params={{ opponent: encodeURIComponent(lineup.opponent) }}
-            className="text-accent hover:underline"
-          >
-            過去の対戦記録
-          </Link>
-        </span>
-        {lineup.reportUrl ? <ReportLink href={lineup.reportUrl} /> : null}
-      </div>
+      {h2hCount >= 2 || lineup.reportUrl ? (
+        <div className="px-4 pb-4">
+          {h2hCount >= 2 ? (
+            <span className="inline-flex items-center text-sm">
+              📊{" "}
+              <Link
+                to="/h2h/$opponent"
+                params={{ opponent: encodeURIComponent(lineup.opponent) }}
+                className="text-accent hover:underline"
+              >
+                過去の対戦記録
+              </Link>
+            </span>
+          ) : null}
+          {lineup.reportUrl ? <ReportLink href={lineup.reportUrl} /> : null}
+        </div>
+      ) : null}
     </div>
   );
 }
