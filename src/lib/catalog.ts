@@ -580,7 +580,12 @@ export function buildSheetLineups(
     };
     lineup.slots.push(slot);
   }
-  return [...byId.values()].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  return [...byId.values()].sort((a, b) => {
+    const aTbd = a.date === "未定" || !/^\d{4}-\d{2}-\d{2}$/.test(a.date);
+    const bTbd = b.date === "未定" || !/^\d{4}-\d{2}-\d{2}$/.test(b.date);
+    if (aTbd !== bTbd) return aTbd ? 1 : -1;
+    return b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
+  });
 }
 
 function httpUrl(value: string): string | null {
