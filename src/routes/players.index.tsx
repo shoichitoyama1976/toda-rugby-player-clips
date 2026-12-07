@@ -25,6 +25,7 @@ function PlayersPage() {
   const [unit, setUnit] = useState<"all" | "FW" | "BK" | "other" | null>(null);
   const [position, setPosition] = useState<Position | "all" | null>(null);
   const [joined, setJoined] = useState<"all" | string>("all");
+  const [status, setStatus] = useState<"all" | "current" | "former">("all");
 
   const base = useMemo(() => {
     return searchPlayers(players, query).filter((player) => {
@@ -55,8 +56,9 @@ function PlayersPage() {
         position === null || position === "all" ? true : !player.related && !player.unlisted && player.position === position,
       )
       .filter((player) => (joinedValue === "all" ? true : player.joined === joinedValue))
+      .filter((player) => (status === "all" ? true : player.status === status))
       .sort(comparePlayers);
-  }, [base, position, joinedValue]);
+  }, [base, position, joinedValue, status]);
 
   const positionCount = useMemo(() => {
     const counts = new Map<Position, number>();
@@ -169,6 +171,21 @@ function PlayersPage() {
       {yearCleared ? (
         <p className="text-sm text-muted-foreground">{joined}年入団の選手は、この条件にいません。入団年をはずしています。</p>
       ) : null}
+      <div className="flex gap-2">
+        {(["all", "current", "former"] as const).map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setStatus(item)}
+            className={cn(
+              "h-9 rounded-full px-3 text-xs",
+              status === item ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+            )}
+          >
+            {item === "all" ? "在籍・退団" : item === "current" ? "在籍" : "退団"}
+          </button>
+        ))}
+      </div>
       <p className="text-xs tabular-nums text-muted-foreground">{filtered.length} 人</p>
       {filtered.length === 0 ? (
         <p className="text-sm text-muted-foreground">該当する選手はいません。</p>
