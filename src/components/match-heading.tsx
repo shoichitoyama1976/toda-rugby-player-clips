@@ -31,6 +31,11 @@ export function MatchHeading({
       <div className="mt-3 space-y-1 text-sm text-muted-foreground">
         <p>
           📆 {lineup.date === "未定" ? "未定" : `${formatDate(lineup.date)}（${day}）`}
+          {lineup.levinsScore != null && lineup.opponentScore != null ? (
+            <span className="ml-2 tabular-nums text-foreground">
+              {lineup.levinsScore} – {lineup.opponentScore}
+            </span>
+          ) : null}
         </p>
         <p>🕜 {lineup.kickoff === "未定" || !lineup.kickoff ? "未定" : `${lineup.kickoff} K.O.`}</p>
         <p>
