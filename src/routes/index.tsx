@@ -158,13 +158,20 @@ function Home() {
 
       {upcomingMatch ? (
         <div className="rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)] transition-[box-shadow] duration-150 hover:shadow-[var(--shadow-border-hover)]">
-          <Link to="/matches/$id" params={{ id: upcomingMatch.id }} className="block p-5">
-            <MatchHeading lineup={upcomingMatch} teams={teams} />
-            <p className="mt-3 inline-flex items-center gap-1 text-sm text-foreground">
-              出場メンバーを見る
-              <ArrowRight className="size-3.5" />
-            </p>
-          </Link>
+          {upcomingMatch.slots.length > 0 ? (
+            <Link to="/matches/$id" params={{ id: upcomingMatch.id }} className="block p-5">
+              <MatchHeading lineup={upcomingMatch} teams={teams} />
+              <p className="mt-3 inline-flex items-center gap-1 text-sm text-foreground">
+                出場メンバーを見る
+                <ArrowRight className="size-3.5" />
+              </p>
+            </Link>
+          ) : (
+            <div className="block p-5">
+              <MatchHeading lineup={upcomingMatch} teams={teams} />
+              <p className="mt-3 text-sm text-muted-foreground">出場メンバーは未発表です</p>
+            </div>
+          )}
           {upcomingMatch.reportUrl ? (
             <div className="px-5 pb-5">
               <ReportLink href={upcomingMatch.reportUrl} />
