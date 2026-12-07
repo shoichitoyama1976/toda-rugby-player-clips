@@ -28,6 +28,11 @@ function MatchesPage() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           公式アカウントの投稿にあった出場メンバーです。名前をタップすると、その選手の記事へ進みます。
         </p>
+        <p className="mt-2 text-sm">
+          <Link to="/caps" className="text-accent hover:underline">
+            出場記録を見る
+          </Link>
+        </p>
       </header>
       <div className="grid gap-3">
         {lineups.map((lineup) => (
