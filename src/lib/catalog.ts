@@ -601,15 +601,13 @@ export function buildSheetLineups(
     });
   }
   return [...byId.values()].sort((a, b) => {
+    const aRound = roundNumber(a.label);
+    const bRound = roundNumber(b.label);
+    if (aRound !== bRound) return aRound - bRound;
     const aTbd = a.date === "未定" || !/^\d{4}-\d{2}-\d{2}$/.test(a.date);
     const bTbd = b.date === "未定" || !/^\d{4}-\d{2}-\d{2}$/.test(b.date);
     if (aTbd !== bTbd) return aTbd ? 1 : -1;
-    if (aTbd && bTbd) {
-      const aRound = roundNumber(a.label);
-      const bRound = roundNumber(b.label);
-      if (aRound !== bRound) return aRound - bRound;
-    }
-    return b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
+    return a.date.localeCompare(b.date) || a.id.localeCompare(b.id);
   });
 }
 
