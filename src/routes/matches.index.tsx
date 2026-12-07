@@ -18,8 +18,14 @@ export const Route = createFileRoute("/matches/")({
   }),
 });
 
+function isOfficial(lineup: Lineup): boolean {
+  return lineup.label.startsWith("リーグワン");
+}
+
 function MatchesPage() {
   const { lineups, teams } = useCatalog();
+  const official = lineups.filter(isOfficial);
+  const preseason = lineups.filter((l) => !isOfficial(l));
 
   return (
     <div className="space-y-6">
@@ -34,11 +40,26 @@ function MatchesPage() {
           </Link>
         </p>
       </header>
-      <div className="grid gap-3">
-        {lineups.map((lineup) => (
-          <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
-        ))}
-      </div>
+      {official.length > 0 ? (
+        <section className="space-y-3">
+          <h2 className="font-display text-xl tracking-tight">公式試合</h2>
+          <div className="grid gap-3">
+            {official.map((lineup) => (
+              <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+      {preseason.length > 0 ? (
+        <section className="space-y-3">
+          <h2 className="font-display text-xl tracking-tight">プレシーズンマッチ</h2>
+          <div className="grid gap-3">
+            {preseason.map((lineup) => (
+              <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
