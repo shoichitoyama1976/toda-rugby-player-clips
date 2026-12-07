@@ -26,6 +26,7 @@ function PlayersPage() {
   const [position, setPosition] = useState<Position | "all" | null>(null);
   const [joined, setJoined] = useState<"all" | string>("all");
   const [status, setStatus] = useState<"all" | "current" | "former">("all");
+  const [hasArticles, setHasArticles] = useState(false);
 
   const base = useMemo(() => {
     return searchPlayers(players, query).filter((player) => {
@@ -57,8 +58,9 @@ function PlayersPage() {
       )
       .filter((player) => (joinedValue === "all" ? true : player.joined === joinedValue))
       .filter((player) => (status === "all" ? true : player.status === status))
+      .filter((player) => (hasArticles ? (countBySlug.get(player.slug) ?? 0) > 0 : true))
       .sort(comparePlayers);
-  }, [base, position, joinedValue, status]);
+  }, [base, position, joinedValue, status, hasArticles, countBySlug]);
 
   const positionCount = useMemo(() => {
     const counts = new Map<Position, number>();
@@ -171,7 +173,7 @@ function PlayersPage() {
       {yearCleared ? (
         <p className="text-sm text-muted-foreground">{joined}年入団の選手は、この条件にいません。入団年をはずしています。</p>
       ) : null}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {(["all", "current", "former"] as const).map((item) => (
           <button
             key={item}
@@ -185,6 +187,16 @@ function PlayersPage() {
             {item === "all" ? "在籍・退団" : item === "current" ? "在籍" : "退団"}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => setHasArticles((v) => !v)}
+          className={cn(
+            "h-9 rounded-full px-3 text-xs",
+            hasArticles ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+          )}
+        >
+          記事あり
+        </button>
       </div>
       <p className="text-xs tabular-nums text-muted-foreground">{filtered.length} 人</p>
       {filtered.length === 0 ? (
