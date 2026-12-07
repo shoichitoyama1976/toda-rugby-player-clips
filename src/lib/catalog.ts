@@ -1156,6 +1156,17 @@ export function playersBySchool(
 }
 
 /** 今期の対戦相手との試合一覧。今期は9月始まり。 */
+
+/** 日付と対戦相手から試合IDを提案。英語名があればそれを使う。 */
+export function suggestMatchId(date: string, opponent: string, teams: readonly SheetTeam[]): string {
+  const iso = date.replace(/[/.]/g, "-");
+  const ymd = iso.replace(/-/g, "");
+  const team = findTeam(teams, opponent);
+  const en = team?.english?.trim().toLowerCase().replace(/\s+/g, "-") || "";
+  const slug = en || opponent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 20);
+  return slug ? `${ymd}-${slug}` : ymd;
+}
+
 export function matchesAgainst(lineups: Lineup[], opponent: string, currentDate?: string): Lineup[] {
   const target = opponent.trim();
   if (!target) return [];
