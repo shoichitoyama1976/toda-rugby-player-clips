@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CapsRouteImport } from './routes/caps'
 import { Route as CorrectionsRouteImport } from './routes/corrections'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as InboxRouteImport } from './routes/inbox'
@@ -37,6 +38,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CapsRoute = CapsRouteImport.update({
+  id: '/caps',
+  path: '/caps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CorrectionsRoute = CorrectionsRouteImport.update({
@@ -128,6 +134,7 @@ const SchoolsKindNameRoute = SchoolsKindNameRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/caps': typeof CapsRoute
   '/corrections': typeof CorrectionsRoute
   '/events': typeof EventsRoute
   '/inbox': typeof InboxRoute
@@ -149,6 +156,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/caps': typeof CapsRoute
   '/corrections': typeof CorrectionsRoute
   '/events': typeof EventsRoute
   '/inbox': typeof InboxRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/caps': typeof CapsRoute
   '/corrections': typeof CorrectionsRoute
   '/events': typeof EventsRoute
   '/inbox': typeof InboxRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/caps'
     | '/corrections'
     | '/events'
     | '/inbox'
@@ -215,6 +225,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/caps'
     | '/corrections'
     | '/events'
     | '/inbox'
@@ -236,6 +247,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/caps'
     | '/corrections'
     | '/events'
     | '/inbox'
@@ -258,6 +270,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CapsRoute: typeof CapsRoute
   CorrectionsRoute: typeof CorrectionsRoute
   EventsRoute: typeof EventsRoute
   InboxRoute: typeof InboxRoute
@@ -291,6 +304,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/caps': {
+      id: '/caps'
+      path: '/caps'
+      fullPath: '/caps'
+      preLoaderRoute: typeof CapsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/corrections': {
@@ -418,6 +438,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CapsRoute: CapsRoute,
   CorrectionsRoute: CorrectionsRoute,
   EventsRoute: EventsRoute,
   InboxRoute: InboxRoute,
