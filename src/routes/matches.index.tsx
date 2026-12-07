@@ -18,14 +18,11 @@ export const Route = createFileRoute("/matches/")({
   }),
 });
 
-function isOfficial(lineup: Lineup): boolean {
-  return lineup.label.startsWith("リーグワン");
-}
-
 function MatchesPage() {
   const { lineups, teams } = useCatalog();
-  const official = lineups.filter(isOfficial);
-  const preseason = lineups.filter((l) => !isOfficial(l));
+  const league = lineups.filter((l) => l.label.startsWith("リーグワン") && !l.label.includes("ライジング"));
+  const rising = lineups.filter((l) => l.label.includes("ライジング"));
+  const preseason = lineups.filter((l) => !l.label.startsWith("リーグワン"));
 
   return (
     <div className="space-y-6">
@@ -40,11 +37,21 @@ function MatchesPage() {
           </Link>
         </p>
       </header>
-      {official.length > 0 ? (
+      {league.length > 0 ? (
         <section className="space-y-3">
-          <h2 className="font-display text-xl tracking-tight">公式試合</h2>
+          <h2 className="font-display text-xl tracking-tight">リーグワン</h2>
           <div className="grid gap-3">
-            {official.map((lineup) => (
+            {league.map((lineup) => (
+              <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+      {rising.length > 0 ? (
+        <section className="space-y-3">
+          <h2 className="font-display text-xl tracking-tight">リーグワン・ライジング</h2>
+          <div className="grid gap-3">
+            {rising.map((lineup) => (
               <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
             ))}
           </div>
