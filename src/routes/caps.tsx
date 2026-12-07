@@ -28,6 +28,7 @@ function CapsPage() {
   const { lineups, players } = useCatalog();
   const matches = lineups
     .filter((l) => l.slots.length > 0 && l.date !== "未定")
+    .filter((l) => l.label.startsWith("リーグワン") && !l.label.includes("ライジング"))
     .sort((a, b) => a.date.localeCompare(b.date));
 
   const grid = new Map<string, Map<string, Cell>>();
@@ -66,7 +67,7 @@ function CapsPage() {
         </p>
       </header>
       {matches.length === 0 ? (
-        <p className="text-sm text-muted-foreground">出場メンバーのある試合はまだありません。</p>
+        <p className="text-sm text-muted-foreground">公式戦の出場メンバーはまだありません。</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="min-w-full border-collapse text-sm">
