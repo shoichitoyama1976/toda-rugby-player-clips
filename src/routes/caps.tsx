@@ -1,0 +1,120 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import type { Lineup, LineupSlot } from "@/data/lineups";
+import { matchPlayerSlug } from "@/lib/catalog";
+import { formatMonthDay } from "@/lib/format";
+import { SITE_NAME } from "@/lib/seo";
+import { useCatalog } from "@/lib/use-catalog";
+
+export const Route = createFileRoute("/caps")({
+  component: CapsPage,
+  head: () => ({
+    meta: [
+      { title: `出場記録｜${SITE_NAME}` },
+      { name: "description", content: "シーズンを通した出場メンバーの背番号一覧です。" },
+    ],
+  }),
+});
+
+type Cell = { number: number; unit: string };
+
+function matchNumber(slot: LineupSlot, reserveIndex: number): number | null {
+  if (slot.unit === "P") return null;
+  if (slot.unit === "R") return 16 + reserveIndex;
+  if (slot.number >= 1 && slot.number <= 15) return slot.number;
+  return null;
+}
+
+function CapsPage() {
+  const { lineups, players } = useCatalog();
+  const matches = lineups
+    .filter((l) => l.slots.length > 0 && l.date !== "未定")
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const grid = new Map<string, Map<string, Cell>>();
+  const nameByKey = new Map<string, string>();
+
+  for (const lineup of matches) {
+    let reserveIndex = 0;
+    for (const slot of lineup.slots) {
+      const isReserve = slot.unit === "R";
+      const num = matchNumber(slot, isReserve ? reserveIndex : 0);
+      if (isReserve) reserveIndex += 1;
+      if (num == null || num < 1 || num > 23) continue;
+      const key = slot.playerId || slot.name;
+      nameByKey.set(key, slot.name);
+      if (!grid.has(key)) grid.set(key, new Map());
+      grid.get(key)!.set(lineup.id, { number: num, unit: slot.unit });
+    }
+  }
+
+  const rows = [...grid.entries()]
+    .map(([key, cells]) => ({
+      key,
+      name: nameByKey.get(key) ?? key,
+      slug: matchPlayerSlug(nameByKey.get(key) ?? "", players),
+      cells,
+      total: cells.size,
+    }))
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "ja"));
+
+  return (
+    <div className="space-y-6">
+      <header className="max-w-2xl">
+        <h1 className="font-display text-3xl tracking-tight">出場記録</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          先発は 1〜15、リザーブは 16〜23 の背番号です。数字は試合ごとの番号です。
+        </p>
+      </header>
+      {matches.length === 0 ? (
+        <p className="text-sm text-muted-foreground">出場メンバーのある試合はまだありません。</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="min-w-full border-collapse text-sm">
+            <thead>
+              <tr>
+                <th className="sticky left-0 z-10 bg-background px-2 py-2 text-left font-medium">選手</th>
+                <th className="px-2 py-2 text-center font-medium">試合</th>
+                {matches.map((m) => (
+                  <th key={m.id} className="px-1 py-2 text-center font-normal">
+                    <Link to="/matches/$id" params={{ id: m.id }} className="text-accent hover:underline">
+                      {formatMonthDay(m.date)}
+                    </Link>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.key} className="border-t border-border">
+                  <td className="sticky left-0 z-10 bg-background px-2 py-1.5 font-medium">
+                    {row.slug ? (
+                      <Link to="/players/$slug" params={{ slug: row.slug }} className="hover:text-accent">
+                        {row.name}
+                      </Link>
+                    ) : (
+                      row.name
+                    )}
+                  </td>
+                  <td className="px-2 py-1.5 text-center tabular-nums text-muted-foreground">{row.total}</td>
+                  {matches.map((m) => {
+                    const cell = row.cells.get(m.id);
+                    return (
+                      <td
+                        key={m.id}
+                        className={`px-1 py-1.5 text-center tabular-nums ${
+                          cell ? (cell.number <= 15 ? "text-foreground" : "text-muted-foreground") : ""
+                        }`}
+                      >
+                        {cell ? cell.number : ""}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
