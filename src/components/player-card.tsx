@@ -13,7 +13,7 @@ export function PlayerCard({
     <Link
       to="/players/$slug"
       params={{ slug: player.slug }}
-      className="flex items-center gap-3 rounded-[var(--radius-lg)] bg-card p-3 shadow-[var(--shadow-border)] transition-[box-shadow] duration-150 hover:shadow-[var(--shadow-border-hover)]"
+      className={`flex items-center gap-3 rounded-[var(--radius-lg)] bg-card p-3 shadow-[var(--shadow-border)] transition-[box-shadow] duration-150 hover:shadow-[var(--shadow-border-hover)] ${count === 0 ? "opacity-50" : ""}`}
     >
       <div className="flex size-12 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-muted font-display text-sm text-accent">
         {player.unlisted
