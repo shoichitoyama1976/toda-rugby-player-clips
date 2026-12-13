@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { Lineup, LineupSlot } from "@/data/lineups";
-import { comparePlayers, matchPlayerSlug } from "@/lib/catalog";
+import { matchPlayerSlug } from "@/lib/catalog";
+
+const POSITION_ORDER = ["PR", "HO", "LO", "FL", "NO8", "No.8", "SH", "SO", "CTB", "WTB", "FB"];
+function positionRank(pos: string): number {
+  const i = POSITION_ORDER.indexOf(pos);
+  return i >= 0 ? i : 99;
+}
 import { formatMonthDay } from "@/lib/format";
 import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
@@ -48,26 +54,26 @@ function CapsPage() {
     }
   }
 
-  const playerBySlug = new Map(players.map((p) => [p.slug, p]));
+  const posByKey = new Map<string, string>();
+  for (const lineup of matches) {
+    for (const slot of lineup.slots) {
+      const key = slot.playerId || slot.name;
+      posByKey.set(key, slot.position ?? "");
+    }
+  }
   const rows = [...grid.entries()]
     .map(([key, cells]) => {
       const name = nameByKey.get(key) ?? key;
-      const slug = matchPlayerSlug(name, players);
       return {
         key,
         name,
-        slug,
+        slug: matchPlayerSlug(name, players),
         cells,
         total: cells.size,
-        player: slug ? playerBySlug.get(slug) : undefined,
+        position: posByKey.get(key) ?? "",
       };
     })
-    .sort((a, b) => {
-      if (a.player && b.player) return comparePlayers(a.player, b.player);
-      if (a.player) return -1;
-      if (b.player) return 1;
-      return a.name.localeCompare(b.name, "ja");
-    });
+    .sort((a, b) => positionRank(a.position) - positionRank(b.position) || a.name.localeCompare(b.name, "ja"));
 
   return (
     <div className="space-y-6">
