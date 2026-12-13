@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { Lineup, LineupSlot } from "@/data/lineups";
-import { matchPlayerSlug } from "@/lib/catalog";
+import { comparePlayers, matchPlayerSlug } from "@/lib/catalog";
 import { formatMonthDay } from "@/lib/format";
 import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
@@ -48,16 +48,26 @@ function CapsPage() {
     }
   }
 
+  const playerBySlug = new Map(players.map((p) => [p.slug, p]));
   const rows = [...grid.entries()]
-    .map(([key, cells]) => ({
-      key,
-      name: nameByKey.get(key) ?? key,
-      slug: matchPlayerSlug(nameByKey.get(key) ?? "", players),
-      cells,
-      total: cells.size,
-      latestNumber: [...cells.values()].at(-1)?.number ?? 99,
-    }))
-    .sort((a, b) => a.latestNumber - b.latestNumber || a.name.localeCompare(b.name, "ja"));
+    .map(([key, cells]) => {
+      const name = nameByKey.get(key) ?? key;
+      const slug = matchPlayerSlug(name, players);
+      return {
+        key,
+        name,
+        slug,
+        cells,
+        total: cells.size,
+        player: slug ? playerBySlug.get(slug) : undefined,
+      };
+    })
+    .sort((a, b) => {
+      if (a.player && b.player) return comparePlayers(a.player, b.player);
+      if (a.player) return -1;
+      if (b.player) return 1;
+      return a.name.localeCompare(b.name, "ja");
+    });
 
   return (
     <div className="space-y-6">
