@@ -55,8 +55,9 @@ function CapsPage() {
       slug: matchPlayerSlug(nameByKey.get(key) ?? "", players),
       cells,
       total: cells.size,
+      latestNumber: [...cells.values()].at(-1)?.number ?? 99,
     }))
-    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "ja"));
+    .sort((a, b) => a.latestNumber - b.latestNumber || a.name.localeCompare(b.name, "ja"));
 
   return (
     <div className="space-y-6">
