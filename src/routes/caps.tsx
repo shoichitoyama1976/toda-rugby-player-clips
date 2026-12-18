@@ -39,6 +39,8 @@ function CapsPage() {
 
   const grid = new Map<string, Map<string, Cell>>();
   const nameByKey = new Map<string, string>();
+  const startsByKey = new Map<string, number>();
+  const reservesByKey = new Map<string, number>();
 
   for (const lineup of matches) {
     let reserveIndex = 0;
@@ -64,12 +66,17 @@ function CapsPage() {
   const rows = [...grid.entries()]
     .map(([key, cells]) => {
       const name = nameByKey.get(key) ?? key;
+      const starts = startsByKey.get(key) ?? 0;
+      const reserves = reservesByKey.get(key) ?? 0;
       return {
         key,
         name,
         slug: matchPlayerSlug(name, players),
         cells,
         total: cells.size,
+        starts,
+        reserves,
+        rate: matches.length > 0 ? Math.round((cells.size / matches.length) * 100) : 0,
         position: posByKey.get(key) ?? "",
       };
     })
@@ -92,6 +99,9 @@ function CapsPage() {
               <tr>
                 <th className="sticky left-0 z-10 bg-background px-2 py-2 text-left font-medium">選手</th>
                 <th className="px-2 py-2 text-center font-medium">試合</th>
+                <th className="px-2 py-2 text-center font-medium">先発</th>
+                <th className="px-2 py-2 text-center font-medium">リザーブ</th>
+                <th className="px-2 py-2 text-center font-medium">出場率</th>
                 {matches.map((m) => (
                   <th key={m.id} className="px-1 py-2 text-center font-normal">
                     <Link to="/matches/$id" params={{ id: m.id }} className="text-accent hover:underline">
@@ -114,6 +124,9 @@ function CapsPage() {
                     )}
                   </td>
                   <td className="px-2 py-1.5 text-center tabular-nums text-muted-foreground">{row.total}</td>
+                  <td className="px-2 py-1.5 text-center tabular-nums">{row.starts}</td>
+                  <td className="px-2 py-1.5 text-center tabular-nums">{row.reserves}</td>
+                  <td className="px-2 py-1.5 text-center tabular-nums text-muted-foreground">{row.rate}%</td>
                   {matches.map((m) => {
                     const cell = row.cells.get(m.id);
                     return (
