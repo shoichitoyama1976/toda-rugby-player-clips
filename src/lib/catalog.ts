@@ -361,6 +361,7 @@ export type SheetMatch = {
   opponentScore?: number;
   side: "" | "ホーム" | "ビジター" | "中立";
   reportUrl: string;
+  highlightUrl: string;
 };
 
 function sheetDate(value: string): string {
@@ -417,6 +418,7 @@ export function matchSheet(csv: string | null | undefined): Record<string, Sheet
       opponentScore: scoreNumber(pick(row, index, ["相手得点"])),
       side: matchSide(pick(row, index, ["ホームビジター", "ホーム／ビジター"])),
       reportUrl: httpUrl(pick(row, index, ["リーグワン公式試合レポート"])) ?? "",
+      highlightUrl: httpUrl(pick(row, index, ["ハイライトURL", "ハイライト"])) ?? "",
     };
   }
   return matches;
@@ -561,6 +563,7 @@ export function buildSheetLineups(
         opponentScore: meta?.opponentScore,
         side: meta?.side || "",
         reportUrl: meta?.reportUrl || "",
+        highlightUrl: meta?.highlightUrl || "",
         slots: [],
       };
       byId.set(id, lineup);
@@ -733,6 +736,7 @@ export function parseSheet(csv: string, roster: Player[] = PLAYERS): SheetParse 
       playerSlugs: [...new Set(slugs)],
       playerNames: names,
       fromSheet: true,
+      tags: inferTags(title || ""),
     });
   }
 
@@ -1049,6 +1053,18 @@ export function articlesForPlayer(articles: Article[], slug: string, player: Pla
       article.playerSlugs.includes(slug) ||
       article.playerNames.some((name) => keys.has(foldName(name))),
   );
+}
+
+
+export function inferTags(title: string): string[] {
+  const tags: string[] = [];
+  const t = title.toLowerCase();
+  if (/インタビュー|取材|一問一答|コメント/.test(t)) tags.push("インタビュー");
+  if (/試合後|フルタイム|full.?time|敗戦|勝利/.test(t)) tags.push("試合後");
+  if (/大学|ラストイヤー|四年生|主将/.test(t)) tags.push("大学時代");
+  if (/加入|移籍|退団|契約/.test(t)) tags.push("移籍");
+  if (/キャプテン|主将|リーダー/.test(t)) tags.push("主将");
+  return tags;
 }
 
 export function searchArticles(articles: Article[], query: string): Article[] {
