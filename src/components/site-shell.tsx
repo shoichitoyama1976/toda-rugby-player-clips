@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "ホーム" },
+  { to: "/search", label: "検索" },
   { to: "/matches", label: "試合" },
   { to: "/players", label: "選手" },
   { to: "/articles", label: "記事" },
