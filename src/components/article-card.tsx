@@ -86,6 +86,9 @@ export function ArticleCard({
                 {article.sourceLabel}
               </span>
             ) : null}
+            {article.tags && article.tags.length > 0 && (
+              <span className="ml-1 text-accent">· {article.tags.join(" · ")}</span>
+            )}
           </time>
           <button
             type="button"
