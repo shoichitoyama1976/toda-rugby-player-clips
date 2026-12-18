@@ -174,6 +174,7 @@ export type Article = {
   playerSlugs: string[];
   playerNames: string[];
   fromSheet?: boolean;
+  tags?: string[];
 };
 
 export const SHEET_COLUMNS = [
