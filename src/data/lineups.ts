@@ -30,6 +30,7 @@ export type Lineup = {
   side?: "" | "ホーム" | "ビジター" | "中立";
   /** リーグワン公式の試合レポート。公式戦だけで、空なら出さない。 */
   reportUrl?: string;
+  highlightUrl?: string;
   slots: LineupSlot[];
 };
 
