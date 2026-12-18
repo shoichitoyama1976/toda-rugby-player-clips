@@ -92,6 +92,11 @@ function MatchPage() {
         {lineup.reportUrl ? (
           <p className="mt-3">
             <ReportLink href={lineup.reportUrl} />
+            {lineup.highlightUrl && (
+              <a href={lineup.highlightUrl} target="_blank" rel="noreferrer" className="text-sm text-accent hover:underline">
+                試合ハイライト
+              </a>
+            )}
           </p>
         ) : null}
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
