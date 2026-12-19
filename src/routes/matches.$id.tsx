@@ -99,6 +99,16 @@ function MatchPage() {
             )}
           </p>
         ) : null}
+        {(lineup.attendance || lineup.weather || lineup.referee || lineup.tries) && (
+          <div className="mt-3 space-y-1 text-sm text-muted-foreground">
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              {lineup.attendance && <span>👥 {lineup.attendance}人</span>}
+              {lineup.weather && <span>🌤️ {lineup.weather}</span>}
+              {lineup.referee && <span>🎽 {lineup.referee}</span>}
+            </div>
+            {lineup.tries && <p>🏉 トライ: {lineup.tries}</p>}
+          </div>
+        )}
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           名前をタップすると、その選手の記事一覧へ進みます。下の参照元が、このメンバーの元の投稿です。
         </p>
