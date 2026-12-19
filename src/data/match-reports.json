@@ -4,6 +4,15 @@
     "attendance": "666",
     "weather": "くもり時々雨/微風",
     "referee": "池田韻",
-    "tries": "マクラフリン2, 沢村2, ミカエリトゥ1, 臼田1, 古川1"
+    "assistantReferees": ["延原梨輝翔", "浜田修平", "野口和泰", "西崎一貴", "野口公希"],
+    "tries": [
+      {"half": "前半", "minute": 7, "scorer": "ローカン・マクラフリン"},
+      {"half": "前半", "minute": 10, "scorer": "アントニオ・ミカエリトゥ"},
+      {"half": "前半", "minute": 17, "scorer": "沢村舜"},
+      {"half": "前半", "minute": 28, "scorer": "臼田湧人"},
+      {"half": "後半", "minute": 40, "scorer": "ローカン・マクラフリン"},
+      {"half": "後半", "minute": 31, "scorer": "沢村舜"},
+      {"half": "後半", "minute": 33, "scorer": "古川拓実"}
+    ]
   }
 }
