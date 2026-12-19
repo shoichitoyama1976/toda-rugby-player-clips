@@ -34,7 +34,8 @@ export type Lineup = {
   attendance?: string;
   weather?: string;
   referee?: string;
-  tries?: string;
+  assistantReferees?: string[];
+  tries?: { half: string; minute: number; scorer: string }[];
   slots: LineupSlot[];
 };
 
