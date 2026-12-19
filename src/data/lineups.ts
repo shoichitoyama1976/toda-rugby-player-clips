@@ -31,6 +31,10 @@ export type Lineup = {
   /** リーグワン公式の試合レポート。公式戦だけで、空なら出さない。 */
   reportUrl?: string;
   highlightUrl?: string;
+  attendance?: string;
+  weather?: string;
+  referee?: string;
+  tries?: string;
   slots: LineupSlot[];
 };
 
