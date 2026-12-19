@@ -366,7 +366,8 @@ export type SheetMatch = {
   attendance?: string;
   weather?: string;
   referee?: string;
-  tries?: string;
+  assistantReferees?: string[];
+  tries?: { half: string; minute: number; scorer: string }[];
 };
 
 function sheetDate(value: string): string {
@@ -427,7 +428,7 @@ export function matchSheet(csv: string | null | undefined): Record<string, Sheet
       attendance: pick(row, index, ["来場者数", "観客数"]) || undefined,
       weather: pick(row, index, ["天気"]) || undefined,
       referee: pick(row, index, ["レフリー", "主審"]) || undefined,
-      tries: pick(row, index, ["トライ", "トライスコアラー"]) || undefined,
+
     };
   }
   return matches;
@@ -576,7 +577,8 @@ export function buildSheetLineups(
         attendance: (matchReports as Record<string, {attendance?: string}>)[id]?.attendance,
         weather: (matchReports as Record<string, {weather?: string}>)[id]?.weather,
         referee: (matchReports as Record<string, {referee?: string}>)[id]?.referee,
-        tries: (matchReports as Record<string, {tries?: string}>)[id]?.tries,
+        assistantReferees: (matchReports as Record<string, {assistantReferees?: string[]}>)[id]?.assistantReferees,
+        tries: (matchReports as Record<string, {tries?: {half: string; minute: number; scorer: string}[]}>)[id]?.tries,
         slots: [],
       };
       byId.set(id, lineup);
