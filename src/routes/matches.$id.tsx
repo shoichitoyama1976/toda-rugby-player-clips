@@ -104,8 +104,8 @@ function MatchPage() {
             <div className="flex flex-wrap gap-x-4 gap-y-1">
               {lineup.attendance && <span>👥 {lineup.attendance}人</span>}
               {lineup.weather && <span>🌤️ {lineup.weather}</span>}
-              {lineup.referee && <span>🎽 {lineup.referee}</span>}
             </div>
+            {lineup.referee && <p>🎽 {lineup.referee}</p>}
             {lineup.assistantReferees && lineup.assistantReferees.length > 0 && (
               <p>アシスタント: {lineup.assistantReferees.join("、")}</p>
             )}
