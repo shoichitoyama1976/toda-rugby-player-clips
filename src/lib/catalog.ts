@@ -1,3 +1,4 @@
+import matchReports from "@/data/match-reports.json";
 import { SEED_ARTICLES } from "@/data/articles";
 import { OFFICIAL_PROFILES } from "@/data/official-profiles";
 import { PLAYERS, PLAYER_BY_SLUG } from "@/data/players";
@@ -572,10 +573,10 @@ export function buildSheetLineups(
         side: meta?.side || "",
         reportUrl: meta?.reportUrl || "",
         highlightUrl: meta?.highlightUrl || "",
-        attendance: meta?.attendance,
-        weather: meta?.weather,
-        referee: meta?.referee,
-        tries: meta?.tries,
+        attendance: (matchReports as Record<string, {attendance?: string}>)[id]?.attendance,
+        weather: (matchReports as Record<string, {weather?: string}>)[id]?.weather,
+        referee: (matchReports as Record<string, {referee?: string}>)[id]?.referee,
+        tries: (matchReports as Record<string, {tries?: string}>)[id]?.tries,
         slots: [],
       };
       byId.set(id, lineup);
