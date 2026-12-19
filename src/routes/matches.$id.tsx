@@ -100,13 +100,25 @@ function MatchPage() {
           </p>
         ) : null}
         {(lineup.attendance || lineup.weather || lineup.referee || lineup.tries) && (
-          <div className="mt-3 space-y-1 text-sm text-muted-foreground">
+          <div className="mt-3 space-y-2 text-sm text-muted-foreground">
             <div className="flex flex-wrap gap-x-4 gap-y-1">
               {lineup.attendance && <span>👥 {lineup.attendance}人</span>}
               {lineup.weather && <span>🌤️ {lineup.weather}</span>}
               {lineup.referee && <span>🎽 {lineup.referee}</span>}
             </div>
-            {lineup.tries && <p>🏉 トライ: {lineup.tries}</p>}
+            {lineup.assistantReferees && lineup.assistantReferees.length > 0 && (
+              <p>アシスタント: {lineup.assistantReferees.join("、")}</p>
+            )}
+            {lineup.tries && lineup.tries.length > 0 && (
+              <div>
+                <p className="font-medium">🏉 トライ</p>
+                <ul className="mt-1 space-y-0.5">
+                  {lineup.tries.map((t, i) => (
+                    <li key={i}>{t.half} {t.minute}分 {t.scorer}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         )}
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
