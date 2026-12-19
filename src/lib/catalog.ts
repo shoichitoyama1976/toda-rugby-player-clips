@@ -362,6 +362,10 @@ export type SheetMatch = {
   side: "" | "ホーム" | "ビジター" | "中立";
   reportUrl: string;
   highlightUrl: string;
+  attendance?: string;
+  weather?: string;
+  referee?: string;
+  tries?: string;
 };
 
 function sheetDate(value: string): string {
@@ -419,6 +423,10 @@ export function matchSheet(csv: string | null | undefined): Record<string, Sheet
       side: matchSide(pick(row, index, ["ホームビジター", "ホーム／ビジター"])),
       reportUrl: httpUrl(pick(row, index, ["リーグワン公式試合レポート"])) ?? "",
       highlightUrl: httpUrl(pick(row, index, ["ハイライトURL", "ハイライト"])) ?? "",
+      attendance: pick(row, index, ["来場者数", "観客数"]) || undefined,
+      weather: pick(row, index, ["天気"]) || undefined,
+      referee: pick(row, index, ["レフリー", "主審"]) || undefined,
+      tries: pick(row, index, ["トライ", "トライスコアラー"]) || undefined,
     };
   }
   return matches;
@@ -564,6 +572,10 @@ export function buildSheetLineups(
         side: meta?.side || "",
         reportUrl: meta?.reportUrl || "",
         highlightUrl: meta?.highlightUrl || "",
+        attendance: meta?.attendance,
+        weather: meta?.weather,
+        referee: meta?.referee,
+        tries: meta?.tries,
         slots: [],
       };
       byId.set(id, lineup);
