@@ -4,15 +4,74 @@
     "attendance": "666",
     "weather": "くもり時々雨/微風",
     "referee": "池田韻",
-    "assistantReferees": ["延原梨輝翔", "浜田修平", "野口和泰", "西崎一貴", "野口公希"],
+    "assistantReferees": [
+      "延原梨輝翔",
+      "浜田修平",
+      "野口和泰",
+      "西崎一貴",
+      "野口公希"
+    ],
     "tries": [
-      {"half": "前半", "minute": 7, "scorer": "ローカン・マクラフリン"},
-      {"half": "前半", "minute": 10, "scorer": "アントニオ・ミカエリトゥ"},
-      {"half": "前半", "minute": 17, "scorer": "沢村舜"},
-      {"half": "前半", "minute": 28, "scorer": "臼田湧人"},
-      {"half": "後半", "minute": 40, "scorer": "ローカン・マクラフリン"},
-      {"half": "後半", "minute": 31, "scorer": "沢村舜"},
-      {"half": "後半", "minute": 33, "scorer": "古川拓実"}
+      {
+        "half": "前半",
+        "minute": 7,
+        "scorer": "ローカン・マクラフリン"
+      },
+      {
+        "half": "前半",
+        "minute": 10,
+        "scorer": "アントニオ・ミカエリトゥ"
+      },
+      {
+        "half": "前半",
+        "minute": 17,
+        "scorer": "沢村舜"
+      },
+      {
+        "half": "前半",
+        "minute": 28,
+        "scorer": "臼田湧人"
+      },
+      {
+        "half": "後半",
+        "minute": 40,
+        "scorer": "ローカン・マクラフリン"
+      },
+      {
+        "half": "後半",
+        "minute": 31,
+        "scorer": "沢村舜"
+      },
+      {
+        "half": "後半",
+        "minute": 33,
+        "scorer": "古川拓実"
+      }
+    ]
+  },
+  "20261220-red-dolphins": {
+    "url": "https://league-one.jp/match/31041/print",
+    "attendance": "402",
+    "weather": "雨/弱風",
+    "referee": "山谷亮介",
+    "assistantReferees": [
+      "松井洋輔",
+      "高良旭",
+      "土濃塚好啓",
+      "新井穂",
+      "中村光"
+    ],
+    "tries": [
+      {
+        "half": "前半",
+        "minute": 19,
+        "scorer": "斉藤大智"
+      },
+      {
+        "half": "後半",
+        "minute": 31,
+        "scorer": "パトリック・マクカラン"
+      }
     ]
   }
 }
