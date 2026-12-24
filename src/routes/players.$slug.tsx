@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { POSITION_LABEL, POSITION_UNIT } from "@/data/types";
 import { articlesForPlayer, findPlayer, instagramHandle, noteHandle, playerCareer, xHandle } from "@/lib/catalog";
 import { ageFromBirthday, formatDate, formatTokyoDate, yearsOnRoster } from "@/lib/format";
-import { catalogFromHeadMatches, clipCount, playerJsonLd, playerSeo, SITE_NAME } from "@/lib/seo";
+import { breadcrumbJsonLd, catalogFromHeadMatches, clipCount, playerJsonLd, playerSeo, SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
 
 const LEGACY_PLAYER_SLUGS: Record<string, string> = {
@@ -72,6 +72,10 @@ function PlayerPage() {
     ? "https://www.gettyimages.com/photos/hayden-cripps"
     : undefined;
   const personLd = playerJsonLd(origin, player, clips);
+  const breadcrumbLd = breadcrumbJsonLd(origin, [
+    { name: "選手一覧", path: "/players" },
+    { name: player.name, path: `/players/${player.slug}` },
+  ]);
   const notice = notices.find((item) => item.playerSlug === player.slug);
 
   const glance = [
@@ -114,6 +118,7 @@ function PlayerPage() {
   return (
     <div className="space-y-12">
       {personLd ? <JsonLd data={personLd} /> : null}
+      {breadcrumbLd ? <JsonLd data={breadcrumbLd} /> : null}
       <header className="border-b border-border pb-6">
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-[11px] tracking-[0.22em] text-accent">{roleLine}</p>
