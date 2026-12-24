@@ -214,6 +214,8 @@ function CapsPage() {
                   <thead>
                     <tr>
                       <th className="sticky left-0 z-10 bg-background px-2 py-2 text-left font-medium">選手</th>
+                      <th className="px-2 py-2 text-center font-medium">試合</th>
+                      <th className="px-2 py-2 text-center font-medium">PT</th>
                       {season.matches.map((m) => (
                         <th key={m.id} className="px-1 py-2 text-center font-normal">
                           {m.date.slice(5)}
@@ -257,12 +259,14 @@ function CapsPage() {
                               totalMins += 80;
                             }
                           }
-                          return { ...player, primaryNum, totalMins };
+                          return { ...player, primaryNum, totalMins, totalApps: entries.length };
                         })
                         .sort((a, b) => a.primaryNum - b.primaryNum || b.totalMins - a.totalMins)
                         .map((player) => (
                           <tr key={player.name} className="border-t border-border">
                             <td className="sticky left-0 z-10 bg-background px-2 py-1 whitespace-nowrap">{player.name}</td>
+                            <td className="px-2 py-1 text-center">{player.totalApps ?? player.appearances.size}</td>
+                            <td className="px-2 py-1 text-center">{player.totalMins ?? 0}'</td>
                             {season.matches.map((m) => {
                               const num = player.appearances.get(m.id);
                               const mins = num && "subs" in m && m.subs ? calcMinutes(num, m.subs) : (num && num <= 15 ? 80 : null);
