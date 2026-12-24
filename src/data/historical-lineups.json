@@ -1171,6 +1171,89 @@
       "label": "2025-2026シーズン",
       "matches": [
         {
+          "id": "20251214-luriro",
+          "date": "2025/12/14",
+          "opponent": "ルリーロ福岡",
+          "matchId": "29421",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "アピサロメ・ボギドラウ",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "ゼイン・マロルト",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "半田巧",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "横山大輔",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "大城海",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "アントニオ・ミカエリトゥ",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "髙橋拓行",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "沢村舜",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
           "id": "20251221-red-regulions",
           "date": "2025/12/21",
           "opponent": "中国電力レッドレグリオンズ",
@@ -1220,9 +1303,868 @@
               "num": 9,
               "name": "大嶌一平",
               "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "大城海",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "アントニオ・ミカエリトゥ",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "髙橋拓行",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "沢村舜",
+              "pos": "FB"
             }
-          ],
-          "captain": null
+          ]
+        },
+        {
+          "id": "20260110-secom",
+          "date": "2026/01/10",
+          "opponent": "狭山セコムラガッツ",
+          "matchId": "29425",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "ゼイン・マロルト",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "アピサロメ・ボギドラウ",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "半田巧",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "パトリック・マクカラン",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "大城海",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "アントニオ・ミカエリトゥ",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "新野翼",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "沢村舜",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260131-water-gush",
+          "date": "2026/01/31",
+          "opponent": "クリタウォーターガッシュ昭島",
+          "matchId": "29431",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "河野大地",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "臼田湧人",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "牧野真也",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "パトリック・マクカラン",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "沢村舜",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "髙橋拓行",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "新野翼",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260207-skyactivs",
+          "date": "2026/02/07",
+          "opponent": "マツダスカイアクティブズ広島",
+          "matchId": "29434",
+          "starters": [
+            {
+              "num": 1,
+              "name": "江木畠悠加",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "河野大地",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "牧野真也",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "臼田湧人",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "パトリック・マクカラン",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "沢村舜",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "髙橋拓行",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "モーゼス・ジョーンズ",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260228-secom",
+          "date": "2026/02/28",
+          "opponent": "狭山セコムラガッツ",
+          "matchId": "29442",
+          "starters": [
+            {
+              "num": 1,
+              "name": "野崎伊織",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "臼田湧人",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "ゼイン・マロルト",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "半田巧",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "横山大輔",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "多田潤平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "沢村舜",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "太田景親",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "アントニオ・ミカエリトゥ",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "髙橋拓行",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "土井將聖",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260307-luriro",
+          "date": "2026/03/07",
+          "opponent": "ルリーロ福岡",
+          "matchId": "29443",
+          "starters": [
+            {
+              "num": 1,
+              "name": "江木畠悠加",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "林琉輝",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "牧野真也",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "ゼイン・マロルト",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "半田巧",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "横山大輔",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "多田潤平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "沢村舜",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "太田景親",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "モーゼス・ジョーンズ",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260321-water-gush",
+          "date": "2026/03/21",
+          "opponent": "クリタウォーターガッシュ昭島",
+          "matchId": "29446",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "臼田湧人",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "横山大輔",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "パトリック・マクカラン",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "沢村舜",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "太田景親",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "新野翼",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260405-secom",
+          "date": "2026/04/05",
+          "opponent": "狭山セコムラガッツ",
+          "matchId": "29450",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "臼田湧人",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "横山大輔",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "パトリック・マクカラン",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "沢村舜",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "太田景親",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "新野翼",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260411-skyactivs",
+          "date": "2026/04/11",
+          "opponent": "マツダスカイアクティブズ広島",
+          "matchId": "29452",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "小川正志",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "横山大輔",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "パトリック・マクカラン",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "大城海",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "アントニオ・ミカエリトゥ",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "太田景親",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "新野翼",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260426-water-gush",
+          "date": "2026/04/26",
+          "opponent": "クリタウォーターガッシュ昭島",
+          "matchId": "29456",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "臼田湧人",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "横山大輔",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "パトリック・マクカラン",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "大城海",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "古川拓実",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "髙橋拓行",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "沢村舜",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20260503-red-regulions",
+          "date": "2026/05/03",
+          "opponent": "中国電力レッドレグリオンズ",
+          "matchId": "29459",
+          "starters": [
+            {
+              "num": 1,
+              "name": "江木畠悠加",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "河野大地",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "臼田湧人",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "横山大輔",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "パトリック・マクカラン",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "大城海",
+              "pos": "SO"
+            },
+            {
+              "num": 11,
+              "name": "土井將聖",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "アントニオ・ミカエリトゥ",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "髙橋拓行",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "沢村舜",
+              "pos": "FB"
+            }
+          ]
         }
       ]
     }
