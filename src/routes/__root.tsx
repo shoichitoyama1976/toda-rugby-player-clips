@@ -33,6 +33,10 @@ export const Route = createRootRoute({
           "ヤクルトレビンズ戸田の選手が登場した記事を、選手や媒体ごとにたどる非公式の一覧です。本文は転載しません。",
       },
       { name: "theme-color", content: "#0c1018" },
+      { property: "og:site_name", content: APP_NAME },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "ja_JP" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
