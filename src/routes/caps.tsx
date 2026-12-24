@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import type { Lineup, LineupSlot } from "@/data/lineups";
 import { matchPlayerSlug } from "@/lib/catalog";
 
@@ -91,6 +92,8 @@ function CapsPage() {
 
   const filterPlayer = filterSlug ? players.find((p) => p.slug === filterSlug) : null;
 
+  const [open, setOpen] = useState(true);
+
   return (
     <div className="space-y-6">
       <header className="max-w-2xl">
@@ -107,6 +110,16 @@ function CapsPage() {
       {matches.length === 0 ? (
         <p className="text-sm text-muted-foreground">公式戦の出場メンバーはまだありません。</p>
       ) : (
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
+          >
+            <span>2026-2027シーズン</span>
+            <span className="text-muted-foreground">{open ? "▲" : "▼"}</span>
+          </button>
+          {open && (
         <div className="overflow-x-auto">
           <table className="min-w-full border-collapse text-sm">
             <thead>
@@ -158,6 +171,8 @@ function CapsPage() {
               ))}
             </tbody>
           </table>
+        </div>
+          )}
         </div>
       )}
     </div>
