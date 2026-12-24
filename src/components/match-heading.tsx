@@ -71,7 +71,7 @@ export function ReportLink({ href }: { href?: string }) {
       rel="noreferrer"
       className="inline-flex min-h-11 items-center text-sm text-accent hover:text-foreground"
     >
-      リーグワン公式の試合レポートを開く
+      公式記録を開く
     </a>
   );
 }
