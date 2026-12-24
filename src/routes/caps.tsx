@@ -11,6 +11,7 @@ function positionRank(pos: string): number {
 import { formatMonthDay } from "@/lib/format";
 import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
+import historicalData from "@/data/historical-lineups.json";
 
 type Search = { player?: string };
 
@@ -92,7 +93,8 @@ function CapsPage() {
 
   const filterPlayer = filterSlug ? players.find((p) => p.slug === filterSlug) : null;
 
-  const [open, setOpen] = useState(true);
+  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true });
+  const toggleSeason = (key: string) => setOpenSeasons((prev) => ({ ...prev, [key]: !prev[key] }));
 
   return (
     <div className="space-y-6">
@@ -113,13 +115,13 @@ function CapsPage() {
         <div className="space-y-2">
           <button
             type="button"
-            onClick={() => setOpen(!open)}
+            onClick={() => toggleSeason("2026-27")}
             className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
           >
             <span>2026-2027シーズン</span>
-            <span className="text-muted-foreground">{open ? "▲" : "▼"}</span>
+            <span className="text-muted-foreground">{openSeasons["2026-27"] ? "▲" : "▼"}</span>
           </button>
-          {open && (
+          {openSeasons["2026-27"] && (
         <div className="overflow-x-auto">
           <table className="min-w-full border-collapse text-sm">
             <thead>
@@ -175,6 +177,45 @@ function CapsPage() {
           )}
         </div>
       )}
+      {/* Historical seasons */}
+      {Object.entries(historicalData.seasons).reverse().map(([key, season]) => (
+        season.matches.length > 0 && (
+          <div key={key} className="space-y-2">
+            <button
+              type="button"
+              onClick={() => toggleSeason(key)}
+              className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
+            >
+              <span>{season.label}</span>
+              <span className="text-muted-foreground">{openSeasons[key] ? "▲" : "▼"}</span>
+            </button>
+            {openSeasons[key] && (
+              <div className="overflow-x-auto">
+                <table className="min-w-full border-collapse text-sm">
+                  <thead>
+                    <tr>
+                      <th className="sticky left-0 z-10 bg-background px-2 py-2 text-left font-medium">選手</th>
+                      {season.matches.map((m) => (
+                        <th key={m.id} className="px-1 py-2 text-center font-normal">
+                          {m.date.slice(5)}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {/* Placeholder for historical data display */}
+                    <tr>
+                      <td colSpan={season.matches.length + 1} className="px-2 py-4 text-center text-muted-foreground">
+                        {season.matches.length}試合のデータ
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )
+      ))}
     </div>
   );
 }
