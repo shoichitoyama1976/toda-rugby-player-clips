@@ -11,6 +11,7 @@ Allow: /
 Disallow: /inbox
 Disallow: /saved
 Disallow: /articles?media=
+Disallow: /corrections?slug=
 
 Sitemap: ${origin}/sitemap.xml
 `;
