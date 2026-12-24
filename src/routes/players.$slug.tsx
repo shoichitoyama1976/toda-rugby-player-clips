@@ -9,6 +9,7 @@ import { articlesForPlayer, findPlayer, instagramHandle, noteHandle, playerCaree
 import { ageFromBirthday, formatDate, formatTokyoDate, yearsOnRoster } from "@/lib/format";
 import { breadcrumbJsonLd, catalogFromHeadMatches, clipCount, playerJsonLd, playerSeo, SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
+import historicalData from "@/data/historical-lineups.json";
 
 const LEGACY_PLAYER_SLUGS: Record<string, string> = {
   "saito-sota-36": "saito-sota",
@@ -78,7 +79,18 @@ function PlayerPage() {
   ]);
   const notice = notices.find((item) => item.playerSlug === player.slug);
 
+  // Calculate League One caps
+  let leagueOneCaps = 0;
+  for (const season of Object.values(historicalData.seasons)) {
+    for (const m of season.matches) {
+      const inStarters = m.starters?.some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+      const inReserves = m.reserves?.some((r) => r.name === player.name || r.name === player.name.replace(/\s/g, ""));
+      if (inStarters || inReserves) leagueOneCaps++;
+    }
+  }
+
   const glance = [
+    leagueOneCaps > 0 ? { label: "リーグワンキャップ数", value: `${leagueOneCaps}`, unit: "" } : null,
     player.heightCm ? { label: "身長", value: `${player.heightCm}`, unit: "cm" } : null,
     player.weightKg ? { label: "体重", value: `${player.weightKg}`, unit: "kg" } : null,
     age !== undefined ? { label: "年齢", value: `${age}`, unit: "歳" } : null,
