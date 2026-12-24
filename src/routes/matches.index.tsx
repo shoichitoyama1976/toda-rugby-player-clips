@@ -22,7 +22,7 @@ export const Route = createFileRoute("/matches/")({
 
 function MatchesPage() {
   const { lineups, teams } = useCatalog();
-  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true, "2025-26": false, "2024-25": false, "rising": false, "preseason": false });
+  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({});
   const toggleSeason = (key: string) => setOpenSeasons((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const sorted = [...lineups].sort((a, b) => a.date.localeCompare(b.date));
@@ -79,6 +79,25 @@ function MatchesPage() {
           )}
         </div>
       ) : null}
+      {preseason.length > 0 ? (
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={() => toggleSeason("preseason")}
+            className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
+          >
+            <span>2026 プレシーズンマッチ</span>
+            <span className="text-muted-foreground">{openSeasons["preseason"] ? "▲" : "▼"}</span>
+          </button>
+          {openSeasons["preseason"] && (
+            <div className="grid gap-3">
+              {preseason.map((lineup) => (
+                <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
+              ))}
+            </div>
+          )}
+        </div>
+      ) : null}
       {["2025-26", "2024-25"].map((seasonKey) => {
         const season = historicalData.seasons[seasonKey];
         if (!season || season.matches.length === 0) return null;
@@ -111,25 +130,7 @@ function MatchesPage() {
           </div>
         );
       })}
-      {preseason.length > 0 ? (
-        <div className="space-y-2">
-          <button
-            type="button"
-            onClick={() => toggleSeason("preseason")}
-            className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
-          >
-            <span>2026 プレシーズンマッチ</span>
-            <span className="text-muted-foreground">{openSeasons["preseason"] ? "▲" : "▼"}</span>
-          </button>
-          {openSeasons["preseason"] && (
-            <div className="grid gap-3">
-              {preseason.map((lineup) => (
-                <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
-              ))}
-            </div>
-          )}
-        </div>
-      ) : null}
+      
     </div>
   );
 }
