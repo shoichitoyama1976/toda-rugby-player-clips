@@ -1,0 +1,265 @@
+{
+  "seasons": {
+    "2024-25": {
+      "label": "2024-2025シーズン",
+      "matches": [
+        {
+          "id": "20241222-luriro",
+          "date": "2024/12/22",
+          "opponent": "ルリーロ福岡",
+          "matchId": "27611",
+          "starters": [
+            {
+              "num": 1,
+              "name": "谷峻輔",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "川地光節",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "河野大地",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "小川正志",
+              "pos": "LO"
+            },
+            {
+              "num": 11,
+              "name": "石川陽輝",
+              "pos": "WTB"
+            },
+            {
+              "num": 12,
+              "name": "アントニオ・ミカエリトゥ",
+              "pos": "CTB"
+            },
+            {
+              "num": 13,
+              "name": "白井吾士矛",
+              "pos": "CTB"
+            },
+            {
+              "num": 14,
+              "name": "髙橋拓行",
+              "pos": "WTB"
+            },
+            {
+              "num": 15,
+              "name": "太田景親",
+              "pos": "FB"
+            }
+          ]
+        },
+        {
+          "id": "20241228-water-gush",
+          "date": "2024/12/28",
+          "opponent": "クリタウォーターガッシュ昭島",
+          "matchId": "27612",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "小川正志",
+              "pos": "LO"
+            }
+          ]
+        },
+        {
+          "id": "20250405-red-regulions",
+          "date": "2025/04/05",
+          "opponent": "中国電力レッドレグリオンズ",
+          "matchId": "27641",
+          "starters": [
+            {
+              "num": 1,
+              "name": "野崎伊織",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "上片風馬",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "小川正志",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "横山大輔",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "大石力也",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "ジェイコブ・マティウ",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "ニック・イブミー",
+              "pos": "SO"
+            }
+          ]
+        },
+        {
+          "id": "20250420-skyactivs",
+          "date": "2025/04/20",
+          "opponent": "マツダスカイアクティブズ広島",
+          "matchId": "27645",
+          "starters": [
+            {
+              "num": 1,
+              "name": "野崎伊織",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "川地光節",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "小川正志",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "横山大輔",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "臼田湧人",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "大石力也",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "多田潤平",
+              "pos": "SH"
+            },
+            {
+              "num": 10,
+              "name": "ニック・イブミー",
+              "pos": "SO"
+            }
+          ]
+        }
+      ]
+    },
+    "2025-26": {
+      "label": "2025-2026シーズン",
+      "matches": [
+        {
+          "id": "20251221-red-regulions",
+          "date": "2025/12/21",
+          "opponent": "中国電力レッドレグリオンズ",
+          "matchId": "29423",
+          "starters": [
+            {
+              "num": 1,
+              "name": "石井清",
+              "pos": "PR"
+            },
+            {
+              "num": 2,
+              "name": "谷峻輔",
+              "pos": "HO"
+            },
+            {
+              "num": 3,
+              "name": "古屋篤史",
+              "pos": "PR"
+            },
+            {
+              "num": 4,
+              "name": "アピサロメ・ボギドラウ",
+              "pos": "LO"
+            },
+            {
+              "num": 5,
+              "name": "ゼイン・マロルト",
+              "pos": "LO"
+            },
+            {
+              "num": 6,
+              "name": "半田巧",
+              "pos": "FL"
+            },
+            {
+              "num": 7,
+              "name": "占部航典",
+              "pos": "FL"
+            },
+            {
+              "num": 8,
+              "name": "横山大輔",
+              "pos": "NO8"
+            },
+            {
+              "num": 9,
+              "name": "大嶌一平",
+              "pos": "SH"
+            }
+          ],
+          "captain": null
+        }
+      ]
+    }
+  }
+}
