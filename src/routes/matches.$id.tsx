@@ -6,7 +6,7 @@ import { formatMonthDay } from "@/lib/format";
 import { catalogFromHeadMatches, SITE_NAME, sportsEventJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { useCatalog } from "@/lib/use-catalog";
-import historicalData from "@/data/historical-lineups.json";
+import { HISTORICAL_LINEUPS } from "@/data/historical-lineups";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/matches/$id")({
@@ -60,21 +60,10 @@ function MatchPage() {
   const { id } = Route.useParams();
   const resolved = LEGACY_MATCH_IDS[id] ?? id;
   const { players, countBySlug, lineups, teams } = useCatalog();
-  const lineup = lineups.find((item) => item.id === resolved);
-  
-  // Check historical data if not found in lineups
-  let historicalMatch = null;
-  if (!lineup) {
-    for (const season of Object.values(historicalData.seasons)) {
-      const found = season.matches.find((m) => m.id === resolved);
-      if (found) {
-        historicalMatch = found;
-        break;
-      }
-    }
-  }
+  const lineup = lineups.find((item) => item.id === resolved) 
+    ?? HISTORICAL_LINEUPS.find((item) => item.id === resolved);
 
-  if (!lineup && !historicalMatch) {
+  if (!lineup) {
     return (
       <div className="space-y-3">
         <h1 className="font-display text-3xl">この試合は見当たりません</h1>
@@ -93,81 +82,6 @@ function MatchPage() {
     venue: lineup.venue,
     kickoff: lineup.kickoff,
   });
-
-  // Historical match display
-  if (historicalMatch) {
-    return (
-      <div className="space-y-6">
-        <header className="max-w-2xl">
-          <p className="text-[11px] tracking-[0.18em] text-accent">リーグワン</p>
-          <h1 className="mt-2 font-display text-3xl leading-tight tracking-tight">ヤクルトレビンズ戸田 vs {historicalMatch.opponent}</h1>
-          {historicalMatch.score?.home != null && historicalMatch.score?.away != null && (
-            <div className="mt-2 text-2xl font-bold">{historicalMatch.score.home} - {historicalMatch.score.away}</div>
-          )}
-          <div className="mt-3 space-y-1 text-sm text-muted-foreground">
-            <p>📆 {historicalMatch.date}</p>
-            {historicalMatch.kickoff && <p>🕜 {historicalMatch.kickoff} K.O.</p>}
-            {historicalMatch.venue && (
-              <p>
-                🏟️ {historicalMatch.venue}（{historicalMatch.side || "未定"}）
-                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(historicalMatch.venue)}`} target="_blank" rel="noreferrer" className="ml-2 text-accent hover:underline">Google Map</a>
-              </p>
-            )}
-          </div>
-          {historicalMatch.referee && <p className="mt-3 text-sm">🎽 {historicalMatch.referee}</p>}
-          {historicalMatch.tries && historicalMatch.tries.length > 0 && (
-            <div className="mt-3">
-              <p className="font-medium">🏉 トライ</p>
-              <ul className="mt-1 text-sm text-muted-foreground">
-                {historicalMatch.tries?.filter((t) => t.team?.includes("戸田")).map((t, i) => (
-                  <li key={i}>{t.minute} {t.scorer}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </header>
-        <section>
-          <h2 className="font-display text-xl tracking-tight">先発</h2>
-          <div className="mt-3 grid gap-2">
-            {historicalMatch.starters?.map((s) => {
-              const slug = matchPlayerSlug(s.name, players);
-              const player = slug ? players.find((item) => item.slug === slug) : undefined;
-              return (
-                <div key={s.num} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2">
-                  <span className="w-6 text-center tabular-nums">{s.num}</span>
-                  {player ? (
-                    <Link to="/players/$slug" params={{ slug: player.slug }} className="hover:text-accent">{s.name}</Link>
-                  ) : (
-                    <span>{s.name}</span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-        <section>
-          <h2 className="font-display text-xl tracking-tight">リザーブ</h2>
-          <div className="mt-3 grid gap-2">
-            {historicalMatch.reserves?.map((r) => {
-              const slug = matchPlayerSlug(r.name, players);
-              const player = slug ? players.find((item) => item.slug === slug) : undefined;
-              return (
-                <div key={r.num} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2">
-                  <span className="w-6 text-center tabular-nums">{r.num}</span>
-                  {player ? (
-                    <Link to="/players/$slug" params={{ slug: player.slug }} className="hover:text-accent">{r.name}</Link>
-                  ) : (
-                    <span>{r.name}</span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-        <Link to="/matches" className="text-sm text-accent">試合メンバーへ戻る</Link>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-6">
