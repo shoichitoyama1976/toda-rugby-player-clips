@@ -20,6 +20,9 @@ export const Route = createFileRoute("/corrections")({
   validateSearch: (search: Record<string, unknown>): Search => ({
     slug: typeof search.slug === "string" ? search.slug : undefined,
   }),
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://toda-rugby-player-clips.app/corrections" }],
+  }),
   component: CorrectionsPage,
 });
 
