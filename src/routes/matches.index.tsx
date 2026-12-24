@@ -24,9 +24,10 @@ function MatchesPage() {
   const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true });
   const toggleSeason = (key: string) => setOpenSeasons((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  const league = lineups.filter((l) => l.label.startsWith("リーグワン") && !l.label.includes("ライジング"));
-  const rising = lineups.filter((l) => l.label.includes("ライジング"));
-  const preseason = lineups.filter((l) => !l.label.startsWith("リーグワン"));
+  const sorted = [...lineups].sort((a, b) => a.date.localeCompare(b.date));
+  const league = sorted.filter((l) => l.label.startsWith("リーグワン") && !l.label.includes("ライジング"));
+  const rising = sorted.filter((l) => l.label.includes("ライジング"));
+  const preseason = sorted.filter((l) => !l.label.startsWith("リーグワン"));
 
   return (
     <div className="space-y-6">
