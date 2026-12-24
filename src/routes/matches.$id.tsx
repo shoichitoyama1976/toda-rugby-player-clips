@@ -37,6 +37,8 @@ const UNITS: Array<{ id: LineupUnit; label: string; note?: string }> = [
 ];
 
 const LEGACY_MATCH_IDS: Record<string, string> = {
+  "20261003-bluesharks": "20261003-blue-sharks",
+  "20261121-hino": "20261121-red-dolphins",
   "20261031-akishima": "20261031-water-gush",
   "20261213-leleo": "20261213-luriro",
   "20261220-hino": "20261220-red-dolphins",
