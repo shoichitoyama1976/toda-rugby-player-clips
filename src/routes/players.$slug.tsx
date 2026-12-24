@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate, redirect } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { ArticleCard } from "@/components/article-card";
@@ -10,7 +10,17 @@ import { ageFromBirthday, formatDate, formatTokyoDate, yearsOnRoster } from "@/l
 import { catalogFromHeadMatches, clipCount, playerJsonLd, playerSeo, SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
 
+const LEGACY_PLAYER_SLUGS: Record<string, string> = {
+  "saito-sota-36": "saito-sota",
+};
+
 export const Route = createFileRoute("/players/$slug")({
+  beforeLoad: ({ params }) => {
+    const legacy = LEGACY_PLAYER_SLUGS[params.slug];
+    if (legacy) {
+      throw redirect({ to: "/players/$slug", params: { slug: legacy } });
+    }
+  },
   component: PlayerPage,
   head: ({ params, matches }) => {
     const { articles, players } = catalogFromHeadMatches(matches);
