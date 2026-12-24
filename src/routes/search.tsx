@@ -52,7 +52,12 @@ function SearchPage() {
               <h2 className="mb-3 text-sm font-medium text-muted-foreground">選手 ({playerHits.length})</h2>
               <div className="grid gap-2 sm:grid-cols-2">
                 {playerHits.map((p) => (
-                  <PlayerCard key={p.slug} player={p} count={countBySlug.get(p.slug) ?? 0} />
+                  <div key={p.slug} className="space-y-1">
+                    <PlayerCard player={p} count={countBySlug.get(p.slug) ?? 0} />
+                    <Link to="/caps" search={{ player: p.slug }} className="text-xs text-accent hover:underline">
+                      出場記録を見る
+                    </Link>
+                  </div>
                 ))}
               </div>
             </section>
