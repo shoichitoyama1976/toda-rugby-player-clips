@@ -160,3 +160,8 @@ export function playerJsonLd(origin: string, player: Player, clips: Article[]) {
     ],
   };
 }
+
+export function canonicalLink(origin: string, path: string): { rel: string; href: string } {
+  const clean = path.replace(/\/$/, "") || "/";
+  return { rel: "canonical", href: `${origin}${clean}` };
+}
