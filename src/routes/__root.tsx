@@ -36,7 +36,11 @@ export const Route = createRootRoute({
       { property: "og:site_name", content: APP_NAME },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "ja_JP" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: "https://toda-rugby-player-clips.app/og.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://toda-rugby-player-clips.app/og.jpg" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
