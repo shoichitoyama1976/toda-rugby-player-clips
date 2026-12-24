@@ -9,7 +9,7 @@ import { articlesForPlayer, findPlayer, instagramHandle, noteHandle, playerCaree
 import { ageFromBirthday, formatDate, formatTokyoDate, yearsOnRoster } from "@/lib/format";
 import { breadcrumbJsonLd, catalogFromHeadMatches, clipCount, playerJsonLd, playerSeo, SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
-import historicalData from "@/data/historical-lineups.json";
+import { HISTORICAL_LINEUPS } from "@/data/historical-lineups";
 
 const LEGACY_PLAYER_SLUGS: Record<string, string> = {
   "saito-sota-36": "saito-sota",
@@ -89,8 +89,24 @@ function PlayerPage() {
     }
   }
 
+  // Calculate player stats from historical lineups
+  let totalTries = 0;
+  let totalMinutes = 0;
+  for (const lineup of HISTORICAL_LINEUPS) {
+    const inStarters = lineup.slots.filter((s) => s.unit !== "R").some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+    const inReserves = lineup.slots.filter((s) => s.unit === "R").some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+    if (inStarters || inReserves) {
+      totalMinutes += 80; // Simplified
+    }
+    if (lineup.tries) {
+      totalTries += lineup.tries.filter((t) => t.scorer?.includes(player.name.split(" ")[0] || player.name)).length;
+    }
+  }
+
   const glance = [
     leagueOneCaps > 0 ? { label: "リーグワンキャップ数", value: `${leagueOneCaps}`, unit: "" } : null,
+    totalMinutes > 0 ? { label: "通算出場時間", value: `${totalMinutes}`, unit: "分" } : null,
+    totalTries > 0 ? { label: "通算トライ数", value: `${totalTries}`, unit: "" } : null,
     player.heightCm ? { label: "身長", value: `${player.heightCm}`, unit: "cm" } : null,
     player.weightKg ? { label: "体重", value: `${player.weightKg}`, unit: "kg" } : null,
     age !== undefined ? { label: "年齢", value: `${age}`, unit: "歳" } : null,
