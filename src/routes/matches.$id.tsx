@@ -126,6 +126,44 @@ function MatchPage() {
             </div>
           )}
         </header>
+        <section>
+          <h2 className="font-display text-xl tracking-tight">先発</h2>
+          <div className="mt-3 grid gap-2">
+            {historicalMatch.starters?.map((s) => {
+              const slug = matchPlayerSlug(s.name, players);
+              const player = slug ? players.find((item) => item.slug === slug) : undefined;
+              return (
+                <div key={s.num} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2">
+                  <span className="w-6 text-center tabular-nums">{s.num}</span>
+                  {player ? (
+                    <Link to="/players/$slug" params={{ slug: player.slug }} className="hover:text-accent">{s.name}</Link>
+                  ) : (
+                    <span>{s.name}</span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+        <section>
+          <h2 className="font-display text-xl tracking-tight">リザーブ</h2>
+          <div className="mt-3 grid gap-2">
+            {historicalMatch.reserves?.map((r) => {
+              const slug = matchPlayerSlug(r.name, players);
+              const player = slug ? players.find((item) => item.slug === slug) : undefined;
+              return (
+                <div key={r.num} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2">
+                  <span className="w-6 text-center tabular-nums">{r.num}</span>
+                  {player ? (
+                    <Link to="/players/$slug" params={{ slug: player.slug }} className="hover:text-accent">{r.name}</Link>
+                  ) : (
+                    <span>{r.name}</span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
         <Link to="/matches" className="text-sm text-accent">試合メンバーへ戻る</Link>
       </div>
     );
