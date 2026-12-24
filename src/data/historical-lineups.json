@@ -132,7 +132,20 @@
           "score": {
             "home": 19,
             "away": 0
-          }
+          },
+          "referee": "平川哲也",
+          "tries": [
+            {
+              "minute": "42分",
+              "team": "LR福岡",
+              "scorer": "5.フィナウ・マカヴァハ"
+            },
+            {
+              "minute": "3分",
+              "team": "Ｌ戸田",
+              "scorer": "2.川地光節"
+            }
+          ]
         },
         {
           "id": "20241228-water-gush",
@@ -298,7 +311,25 @@
           "score": {
             "home": 15,
             "away": 1
-          }
+          },
+          "referee": "稲西輝紀",
+          "tries": [
+            {
+              "minute": "25分",
+              "team": "Ｌ戸田",
+              "scorer": "14.高（中が目）橋拓行"
+            },
+            {
+              "minute": "37分",
+              "team": "ＷＧ昭島",
+              "scorer": "14.細元亮"
+            },
+            {
+              "minute": "4分",
+              "team": "Ｌ戸田",
+              "scorer": "10.ニック・イブミー"
+            }
+          ]
         },
         {
           "id": "20250112-red-regulions",
@@ -459,7 +490,25 @@
           "score": {
             "home": 15,
             "away": 0
-          }
+          },
+          "referee": "大内想太",
+          "tries": [
+            {
+              "minute": "9分",
+              "team": "中国ＲＲ",
+              "scorer": "10.宮嵜隼人"
+            },
+            {
+              "minute": "15分",
+              "team": "Ｌ戸田",
+              "scorer": "15.土井將聖"
+            },
+            {
+              "minute": "34分",
+              "team": "Ｌ戸田",
+              "scorer": "12.古川拓実"
+            }
+          ]
         },
         {
           "id": "20250119-skyactivs",
@@ -625,7 +674,30 @@
           "score": {
             "home": 10,
             "away": 1
-          }
+          },
+          "referee": "稲西輝紀",
+          "tries": [
+            {
+              "minute": "9分",
+              "team": "ＳＡ広島",
+              "scorer": "8.ジャクソン・ピュー"
+            },
+            {
+              "minute": "18分",
+              "team": "Ｌ戸田",
+              "scorer": "12.アントニオ・ミカエリトゥ"
+            },
+            {
+              "minute": "25分",
+              "team": "ＳＡ広島",
+              "scorer": "8.ジャクソン・ピュー"
+            },
+            {
+              "minute": "36分",
+              "team": "ＳＡ広島",
+              "scorer": "15.サキ(山に竒)口銀二朗"
+            }
+          ]
         },
         {
           "id": "20250202-secom",
@@ -791,7 +863,25 @@
           "score": {
             "home": 12,
             "away": 0
-          }
+          },
+          "referee": "平川哲也",
+          "tries": [
+            {
+              "minute": "6分",
+              "team": "狭山RG",
+              "scorer": "11.神座立樹"
+            },
+            {
+              "minute": "39分",
+              "team": "狭山RG",
+              "scorer": "14.奥田勇志"
+            },
+            {
+              "minute": "13分",
+              "team": "狭山RG",
+              "scorer": "8.フェトゥカモカモ・ダグラス"
+            }
+          ]
         },
         {
           "id": "20250216-luriro",
@@ -957,7 +1047,40 @@
           "score": {
             "home": 6,
             "away": 1
-          }
+          },
+          "referee": "桑井亜乃",
+          "tries": [
+            {
+              "minute": "5分",
+              "team": "Ｌ戸田",
+              "scorer": "8.ジェイコブ・マティウ"
+            },
+            {
+              "minute": "26分",
+              "team": "Ｌ戸田",
+              "scorer": "5.ジェームス・タッカー"
+            },
+            {
+              "minute": "33分",
+              "team": "Ｌ戸田",
+              "scorer": "8.ジェイコブ・マティウ"
+            },
+            {
+              "minute": "36分",
+              "team": "LR福岡",
+              "scorer": "8.フィナウ・マカヴァハ"
+            },
+            {
+              "minute": "1分",
+              "team": "Ｌ戸田",
+              "scorer": "10.ニック・イブミー"
+            },
+            {
+              "minute": "7分",
+              "team": "LR福岡",
+              "scorer": "13.八文字雅和"
+            }
+          ]
         },
         {
           "id": "20250222-red-regulions",
@@ -1123,7 +1246,20 @@
           "score": {
             "home": 8,
             "away": 1
-          }
+          },
+          "referee": "廣瀬亮治",
+          "tries": [
+            {
+              "minute": "15分",
+              "team": "中国ＲＲ",
+              "scorer": "7.森山迅都"
+            },
+            {
+              "minute": "24分",
+              "team": "Ｌ戸田",
+              "scorer": "5.ジェームス・タッカー"
+            }
+          ]
         },
         {
           "id": "20250308-skyactivs",
@@ -1289,7 +1425,30 @@
           "score": {
             "home": 17,
             "away": 1
-          }
+          },
+          "referee": "廣瀬亮治",
+          "tries": [
+            {
+              "minute": "5分",
+              "team": "ＳＡ広島",
+              "scorer": "1.加藤滉紫"
+            },
+            {
+              "minute": "25分",
+              "team": "ＳＡ広島",
+              "scorer": "1.加藤滉紫"
+            },
+            {
+              "minute": "42分",
+              "team": "ＳＡ広島",
+              "scorer": "5.アンドリュー・デビッドソン"
+            },
+            {
+              "minute": "3分",
+              "team": "ＳＡ広島",
+              "scorer": "2.北林佑介"
+            }
+          ]
         },
         {
           "id": "20250322-secom",
@@ -1455,7 +1614,30 @@
           "score": {
             "home": 16,
             "away": 2
-          }
+          },
+          "referee": "廣瀬亮治",
+          "tries": [
+            {
+              "minute": "3分",
+              "team": "狭山RG",
+              "scorer": "5.トロイ・カレンダー"
+            },
+            {
+              "minute": "9分",
+              "team": "狭山RG",
+              "scorer": "2.谷名樹"
+            },
+            {
+              "minute": "29分",
+              "team": "狭山RG",
+              "scorer": "1.上野拳太郎"
+            },
+            {
+              "minute": "36分",
+              "team": "狭山RG",
+              "scorer": "11.神座立樹"
+            }
+          ]
         },
         {
           "id": "20250405-red-regulions",
@@ -1621,7 +1803,25 @@
           "score": {
             "home": 19,
             "away": 1
-          }
+          },
+          "referee": "桑井亜乃",
+          "tries": [
+            {
+              "minute": "15分",
+              "team": "中国ＲＲ",
+              "scorer": "14.藤井健太郎"
+            },
+            {
+              "minute": "35分",
+              "team": "Ｌ戸田",
+              "scorer": "8.ジェイコブ・マティウ"
+            },
+            {
+              "minute": "44分",
+              "team": "Ｌ戸田",
+              "scorer": "3.古屋篤史"
+            }
+          ]
         },
         {
           "id": "20250412-water-gush",
@@ -1787,7 +1987,40 @@
           "score": {
             "home": 11,
             "away": 1
-          }
+          },
+          "referee": "稲西輝紀",
+          "tries": [
+            {
+              "minute": "6分",
+              "team": "ＷＧ昭島",
+              "scorer": "1.田草川恵"
+            },
+            {
+              "minute": "24分",
+              "team": "Ｌ戸田",
+              "scorer": "14.高（中が目）橋拓行"
+            },
+            {
+              "minute": "37分",
+              "team": "ＷＧ昭島",
+              "scorer": "7.中尾泰星"
+            },
+            {
+              "minute": "3分",
+              "team": "ＷＧ昭島",
+              "scorer": "10.ピアーズ・フランシス"
+            },
+            {
+              "minute": "7分",
+              "team": "ＷＧ昭島",
+              "scorer": "7.中尾泰星"
+            },
+            {
+              "minute": "12分",
+              "team": "ＷＧ昭島",
+              "scorer": "5.デーモン・レエスアス"
+            }
+          ]
         },
         {
           "id": "20250420-skyactivs",
@@ -1953,7 +2186,30 @@
           "score": {
             "home": 10,
             "away": 1
-          }
+          },
+          "referee": "稲西輝紀",
+          "tries": [
+            {
+              "minute": "9分",
+              "team": "ＳＡ広島",
+              "scorer": "2.武田知大"
+            },
+            {
+              "minute": "25分",
+              "team": "ＳＡ広島",
+              "scorer": "12.ノックスクリントン"
+            },
+            {
+              "minute": "29分",
+              "team": "ＳＡ広島",
+              "scorer": "9.福山太陽"
+            },
+            {
+              "minute": "39分",
+              "team": "ＳＡ広島",
+              "scorer": "14.中村悠人"
+            }
+          ]
         },
         {
           "id": "20250427-secom",
@@ -2114,7 +2370,50 @@
           "score": {
             "home": 9,
             "away": 1
-          }
+          },
+          "referee": "桑井亜乃",
+          "tries": [
+            {
+              "minute": "2分",
+              "team": "狭山RG",
+              "scorer": "2.谷名樹"
+            },
+            {
+              "minute": "5分",
+              "team": "Ｌ戸田",
+              "scorer": "10.ニック・イブミー"
+            },
+            {
+              "minute": "7分",
+              "team": "Ｌ戸田",
+              "scorer": "11.土井將聖"
+            },
+            {
+              "minute": "12分",
+              "team": "Ｌ戸田",
+              "scorer": "15.沢村舜"
+            },
+            {
+              "minute": "22分",
+              "team": "狭山RG",
+              "scorer": "11.松田武蔵"
+            },
+            {
+              "minute": "25分",
+              "team": "Ｌ戸田",
+              "scorer": "12.古川拓実"
+            },
+            {
+              "minute": "31分",
+              "team": "狭山RG",
+              "scorer": "10.ダニエル・ウェイト"
+            },
+            {
+              "minute": "37分",
+              "team": "狭山RG",
+              "scorer": "11.松田武蔵"
+            }
+          ]
         },
         {
           "id": "20250511-luriro",
@@ -2280,7 +2579,25 @@
           "score": {
             "home": 15,
             "away": 1
-          }
+          },
+          "referee": "桑井亜乃",
+          "tries": [
+            {
+              "minute": "2分",
+              "team": "Ｌ戸田",
+              "scorer": "12.古川拓実"
+            },
+            {
+              "minute": "5分",
+              "team": "Ｌ戸田",
+              "scorer": "11.土井將聖"
+            },
+            {
+              "minute": "34分",
+              "team": "LR福岡",
+              "scorer": "11.八文字雅和"
+            }
+          ]
         }
       ]
     },
@@ -2451,7 +2768,25 @@
             "home": 19,
             "away": 12
           },
-          "side": "ホーム"
+          "side": "ホーム",
+          "referee": "延原梨輝翔",
+          "tries": [
+            {
+              "minute": "9分",
+              "team": "Ｌ戸田",
+              "scorer": "12.古川拓実"
+            },
+            {
+              "minute": "20分",
+              "team": "ＬＲ福岡",
+              "scorer": "15.前田土芽"
+            },
+            {
+              "minute": "34分",
+              "team": "Ｌ戸田",
+              "scorer": "11.土井將聖"
+            }
+          ]
         },
         {
           "id": "20251221-red-regulions",
@@ -2612,7 +2947,20 @@
           "score": {
             "home": 14,
             "away": 2
-          }
+          },
+          "referee": "池田韻",
+          "tries": [
+            {
+              "minute": "40分",
+              "team": "Ｌ戸田",
+              "scorer": "5.ゼイン・マロルト"
+            },
+            {
+              "minute": "3分",
+              "team": "中国ＲＲ",
+              "scorer": "10.宮嵜隼人"
+            }
+          ]
         },
         {
           "id": "20260110-secom",
@@ -2778,7 +3126,35 @@
           "score": {
             "home": 5,
             "away": 0
-          }
+          },
+          "referee": "延原梨輝翔",
+          "tries": [
+            {
+              "minute": "1分",
+              "team": "狭山RG",
+              "scorer": "15.チェイス・ティアティア"
+            },
+            {
+              "minute": "8分",
+              "team": "狭山RG",
+              "scorer": "15.チェイス・ティアティア"
+            },
+            {
+              "minute": "31分",
+              "team": "狭山RG",
+              "scorer": "10.ダニエル・ウェイト"
+            },
+            {
+              "minute": "39分",
+              "team": "狭山RG",
+              "scorer": "6.パーカーアッシュ"
+            },
+            {
+              "minute": "8分",
+              "team": "狭山RG",
+              "scorer": "10.ダニエル・ウェイト"
+            }
+          ]
         },
         {
           "id": "20260125-skyactivs",
@@ -2944,7 +3320,45 @@
           "score": {
             "home": 8,
             "away": 1
-          }
+          },
+          "referee": "平川哲也",
+          "tries": [
+            {
+              "minute": "7分",
+              "team": "Ｌ戸田",
+              "scorer": "11.新野翼"
+            },
+            {
+              "minute": "14分",
+              "team": "ＳＡ広島",
+              "scorer": "11.亀井康平"
+            },
+            {
+              "minute": "20分",
+              "team": "ＳＡ広島",
+              "scorer": "14.中村悠人"
+            },
+            {
+              "minute": "25分",
+              "team": "ＳＡ広島",
+              "scorer": "8.ジャクソン・ピュー"
+            },
+            {
+              "minute": "29分",
+              "team": "ＳＡ広島",
+              "scorer": "1.加藤滉紫"
+            },
+            {
+              "minute": "34分",
+              "team": "Ｌ戸田",
+              "scorer": "2.林琉輝"
+            },
+            {
+              "minute": "4分",
+              "team": "ＳＡ広島",
+              "scorer": "12.ノックスクリントン"
+            }
+          ]
         },
         {
           "id": "20260131-water-gush",
@@ -3110,7 +3524,20 @@
           "score": {
             "home": 11,
             "away": 1
-          }
+          },
+          "referee": "村田優作",
+          "tries": [
+            {
+              "minute": "5分",
+              "team": "Ｌ戸田",
+              "scorer": "11.土井將聖"
+            },
+            {
+              "minute": "35分",
+              "team": "ＷＧ昭島",
+              "scorer": "11.カウリ・ティペネグレース"
+            }
+          ]
         },
         {
           "id": "20260207-skyactivs",
@@ -3281,7 +3708,30 @@
           "score": {
             "home": 8,
             "away": 1
-          }
+          },
+          "referee": "延原梨輝翔",
+          "tries": [
+            {
+              "minute": "15分",
+              "team": "Ｌ戸田",
+              "scorer": "10.沢村舜"
+            },
+            {
+              "minute": "22分",
+              "team": "ＳＡ広島",
+              "scorer": "7.テヴィン・フェリス"
+            },
+            {
+              "minute": "26分",
+              "team": "ＳＡ広島",
+              "scorer": "5.アンドリュー・デビッドソン"
+            },
+            {
+              "minute": "37分",
+              "team": "ＳＡ広島",
+              "scorer": "15.テイン・クレイグランガ"
+            }
+          ]
         },
         {
           "id": "20260222-red-regulions",
@@ -3447,7 +3897,20 @@
           "score": {
             "home": 13,
             "away": 1
-          }
+          },
+          "referee": "稲西輝紀",
+          "tries": [
+            {
+              "minute": "37分",
+              "team": "中国ＲＲ",
+              "scorer": "2.平野叶苑"
+            },
+            {
+              "minute": "21分",
+              "team": "中国ＲＲ",
+              "scorer": "3.宮田賢斗"
+            }
+          ]
         },
         {
           "id": "20260228-secom",
@@ -3613,7 +4076,35 @@
           "score": {
             "home": 9,
             "away": 1
-          }
+          },
+          "referee": "デイヴィット・ヴォサレヴ（フィジー協会）",
+          "tries": [
+            {
+              "minute": "2分",
+              "team": "狭山RG",
+              "scorer": "9.高橋香成"
+            },
+            {
+              "minute": "7分",
+              "team": "狭山RG",
+              "scorer": "14.カーティス・リード"
+            },
+            {
+              "minute": "15分",
+              "team": "狭山RG",
+              "scorer": "3.金子元紀"
+            },
+            {
+              "minute": "30分",
+              "team": "狭山RG",
+              "scorer": "10.忽那鐘太"
+            },
+            {
+              "minute": "6分",
+              "team": "狭山RG",
+              "scorer": "10.忽那鐘太"
+            }
+          ]
         },
         {
           "id": "20260307-luriro",
@@ -3774,7 +4265,30 @@
           "score": {
             "home": 8,
             "away": 1
-          }
+          },
+          "referee": "関谷惇大",
+          "tries": [
+            {
+              "minute": "11分",
+              "team": "Ｌ戸田",
+              "scorer": "4.牧野真也"
+            },
+            {
+              "minute": "14分",
+              "team": "ＬＲ福岡",
+              "scorer": "9.三股久典"
+            },
+            {
+              "minute": "26分",
+              "team": "ＬＲ福岡",
+              "scorer": "13.マナセ・ハビリ"
+            },
+            {
+              "minute": "39分",
+              "team": "ＬＲ福岡",
+              "scorer": "14.アマナキ・リサラ"
+            }
+          ]
         },
         {
           "id": "20260321-water-gush",
@@ -3935,7 +4449,30 @@
           "score": {
             "home": 10,
             "away": 1
-          }
+          },
+          "referee": "延原梨輝翔",
+          "tries": [
+            {
+              "minute": "4分",
+              "team": "ＷＧ昭島",
+              "scorer": "14.カウリ・ティペネグレース"
+            },
+            {
+              "minute": "6分",
+              "team": "Ｌ戸田",
+              "scorer": "11.土井將聖"
+            },
+            {
+              "minute": "21分",
+              "team": "ＷＧ昭島",
+              "scorer": "6.ヴィリアミ・ヘル"
+            },
+            {
+              "minute": "40分",
+              "team": "ＷＧ昭島",
+              "scorer": "11.山本快"
+            }
+          ]
         },
         {
           "id": "20260405-secom",
@@ -4101,7 +4638,30 @@
           "score": {
             "home": 13,
             "away": 1
-          }
+          },
+          "referee": "稲西輝紀",
+          "tries": [
+            {
+              "minute": "5分",
+              "team": "狭山RG",
+              "scorer": "8.フェトゥカモカモ・ダグラス"
+            },
+            {
+              "minute": "9分",
+              "team": "狭山RG",
+              "scorer": "15.チェイス・ティアティア"
+            },
+            {
+              "minute": "30分",
+              "team": "狭山RG",
+              "scorer": "2.奥野翔太"
+            },
+            {
+              "minute": "38分",
+              "team": "狭山RG",
+              "scorer": "15.チェイス・ティアティア"
+            }
+          ]
         },
         {
           "id": "20260411-skyactivs",
@@ -4267,7 +4827,35 @@
           "score": {
             "home": 7,
             "away": 1
-          }
+          },
+          "referee": "平川哲也",
+          "tries": [
+            {
+              "minute": "17分",
+              "team": "ＳＡ広島",
+              "scorer": "5.アンドリュー・デビッドソン"
+            },
+            {
+              "minute": "21分",
+              "team": "ＳＡ広島",
+              "scorer": "5.アンドリュー・デビッドソン"
+            },
+            {
+              "minute": "37分",
+              "team": "ＳＡ広島",
+              "scorer": "11.松澤駿平"
+            },
+            {
+              "minute": "1分",
+              "team": "ＳＡ広島",
+              "scorer": "6.ジャクソン・ピュー"
+            },
+            {
+              "minute": "20分",
+              "team": "Ｌ戸田",
+              "scorer": "23.白井吾士矛"
+            }
+          ]
         },
         {
           "id": "20260426-water-gush",
@@ -4433,7 +5021,35 @@
           "score": {
             "home": 12,
             "away": 1
-          }
+          },
+          "referee": "清水鳴哲",
+          "tries": [
+            {
+              "minute": "4分",
+              "team": "ＷＧ昭島",
+              "scorer": "5.デーモン・レエスアス"
+            },
+            {
+              "minute": "17分",
+              "team": "ＷＧ昭島",
+              "scorer": "2.栗原良多"
+            },
+            {
+              "minute": "27分",
+              "team": "ＷＧ昭島",
+              "scorer": "8.テアレキ・ベンニコラス"
+            },
+            {
+              "minute": "3分",
+              "team": "ＷＧ昭島",
+              "scorer": "8.テアレキ・ベンニコラス"
+            },
+            {
+              "minute": "10分",
+              "team": "Ｌ戸田",
+              "scorer": "7.占部航典"
+            }
+          ]
         },
         {
           "id": "20260503-red-regulions",
@@ -4599,7 +5215,30 @@
           "score": {
             "home": 6,
             "away": 1
-          }
+          },
+          "referee": "村田優作",
+          "tries": [
+            {
+              "minute": "7分",
+              "team": "Ｌ戸田",
+              "scorer": "12.アントニオ・ミカエリトゥ"
+            },
+            {
+              "minute": "10分",
+              "team": "中国ＲＲ",
+              "scorer": "11.中野将宏"
+            },
+            {
+              "minute": "24分",
+              "team": "中国ＲＲ",
+              "scorer": "12.宮嵜隼人"
+            },
+            {
+              "minute": "30分",
+              "team": "中国ＲＲ",
+              "scorer": "11.中野将宏"
+            }
+          ]
         },
         {
           "id": "20260510-luriro",
@@ -4760,7 +5399,35 @@
           "score": {
             "home": 9,
             "away": 2
-          }
+          },
+          "referee": "大内想太",
+          "tries": [
+            {
+              "minute": "6分",
+              "team": "Ｌ戸田",
+              "scorer": "7.占部航典"
+            },
+            {
+              "minute": "15分",
+              "team": "Ｌ戸田",
+              "scorer": "8.パトリック・マクカラン"
+            },
+            {
+              "minute": "19分",
+              "team": "ＬＲ福岡",
+              "scorer": "19.マナセ・ハビリ"
+            },
+            {
+              "minute": "24分",
+              "team": "ＬＲ福岡",
+              "scorer": "13.八文字雅和"
+            },
+            {
+              "minute": "28分",
+              "team": "Ｌ戸田",
+              "scorer": "13.白井吾士矛"
+            }
+          ]
         }
       ]
     }
