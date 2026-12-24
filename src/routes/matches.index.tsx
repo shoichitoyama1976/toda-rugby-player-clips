@@ -114,7 +114,7 @@ function MatchesPage() {
             {openSeasons[seasonKey] && (
               <div className="grid gap-3">
                 {season.matches.map((m) => (
-                  <div key={m.id} className="rounded-[var(--radius-lg)] bg-card shadow-[var(--shadow-border)] p-4">
+                  <Link key={m.id} to="/matches/$id" params={{ id: m.id }} className="block rounded-[var(--radius-lg)] bg-card shadow-[var(--shadow-border)] p-4 hover:shadow-[var(--shadow-border-hover)]">
                     <p className="text-[11px] tracking-[0.18em] text-accent">リーグワン</p>
                     <p className="mt-2 font-display text-3xl leading-tight tracking-tight">ヤクルトレビンズ戸田 vs {m.opponent}</p>
                     {m.score ? (
@@ -141,17 +141,6 @@ function MatchesPage() {
                         </p>
                       ) : null}
                     </div>
-                    {m.referee ? <p className="mt-2 text-sm text-muted-foreground">レフリー: {m.referee}</p> : null}
-                    {m.tries && m.tries.length > 0 ? (
-                      <div className="mt-2 text-sm text-muted-foreground">
-                        <p>トライ:</p>
-                        <ul className="ml-4 list-disc">
-                          {m.tries.filter((t) => t.team.includes("戸田")).map((t, i) => (
-                            <li key={i}>{t.minute} {t.scorer}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ) : null}
                     <div className="mt-2">
                       <span className="inline-flex items-center text-sm">
                         📊{" "}
@@ -164,7 +153,7 @@ function MatchesPage() {
                         </Link>
                       </span>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
