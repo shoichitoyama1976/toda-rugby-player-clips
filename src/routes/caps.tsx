@@ -11,7 +11,12 @@ import { formatMonthDay } from "@/lib/format";
 import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
 
+type Search = { player?: string };
+
 export const Route = createFileRoute("/caps")({
+  validateSearch: (search: Record<string, unknown>): Search => ({
+    player: typeof search.player === "string" ? search.player : undefined,
+  }),
   component: CapsPage,
   head: () => ({
     meta: [
@@ -31,6 +36,7 @@ function matchNumber(slot: LineupSlot, reserveIndex: number): number | null {
 }
 
 function CapsPage() {
+  const { player: filterSlug } = Route.useSearch();
   const { lineups, players } = useCatalog();
   const matches = lineups
     .filter((l) => l.slots.length > 0 && l.date !== "未定")
@@ -80,14 +86,22 @@ function CapsPage() {
         position: posByKey.get(key) ?? "",
       };
     })
-    .sort((a, b) => positionRank(a.position) - positionRank(b.position) || a.name.localeCompare(b.name, "ja"));
+    .sort((a, b) => positionRank(a.position) - positionRank(b.position) || a.name.localeCompare(b.name, "ja"))
+    .filter((row) => !filterSlug || row.slug === filterSlug);
+
+  const filterPlayer = filterSlug ? players.find((p) => p.slug === filterSlug) : null;
 
   return (
     <div className="space-y-6">
       <header className="max-w-2xl">
-        <h1 className="font-display text-3xl tracking-tight">出場記録</h1>
+        <h1 className="font-display text-3xl tracking-tight">
+          {filterPlayer ? `${filterPlayer.name}の出場記録` : "出場記録"}
+        </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           先発は 1〜15、リザーブは 16〜23 の背番号です。数字は試合ごとの番号です。
+          {filterSlug && (
+            <Link to="/caps" className="ml-2 text-accent hover:underline">全員を表示</Link>
+          )}
         </p>
       </header>
       {matches.length === 0 ? (
