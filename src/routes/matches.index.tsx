@@ -98,8 +98,10 @@ function MatchesPage() {
                   <div key={m.id} className="rounded-[var(--radius-lg)] bg-card shadow-[var(--shadow-border)] p-4">
                     <div className="text-xs text-muted-foreground">リーグワン</div>
                     <div className="mt-1 font-display text-lg tracking-tight">ヤクルトレビンズ戸田 vs {m.opponent}</div>
+                    {m.score ? <div className="mt-1 text-xl font-bold">{m.score.home} - {m.score.away}</div> : null}
                     <div className="mt-2 space-y-1 text-sm text-muted-foreground">
                       <div>📅 {m.date}</div>
+                      {m.kickoff ? <div>🕜 {m.kickoff} K.O.</div> : null}
                       {m.venue ? <div>🏟️ {m.venue}</div> : null}
                     </div>
                   </div>
