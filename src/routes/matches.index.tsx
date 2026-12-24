@@ -115,13 +115,43 @@ function MatchesPage() {
               <div className="grid gap-3">
                 {season.matches.map((m) => (
                   <div key={m.id} className="rounded-[var(--radius-lg)] bg-card shadow-[var(--shadow-border)] p-4">
-                    <div className="text-xs text-muted-foreground">リーグワン</div>
-                    <div className="mt-1 font-display text-lg tracking-tight">ヤクルトレビンズ戸田 vs {m.opponent}</div>
-                    {m.score ? <div className="mt-1 text-xl font-bold">{m.score.home} - {m.score.away}</div> : null}
-                    <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-                      <div>📅 {m.date}</div>
-                      {m.kickoff ? <div>🕜 {m.kickoff} K.O.</div> : null}
-                      {m.venue ? <div>🏟️ {m.venue}（{m.side || "未定"}）</div> : null}
+                    <p className="text-[11px] tracking-[0.18em] text-accent">リーグワン</p>
+                    <p className="mt-2 font-display text-3xl leading-tight tracking-tight">ヤクルトレビンズ戸田 vs {m.opponent}</p>
+                    {m.score ? (
+                      <div className="mt-2 flex items-center gap-2 text-xl font-bold">
+                        <span>{m.score.home}</span>
+                        <span className="text-muted-foreground">-</span>
+                        <span>{m.score.away}</span>
+                      </div>
+                    ) : null}
+                    <div className="mt-3 space-y-1 text-sm text-muted-foreground">
+                      <p>📆 {m.date}</p>
+                      {m.kickoff ? <p>🕜 {m.kickoff} K.O.</p> : null}
+                      {m.venue ? (
+                        <p>
+                          🏟️ {m.venue}（{m.side || "未定"}）
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.venue)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="ml-2 text-accent hover:underline"
+                          >
+                            Google Map
+                          </a>
+                        </p>
+                      ) : null}
+                    </div>
+                    <div className="mt-2">
+                      <span className="inline-flex items-center text-sm">
+                        📊{" "}
+                        <Link
+                          to="/h2h/$opponent"
+                          params={{ opponent: encodeURIComponent(m.opponent) }}
+                          className="text-accent hover:underline"
+                        >
+                          過去の対戦記録
+                        </Link>
+                      </span>
                     </div>
                   </div>
                 ))}
