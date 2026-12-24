@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { Lineup } from "@/data/lineups";
 import { MatchHeading, ReportLink } from "@/components/match-heading";
+import { MatchScore } from "@/components/match-score";
+import { teamLabel, teamLogo } from "@/lib/catalog";
 import { matchesAgainst, type SheetTeam } from "@/lib/catalog";
 import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
@@ -117,13 +119,14 @@ function MatchesPage() {
                   <Link key={m.id} to="/matches/$id" params={{ id: m.id }} className="block rounded-[var(--radius-lg)] bg-card shadow-[var(--shadow-border)] p-4 hover:shadow-[var(--shadow-border-hover)]">
                     <p className="text-[11px] tracking-[0.18em] text-accent">リーグワン</p>
                     <p className="mt-2 font-display text-3xl leading-tight tracking-tight">ヤクルトレビンズ戸田 vs {m.opponent}</p>
-                    {m.score ? (
-                      <div className="mt-2 flex items-center gap-2 text-xl font-bold">
-                        <span>{m.score.home}</span>
-                        <span className="text-muted-foreground">-</span>
-                        <span>{m.score.away}</span>
-                      </div>
-                    ) : null}
+                    <MatchScore
+                      levins={m.score?.home}
+                      opponent={m.score?.away}
+                      levinsName={teamLabel(teams, "ヤクルトレビンズ戸田")}
+                      opponentName={teamLabel(teams, m.opponent)}
+                      levinsLogo={teamLogo(teams, "ヤクルトレビンズ戸田")}
+                      opponentLogo={teamLogo(teams, m.opponent)}
+                    />
                     <div className="mt-3 space-y-1 text-sm text-muted-foreground">
                       <p>📆 {m.date}</p>
                       {m.kickoff ? <p>🕜 {m.kickoff} K.O.</p> : null}
