@@ -165,3 +165,38 @@ export function canonicalLink(origin: string, path: string): { rel: string; href
   const clean = path.replace(/\/$/, "") || "/";
   return { rel: "canonical", href: `${origin}${clean}` };
 }
+
+export function breadcrumbJsonLd(origin: string, items: { name: string; path: string }[]) {
+  if (!origin) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${origin}${item.path}`,
+    })),
+  };
+}
+
+export function sportsEventJsonLd(origin: string, match: {
+  id: string;
+  date: string;
+  opponent: string;
+  venue?: string;
+  kickoff?: string;
+}) {
+  if (!origin) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: `ヤクルトレビンズ戸田 vs ${match.opponent}`,
+    startDate: match.date,
+    url: `${origin}/matches/${match.id}`,
+    location: match.venue ? { "@type": "Place", name: match.venue } : undefined,
+    homeTeam: { "@type": "SportsTeam", name: "ヤクルトレビンズ戸田" },
+    awayTeam: { "@type": "SportsTeam", name: match.opponent },
+    sport: "Rugby",
+  };
+}
