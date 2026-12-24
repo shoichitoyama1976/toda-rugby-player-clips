@@ -232,13 +232,14 @@ function CapsPage() {
                           players.get(s.name)!.appearances.set(m.id, s.num);
                         }
                         // Add reserves from subs
-                        if ("subs" in m && m.subs) {
+                        if ("subs" in m && m.subs && "reserves" in m && m.reserves) {
                           for (const sub of m.subs) {
-                            const key = `#${sub.on}`;
-                            if (!players.has(key)) {
-                              players.set(key, { name: key, appearances: new Map() });
+                            const reserve = m.reserves.find((r) => r.num === sub.on);
+                            const name = reserve ? reserve.name : `#${sub.on}`;
+                            if (!players.has(name)) {
+                              players.set(name, { name, appearances: new Map() });
                             }
-                            players.get(key)!.appearances.set(m.id, sub.on);
+                            players.get(name)!.appearances.set(m.id, sub.on);
                           }
                         }
                       }
