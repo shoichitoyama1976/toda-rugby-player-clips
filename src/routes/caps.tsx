@@ -13,6 +13,25 @@ import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
 import historicalData from "@/data/historical-lineups.json";
 
+function calcMinutes(num: number, subs: { time: string; off: number; on: number }[]): number {
+  const toMin = (t: string) => {
+    const m = t.match(/前半(\d+)/);
+    if (m) return parseInt(m[1]);
+    const m2 = t.match(/後半(\d+)/);
+    if (m2) return 40 + parseInt(m2[1]);
+    return 80;
+  };
+  if (num <= 15) {
+    const sub = subs.find((s) => s.off === num);
+    return sub ? toMin(sub.time) : 80;
+  } else {
+    const sub = subs.find((s) => s.on === num);
+    return sub ? 80 - toMin(sub.time) : 0;
+  }
+}
+
+
+
 type Search = { player?: string };
 
 export const Route = createFileRoute("/caps")({
@@ -220,9 +239,10 @@ function CapsPage() {
                             <td className="sticky left-0 z-10 bg-background px-2 py-1 whitespace-nowrap">{player.name}</td>
                             {season.matches.map((m) => {
                               const num = player.appearances.get(m.id);
+                              const mins = num && "subs" in m && m.subs ? calcMinutes(num, m.subs) : (num && num <= 15 ? 80 : null);
                               return (
-                                <td key={m.id} className="px-1 py-1 text-center">
-                                  {num ?? ""}
+                                <td key={m.id} className="px-1 py-1 text-center text-xs">
+                                  {mins !== null ? `${mins}'` : ""}
                                 </td>
                               );
                             })}
