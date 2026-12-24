@@ -244,7 +244,13 @@ function CapsPage() {
                         }
                       }
                       return Array.from(players.values())
-                        .sort((a, b) => a.name.localeCompare(b.name, "ja"))
+                        .map((player) => {
+                          const nums = Array.from(player.appearances.values());
+                          const primaryNum = nums.length > 0 ? Math.min(...nums) : 99;
+                          const totalApps = nums.length;
+                          return { ...player, primaryNum, totalApps };
+                        })
+                        .sort((a, b) => a.primaryNum - b.primaryNum || b.totalApps - a.totalApps)
                         .map((player) => (
                           <tr key={player.name} className="border-t border-border">
                             <td className="sticky left-0 z-10 bg-background px-2 py-1 whitespace-nowrap">{player.name}</td>
