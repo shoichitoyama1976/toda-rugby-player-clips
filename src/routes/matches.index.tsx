@@ -102,7 +102,7 @@ function MatchesPage() {
                     <div className="mt-2 space-y-1 text-sm text-muted-foreground">
                       <div>📅 {m.date}</div>
                       {m.kickoff ? <div>🕜 {m.kickoff} K.O.</div> : null}
-                      {m.venue ? <div>🏟️ {m.venue}</div> : null}
+                      {m.venue ? <div>🏟️ {m.venue}（{m.side || "未定"}）</div> : null}
                     </div>
                   </div>
                 ))}
