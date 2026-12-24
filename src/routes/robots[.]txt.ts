@@ -14,6 +14,7 @@ Disallow: /articles?media=
 Disallow: /corrections?slug=
 Disallow: /matches/$id
 Disallow: /players/$slug
+Disallow: /schools/$kind/$name
 
 Sitemap: ${origin}/sitemap.xml
 `;
