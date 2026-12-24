@@ -231,6 +231,16 @@ function CapsPage() {
                           }
                           players.get(s.name)!.appearances.set(m.id, s.num);
                         }
+                        // Add reserves from subs
+                        if ("subs" in m && m.subs) {
+                          for (const sub of m.subs) {
+                            const key = `#${sub.on}`;
+                            if (!players.has(key)) {
+                              players.set(key, { name: key, appearances: new Map() });
+                            }
+                            players.get(key)!.appearances.set(m.id, sub.on);
+                          }
+                        }
                       }
                       return Array.from(players.values())
                         .sort((a, b) => a.name.localeCompare(b.name, "ja"))
