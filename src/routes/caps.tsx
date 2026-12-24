@@ -112,7 +112,7 @@ function CapsPage() {
 
   const filterPlayer = filterSlug ? players.find((p) => p.slug === filterSlug) : null;
 
-  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true });
+  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({});
   const toggleSeason = (key: string) => setOpenSeasons((prev) => ({ ...prev, [key]: !prev[key] }));
 
   return (
