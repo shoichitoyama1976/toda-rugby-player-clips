@@ -3,7 +3,8 @@ import type { LineupSlot, LineupUnit } from "@/data/lineups";
 import { matchPlayerSlug, matchesAgainst } from "@/lib/catalog";
 import { MatchHeading, ReportLink } from "@/components/match-heading";
 import { formatMonthDay } from "@/lib/format";
-import { catalogFromHeadMatches, SITE_NAME } from "@/lib/seo";
+import { catalogFromHeadMatches, SITE_NAME, sportsEventJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import { useCatalog } from "@/lib/use-catalog";
 import { cn } from "@/lib/utils";
 
@@ -72,9 +73,17 @@ function MatchPage() {
   }
 
   const sourceUrl = lineup.postUrl;
+  const eventLd = sportsEventJsonLd("https://toda-rugby-player-clips.app", {
+    id: lineup.id,
+    date: lineup.date,
+    opponent: lineup.opponent,
+    venue: lineup.venue,
+    kickoff: lineup.kickoff,
+  });
 
   return (
     <div className="space-y-6">
+      {eventLd ? <JsonLd data={eventLd} /> : null}
       <header className="max-w-2xl">
         <MatchHeading lineup={lineup} teams={teams} titleAs="h1" />
         {matchesAgainst(lineups, lineup.opponent).length >= 2 ? (
