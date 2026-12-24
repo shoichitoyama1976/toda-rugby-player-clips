@@ -5,6 +5,7 @@ import { MatchHeading, ReportLink } from "@/components/match-heading";
 import { matchesAgainst, type SheetTeam } from "@/lib/catalog";
 import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
+import historicalData from "@/data/historical-lineups.json";
 
 export const Route = createFileRoute("/matches/")({
   component: MatchesPage,
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/matches/")({
 
 function MatchesPage() {
   const { lineups, teams } = useCatalog();
-  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true, "rising": false, "preseason": false });
+  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true, "2025-26": false, "2024-25": false, "rising": false, "preseason": false });
   const toggleSeason = (key: string) => setOpenSeasons((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const sorted = [...lineups].sort((a, b) => a.date.localeCompare(b.date));
@@ -78,6 +79,35 @@ function MatchesPage() {
           )}
         </div>
       ) : null}
+      {["2025-26", "2024-25"].map((seasonKey) => {
+        const season = historicalData.seasons[seasonKey];
+        if (!season || season.matches.length === 0) return null;
+        return (
+          <div key={seasonKey} className="space-y-2">
+            <button
+              type="button"
+              onClick={() => toggleSeason(seasonKey)}
+              className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
+            >
+              <span>{seasonKey}シーズン</span>
+              <span className="text-muted-foreground">{openSeasons[seasonKey] ? "▲" : "▼"}</span>
+            </button>
+            {openSeasons[seasonKey] && (
+              <div className="grid gap-3">
+                {season.matches.map((m) => (
+                  <div key={m.id} className="rounded-lg border border-border bg-card p-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium">{m.date.replace(/\//g, "/").slice(5)}</span>
+                      <span className="text-muted-foreground">{m.opponent}</span>
+                    </div>
+                    <div className="mt-1 text-sm text-muted-foreground">{m.venue}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
       {preseason.length > 0 ? (
         <div className="space-y-2">
           <button
