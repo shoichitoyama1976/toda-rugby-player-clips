@@ -21,7 +21,7 @@ export const Route = createFileRoute("/matches/")({
 
 function MatchesPage() {
   const { lineups, teams } = useCatalog();
-  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true });
+  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true, "rising": false, "preseason": false });
   const toggleSeason = (key: string) => setOpenSeasons((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const sorted = [...lineups].sort((a, b) => a.date.localeCompare(b.date));
@@ -60,24 +60,42 @@ function MatchesPage() {
         ) : null}
       </div>
       {rising.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="font-display text-xl tracking-tight">リーグワン・ライジング</h2>
-          <div className="grid gap-3">
-            {rising.map((lineup) => (
-              <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
-            ))}
-          </div>
-        </section>
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={() => toggleSeason("rising")}
+            className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
+          >
+            <span>リーグワン・ライジング</span>
+            <span className="text-muted-foreground">{openSeasons["rising"] ? "▲" : "▼"}</span>
+          </button>
+          {openSeasons["rising"] && (
+            <div className="grid gap-3">
+              {rising.map((lineup) => (
+                <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
+              ))}
+            </div>
+          )}
+        </div>
       ) : null}
       {preseason.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="font-display text-xl tracking-tight">プレシーズンマッチ</h2>
-          <div className="grid gap-3">
-            {preseason.map((lineup) => (
-              <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
-            ))}
-          </div>
-        </section>
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={() => toggleSeason("preseason")}
+            className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
+          >
+            <span>プレシーズンマッチ</span>
+            <span className="text-muted-foreground">{openSeasons["preseason"] ? "▲" : "▼"}</span>
+          </button>
+          {openSeasons["preseason"] && (
+            <div className="grid gap-3">
+              {preseason.map((lineup) => (
+                <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
+              ))}
+            </div>
+          )}
+        </div>
       ) : null}
     </div>
   );
