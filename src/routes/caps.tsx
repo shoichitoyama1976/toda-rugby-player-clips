@@ -241,8 +241,8 @@ function CapsPage() {
                               const num = player.appearances.get(m.id);
                               const mins = num && "subs" in m && m.subs ? calcMinutes(num, m.subs) : (num && num <= 15 ? 80 : null);
                               return (
-                                <td key={m.id} className="px-1 py-1 text-center text-xs">
-                                  {mins !== null ? `${mins}'` : ""}
+                                <td key={m.id} className="px-1 py-1 text-center text-xs whitespace-nowrap">
+                                  {num && mins !== null ? `${num} (${mins}')` : ""}
                                 </td>
                               );
                             })}
