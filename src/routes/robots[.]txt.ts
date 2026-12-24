@@ -12,6 +12,8 @@ Disallow: /inbox
 Disallow: /saved
 Disallow: /articles?media=
 Disallow: /corrections?slug=
+Disallow: /matches/$id
+Disallow: /players/$slug
 
 Sitemap: ${origin}/sitemap.xml
 `;
