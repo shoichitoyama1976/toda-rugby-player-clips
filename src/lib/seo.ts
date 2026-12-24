@@ -15,7 +15,7 @@ export function playerSeo(player: Player, count: number): { title: string; descr
   const title = `${name}の掲載記事｜レビンズ戸田`;
   const description =
     count > 0
-      ? `${name}が出てきたオンライン記事 ${count} 件。ヤクルトレビンズ戸田の非公式な一覧です。本文は転載せず、原文へ案内します。`
+      ? `${name}が登場したオンライン記事 ${count} 件。ヤクルトレビンズ戸田の非公式な一覧です。本文は転載せず、原文へ案内します。`
       : `${name}の掲載記事一覧。ヤクルトレビンズ戸田の非公式な一覧です。本文は転載しません。`;
   return { title, description };
 }
@@ -108,7 +108,7 @@ export function websiteJsonLd(origin: string) {
     url: origin,
     inLanguage: "ja",
     description:
-      "ヤクルトレビンズ戸田の選手が出てきたオンライン記事を、選手や媒体ごとにたどる非公式の索引です。本文は転載しません。",
+      "ヤクルトレビンズ戸田の選手が登場したオンライン記事を、選手や媒体ごとにたどる非公式の索引です。本文は転載しません。",
     publisher: {
       "@type": "Person",
       name: "個人運営（非公式）",
