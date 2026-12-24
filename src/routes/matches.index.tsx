@@ -95,12 +95,13 @@ function MatchesPage() {
             {openSeasons[seasonKey] && (
               <div className="grid gap-3">
                 {season.matches.map((m) => (
-                  <div key={m.id} className="rounded-lg border border-border bg-card p-4">
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium">{m.date.replace(/\//g, "/").slice(5)}</span>
-                      <span className="text-muted-foreground">{m.opponent}</span>
+                  <div key={m.id} className="rounded-[var(--radius-lg)] bg-card shadow-[var(--shadow-border)] p-4">
+                    <div className="text-xs text-muted-foreground">リーグワン</div>
+                    <div className="mt-1 font-display text-lg tracking-tight">ヤクルトレビンズ戸田 vs {m.opponent}</div>
+                    <div className="mt-2 flex items-center gap-4 text-sm">
+                      <span className="text-muted-foreground">📅 {m.date}</span>
+                      <span className="text-muted-foreground">🏟️ {m.venue}</span>
                     </div>
-                    <div className="mt-1 text-sm text-muted-foreground">{m.venue}</div>
                   </div>
                 ))}
               </div>
