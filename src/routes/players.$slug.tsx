@@ -81,12 +81,10 @@ function PlayerPage() {
 
   // Calculate League One caps
   let leagueOneCaps = 0;
-  for (const season of Object.values(historicalData.seasons)) {
-    for (const m of season.matches) {
-      const inStarters = m.starters?.some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
-      const inReserves = m.reserves?.some((r) => r.name === player.name || r.name === player.name.replace(/\s/g, ""));
-      if (inStarters || inReserves) leagueOneCaps++;
-    }
+  for (const lineup of HISTORICAL_LINEUPS) {
+    const inStarters = lineup.slots.filter((s) => s.unit !== "R").some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+    const inReserves = lineup.slots.filter((s) => s.unit === "R").some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+    if (inStarters || inReserves) leagueOneCaps++;
   }
 
   // Calculate player stats from historical lineups
