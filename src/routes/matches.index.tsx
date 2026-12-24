@@ -67,7 +67,7 @@ function MatchesPage() {
             onClick={() => toggleSeason("rising")}
             className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
           >
-            <span>リーグワン・ライジング</span>
+            <span>2026 リーグワン・ライジング</span>
             <span className="text-muted-foreground">{openSeasons["rising"] ? "▲" : "▼"}</span>
           </button>
           {openSeasons["rising"] && (
@@ -118,7 +118,7 @@ function MatchesPage() {
             onClick={() => toggleSeason("preseason")}
             className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
           >
-            <span>プレシーズンマッチ</span>
+            <span>2026 プレシーズンマッチ</span>
             <span className="text-muted-foreground">{openSeasons["preseason"] ? "▲" : "▼"}</span>
           </button>
           {openSeasons["preseason"] && (
