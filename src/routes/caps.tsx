@@ -147,9 +147,7 @@ function CapsPage() {
               <tr>
                 <th className="sticky left-0 z-10 bg-background px-2 py-2 text-left font-medium">選手</th>
                 <th className="px-2 py-2 text-center font-medium">試合</th>
-                <th className="px-2 py-2 text-center font-medium">先発</th>
-                <th className="px-2 py-2 text-center font-medium">リザーブ</th>
-                <th className="px-2 py-2 text-center font-medium">出場率</th>
+                <th className="px-2 py-2 text-center font-medium">PT</th>
                 {matches.map((m) => (
                   <th key={m.id} className="px-1 py-2 text-center font-normal">
                     <Link to="/matches/$id" params={{ id: m.id }} className="text-accent hover:underline">
@@ -171,20 +169,13 @@ function CapsPage() {
                       row.name
                     )}
                   </td>
-                  <td className="px-2 py-1.5 text-center tabular-nums text-muted-foreground">{row.total}</td>
-                  <td className="px-2 py-1.5 text-center tabular-nums">{row.starts}</td>
-                  <td className="px-2 py-1.5 text-center tabular-nums">{row.reserves}</td>
-                  <td className="px-2 py-1.5 text-center tabular-nums text-muted-foreground">{row.rate}%</td>
+                  <td className="px-2 py-1.5 text-center tabular-nums">{row.total}</td>
+                  <td className="px-2 py-1.5 text-center tabular-nums">{row.total * 80}'</td>
                   {matches.map((m) => {
                     const cell = row.cells.get(m.id);
                     return (
-                      <td
-                        key={m.id}
-                        className={`px-1 py-1.5 text-center tabular-nums ${
-                          cell ? (cell.number <= 15 ? "text-foreground" : "text-muted-foreground") : ""
-                        }`}
-                      >
-                        {cell ? cell.number : ""}
+                      <td key={m.id} className="px-1 py-1.5 text-center tabular-nums text-xs">
+                        {cell ? `${cell.number} (80')` : ""}
                       </td>
                     );
                   })}
