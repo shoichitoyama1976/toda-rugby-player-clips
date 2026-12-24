@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import type { Lineup } from "@/data/lineups";
 import { MatchHeading, ReportLink } from "@/components/match-heading";
 import { matchesAgainst, type SheetTeam } from "@/lib/catalog";
@@ -20,6 +21,9 @@ export const Route = createFileRoute("/matches/")({
 
 function MatchesPage() {
   const { lineups, teams } = useCatalog();
+  const [openSeasons, setOpenSeasons] = useState<Record<string, boolean>>({ "2026-27": true });
+  const toggleSeason = (key: string) => setOpenSeasons((prev) => ({ ...prev, [key]: !prev[key] }));
+
   const league = lineups.filter((l) => l.label.startsWith("リーグワン") && !l.label.includes("ライジング"));
   const rising = lineups.filter((l) => l.label.includes("ライジング"));
   const preseason = lineups.filter((l) => !l.label.startsWith("リーグワン"));
@@ -37,16 +41,23 @@ function MatchesPage() {
           </Link>
         </p>
       </header>
-      {league.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="font-display text-xl tracking-tight">リーグワン</h2>
+      <div className="space-y-2">
+        <button
+          type="button"
+          onClick={() => toggleSeason("2026-27")}
+          className="flex w-full items-center justify-between rounded-lg bg-card px-4 py-3 text-left font-medium hover:bg-muted"
+        >
+          <span>2026-27シーズン</span>
+          <span className="text-muted-foreground">{openSeasons["2026-27"] ? "▲" : "▼"}</span>
+        </button>
+        {openSeasons["2026-27"] && league.length > 0 ? (
           <div className="grid gap-3">
             {league.map((lineup) => (
               <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={lineups} />
             ))}
           </div>
-        </section>
-      ) : null}
+        ) : null}
+      </div>
       {rising.length > 0 ? (
         <section className="space-y-3">
           <h2 className="font-display text-xl tracking-tight">リーグワン・ライジング</h2>
