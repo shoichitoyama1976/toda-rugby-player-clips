@@ -125,7 +125,14 @@
               "num": 23,
               "name": "土井將聖"
             }
-          ]
+          ],
+          "venue": "久留米総合スポーツセンター陸上競技場",
+          "kickoff": "12:00",
+          "side": "ビジター",
+          "score": {
+            "home": 19,
+            "away": 0
+          }
         },
         {
           "id": "20241228-water-gush",
@@ -284,7 +291,14 @@
               "num": 23,
               "name": "石川陽輝"
             }
-          ]
+          ],
+          "venue": "厚木市荻野運動公園競技場",
+          "kickoff": "12:00",
+          "side": "ビジター",
+          "score": {
+            "home": 15,
+            "away": 1
+          }
         },
         {
           "id": "20250112-red-regulions",
@@ -438,7 +452,14 @@
               "num": 23,
               "name": "石川陽輝"
             }
-          ]
+          ],
+          "venue": "栃木県グリーンスタジアム",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 15,
+            "away": 0
+          }
         },
         {
           "id": "20250119-skyactivs",
@@ -597,7 +618,14 @@
               "num": 23,
               "name": "石川陽輝"
             }
-          ]
+          ],
+          "venue": "Balcom BMW Stadium",
+          "kickoff": "13:00",
+          "side": "ビジター",
+          "score": {
+            "home": 10,
+            "away": 1
+          }
         },
         {
           "id": "20250202-secom",
@@ -756,7 +784,14 @@
               "num": 23,
               "name": "髙橋拓行"
             }
-          ]
+          ],
+          "venue": "アースケア敷島サッカー・ラグビー場",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 12,
+            "away": 0
+          }
         },
         {
           "id": "20250216-luriro",
@@ -915,7 +950,14 @@
               "num": 23,
               "name": "白井吾士矛"
             }
-          ]
+          ],
+          "venue": "太田市運動公園陸上競技場",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 6,
+            "away": 1
+          }
         },
         {
           "id": "20250222-red-regulions",
@@ -1074,7 +1116,14 @@
               "num": 23,
               "name": "石川陽輝"
             }
-          ]
+          ],
+          "venue": "Balcom BMW Stadium",
+          "kickoff": "12:00",
+          "side": "ビジター",
+          "score": {
+            "home": 8,
+            "away": 1
+          }
         },
         {
           "id": "20250308-skyactivs",
@@ -1233,7 +1282,14 @@
               "num": 23,
               "name": "石川陽輝"
             }
-          ]
+          ],
+          "venue": "スピアーズえどりくフィールド（江戸川区陸上競技場）",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 17,
+            "away": 1
+          }
         },
         {
           "id": "20250322-secom",
@@ -1392,7 +1448,14 @@
               "num": 23,
               "name": "髙橋拓行"
             }
-          ]
+          ],
+          "venue": "足利ガスグラウンド（足利市総合運動場陸上競技場）",
+          "kickoff": "12:00",
+          "side": "ビジター",
+          "score": {
+            "home": 16,
+            "away": 2
+          }
         },
         {
           "id": "20250405-red-regulions",
@@ -1551,7 +1614,14 @@
               "num": 23,
               "name": "太田景親"
             }
-          ]
+          ],
+          "venue": "Balcom BMW Stadium",
+          "kickoff": "12:00",
+          "side": "ビジター",
+          "score": {
+            "home": 19,
+            "away": 1
+          }
         },
         {
           "id": "20250412-water-gush",
@@ -1710,7 +1780,14 @@
               "num": 23,
               "name": "太田景親"
             }
-          ]
+          ],
+          "venue": "AGFフィールド",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 11,
+            "away": 1
+          }
         },
         {
           "id": "20250420-skyactivs",
@@ -1869,7 +1946,14 @@
               "num": 23,
               "name": "谷中廉"
             }
-          ]
+          ],
+          "venue": "維新みらいふスタジアム",
+          "kickoff": "14:00",
+          "side": "ビジター",
+          "score": {
+            "home": 10,
+            "away": 1
+          }
         },
         {
           "id": "20250427-secom",
@@ -2023,7 +2107,14 @@
               "num": 23,
               "name": "髙橋拓行"
             }
-          ]
+          ],
+          "venue": "小田原市城山陸上競技場",
+          "kickoff": "13:00",
+          "side": "ビジター",
+          "score": {
+            "home": 9,
+            "away": 1
+          }
         },
         {
           "id": "20250511-luriro",
@@ -2182,7 +2273,14 @@
               "num": 23,
               "name": "髙橋拓行"
             }
-          ]
+          ],
+          "venue": "AGFフィールド",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 15,
+            "away": 1
+          }
         }
       ]
     },
@@ -2507,7 +2605,14 @@
               "num": 23,
               "name": "新野翼"
             }
-          ]
+          ],
+          "venue": "中国電力坂スポーツ施設",
+          "kickoff": "12:00",
+          "side": "ビジター",
+          "score": {
+            "home": 14,
+            "away": 2
+          }
         },
         {
           "id": "20260110-secom",
@@ -2666,7 +2771,14 @@
               "num": 23,
               "name": "太田景親"
             }
-          ]
+          ],
+          "venue": "足利ガスグラウンド（足利市総合運動場陸上競技場）",
+          "kickoff": "12:00",
+          "side": "ビジター",
+          "score": {
+            "home": 5,
+            "away": 0
+          }
         },
         {
           "id": "20260125-skyactivs",
@@ -2825,7 +2937,14 @@
               "num": 23,
               "name": "Moses Jones"
             }
-          ]
+          ],
+          "venue": "ホンダヒート・グリーンスタジアム",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 8,
+            "away": 1
+          }
         },
         {
           "id": "20260131-water-gush",
@@ -2984,7 +3103,14 @@
               "num": 23,
               "name": "谷中廉"
             }
-          ]
+          ],
+          "venue": "駒沢オリンピック公園総合運動場陸上競技場",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 11,
+            "away": 1
+          }
         },
         {
           "id": "20260207-skyactivs",
@@ -3148,7 +3274,14 @@
               "num": 23,
               "name": "斉藤大智"
             }
-          ]
+          ],
+          "venue": "Balcom BMW Stadium",
+          "kickoff": "13:00",
+          "side": "ビジター",
+          "score": {
+            "home": 8,
+            "away": 1
+          }
         },
         {
           "id": "20260222-red-regulions",
@@ -3307,7 +3440,14 @@
               "num": 23,
               "name": "斉藤大智"
             }
-          ]
+          ],
+          "venue": "アースケア敷島サッカー・ラグビー場",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 13,
+            "away": 1
+          }
         },
         {
           "id": "20260228-secom",
@@ -3466,7 +3606,14 @@
               "num": 23,
               "name": "Moses Jones"
             }
-          ]
+          ],
+          "venue": "大和なでしこスタジアム",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 9,
+            "away": 1
+          }
         },
         {
           "id": "20260307-luriro",
@@ -3620,7 +3767,14 @@
               "num": 23,
               "name": "髙橋拓行"
             }
-          ]
+          ],
+          "venue": "久留米総合スポーツセンター陸上競技場",
+          "kickoff": "13:00",
+          "side": "ビジター",
+          "score": {
+            "home": 8,
+            "away": 1
+          }
         },
         {
           "id": "20260321-water-gush",
@@ -3774,7 +3928,14 @@
               "num": 23,
               "name": "Antonio Mikaele Tuu"
             }
-          ]
+          ],
+          "venue": "厚木市荻野運動公園競技場",
+          "kickoff": "12:00",
+          "side": "ビジター",
+          "score": {
+            "home": 10,
+            "away": 1
+          }
         },
         {
           "id": "20260405-secom",
@@ -3933,7 +4094,14 @@
               "num": 23,
               "name": "Antonio Mikaele Tuu"
             }
-          ]
+          ],
+          "venue": "東大阪市花園ラグビー場",
+          "kickoff": "13:00",
+          "side": "ビジター",
+          "score": {
+            "home": 13,
+            "away": 1
+          }
         },
         {
           "id": "20260411-skyactivs",
@@ -4092,7 +4260,14 @@
               "num": 23,
               "name": "白井吾士矛"
             }
-          ]
+          ],
+          "venue": "海老名運動公園 陸上競技場",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 7,
+            "away": 1
+          }
         },
         {
           "id": "20260426-water-gush",
@@ -4251,7 +4426,14 @@
               "num": 23,
               "name": "太田景親"
             }
-          ]
+          ],
+          "venue": "AGFフィールド",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 12,
+            "away": 1
+          }
         },
         {
           "id": "20260503-red-regulions",
@@ -4410,7 +4592,14 @@
               "num": 23,
               "name": "太田景親"
             }
-          ]
+          ],
+          "venue": "アースケア敷島サッカー・ラグビー場",
+          "kickoff": "12:00",
+          "side": "ホーム",
+          "score": {
+            "home": 6,
+            "away": 1
+          }
         },
         {
           "id": "20260510-luriro",
@@ -4564,7 +4753,14 @@
               "num": 23,
               "name": "Antonio Mikaele Tuu"
             }
-          ]
+          ],
+          "venue": "久留米総合スポーツセンター陸上競技場",
+          "kickoff": "13:00",
+          "side": "ビジター",
+          "score": {
+            "home": 9,
+            "away": 2
+          }
         }
       ]
     }
