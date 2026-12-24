@@ -245,12 +245,21 @@ function CapsPage() {
                       }
                       return Array.from(players.values())
                         .map((player) => {
-                          const nums = Array.from(player.appearances.values());
+                          const entries = Array.from(player.appearances.entries());
+                          const nums = entries.map(([, num]) => num);
                           const primaryNum = nums.length > 0 ? Math.min(...nums) : 99;
-                          const totalApps = nums.length;
-                          return { ...player, primaryNum, totalApps };
+                          let totalMins = 0;
+                          for (const [matchId, num] of entries) {
+                            const m = season.matches.find((x) => x.id === matchId);
+                            if (m && "subs" in m && m.subs) {
+                              totalMins += calcMinutes(num, m.subs);
+                            } else if (num <= 15) {
+                              totalMins += 80;
+                            }
+                          }
+                          return { ...player, primaryNum, totalMins };
                         })
-                        .sort((a, b) => a.primaryNum - b.primaryNum || b.totalApps - a.totalApps)
+                        .sort((a, b) => a.primaryNum - b.primaryNum || b.totalMins - a.totalMins)
                         .map((player) => (
                           <tr key={player.name} className="border-t border-border">
                             <td className="sticky left-0 z-10 bg-background px-2 py-1 whitespace-nowrap">{player.name}</td>
