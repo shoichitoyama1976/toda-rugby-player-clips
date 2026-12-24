@@ -20,6 +20,9 @@ export const Route = createFileRoute("/")({
         content:
           "ヤクルトレビンズ戸田の選手が出てきたオンライン記事を、選手や媒体ごとにたどる非公式の一覧です。本文は転載しません。",
       },
+      { property: "og:title", content: "戸田ラグビー選手記事帖｜ヤクルトレビンズ戸田の選手記事" },
+      { property: "og:description", content: "ヤクルトレビンズ戸田の選手が出てきたオンライン記事を、選手や媒体ごとにたどる非公式の一覧です。" },
+      { property: "og:url", content: "https://toda-rugby-player-clips.app/" },
     ],
   }),
   component: Home,
