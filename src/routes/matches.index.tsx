@@ -141,6 +141,17 @@ function MatchesPage() {
                         </p>
                       ) : null}
                     </div>
+                    {m.referee ? <p className="mt-2 text-sm text-muted-foreground">レフリー: {m.referee}</p> : null}
+                    {m.tries && m.tries.length > 0 ? (
+                      <div className="mt-2 text-sm text-muted-foreground">
+                        <p>トライ:</p>
+                        <ul className="ml-4 list-disc">
+                          {m.tries.filter((t) => t.team.includes("戸田")).map((t, i) => (
+                            <li key={i}>{t.minute} {t.scorer}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
                     <div className="mt-2">
                       <span className="inline-flex items-center text-sm">
                         📊{" "}
