@@ -203,12 +203,32 @@ function CapsPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {/* Placeholder for historical data display */}
-                    <tr>
-                      <td colSpan={season.matches.length + 1} className="px-2 py-4 text-center text-muted-foreground">
-                        {season.matches.length}試合のデータ
-                      </td>
-                    </tr>
+                    {(() => {
+                      const players = new Map<string, { name: string; appearances: Map<string, number> }>();
+                      for (const m of season.matches) {
+                        for (const s of m.starters) {
+                          if (!players.has(s.name)) {
+                            players.set(s.name, { name: s.name, appearances: new Map() });
+                          }
+                          players.get(s.name)!.appearances.set(m.id, s.num);
+                        }
+                      }
+                      return Array.from(players.values())
+                        .sort((a, b) => a.name.localeCompare(b.name, "ja"))
+                        .map((player) => (
+                          <tr key={player.name} className="border-t border-border">
+                            <td className="sticky left-0 z-10 bg-background px-2 py-1 whitespace-nowrap">{player.name}</td>
+                            {season.matches.map((m) => {
+                              const num = player.appearances.get(m.id);
+                              return (
+                                <td key={m.id} className="px-1 py-1 text-center">
+                                  {num ?? ""}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ));
+                    })()}
                   </tbody>
                 </table>
               </div>
