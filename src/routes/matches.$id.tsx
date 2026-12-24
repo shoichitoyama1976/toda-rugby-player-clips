@@ -101,7 +101,7 @@ function MatchPage() {
         <header className="max-w-2xl">
           <p className="text-[11px] tracking-[0.18em] text-accent">リーグワン</p>
           <h1 className="mt-2 font-display text-3xl leading-tight tracking-tight">ヤクルトレビンズ戸田 vs {historicalMatch.opponent}</h1>
-          {historicalMatch.score && (
+          {historicalMatch.score?.home != null && historicalMatch.score?.away != null && (
             <div className="mt-2 text-2xl font-bold">{historicalMatch.score.home} - {historicalMatch.score.away}</div>
           )}
           <div className="mt-3 space-y-1 text-sm text-muted-foreground">
@@ -119,7 +119,7 @@ function MatchPage() {
             <div className="mt-3">
               <p className="font-medium">🏉 トライ</p>
               <ul className="mt-1 text-sm text-muted-foreground">
-                {historicalMatch.tries.filter((t) => t.team.includes("戸田")).map((t, i) => (
+                {historicalMatch.tries?.filter((t) => t.team?.includes("戸田")).map((t, i) => (
                   <li key={i}>{t.minute} {t.scorer}</li>
                 ))}
               </ul>
