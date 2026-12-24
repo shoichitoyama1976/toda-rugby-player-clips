@@ -73,7 +73,7 @@ function Home() {
           選手から、記事をたどる
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          レビンズの試合の行き帰りに、今日出る選手の名前を入れて開いてください。掲載記事へ案内します。本文は転載していません。
+          レビンズの試合の行き帰りに、選手の名前を見付けて開いてください。掲載記事へ案内します。本文は転載していません。
           {upcomingMatch ? (
             <>
               直近の試合の出場選手から探したい場合は、すぐ下の
