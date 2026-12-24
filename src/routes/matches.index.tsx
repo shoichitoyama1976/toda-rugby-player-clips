@@ -7,7 +7,7 @@ import { teamLabel, teamLogo } from "@/lib/catalog";
 import { matchesAgainst, type SheetTeam } from "@/lib/catalog";
 import { SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
-import historicalData from "@/data/historical-lineups.json";
+import { HISTORICAL_LINEUPS } from "@/data/historical-lineups";
 
 export const Route = createFileRoute("/matches/")({
   component: MatchesPage,
@@ -101,8 +101,9 @@ function MatchesPage() {
         </div>
       ) : null}
       {["2025-26", "2024-25"].map((seasonKey) => {
-        const season = historicalData.seasons[seasonKey];
-        if (!season || season.matches.length === 0) return null;
+        const year = seasonKey.split("-")[0];
+        const matches = HISTORICAL_LINEUPS.filter((l) => l.date.startsWith(year) || l.date.startsWith(String(parseInt(year) + 1)));
+        if (matches.length === 0) return null;
         return (
           <div key={seasonKey} className="space-y-2">
             <button
@@ -115,48 +116,8 @@ function MatchesPage() {
             </button>
             {openSeasons[seasonKey] && (
               <div className="grid gap-3">
-                {season.matches.map((m) => (
-                  <Link key={m.id} to="/matches/$id" params={{ id: m.id }} className="block rounded-[var(--radius-lg)] bg-card shadow-[var(--shadow-border)] p-4 hover:shadow-[var(--shadow-border-hover)]">
-                    <p className="text-[11px] tracking-[0.18em] text-accent">リーグワン</p>
-                    <p className="mt-2 font-display text-3xl leading-tight tracking-tight">ヤクルトレビンズ戸田 vs {m.opponent}</p>
-                    <MatchScore
-                      levins={m.score?.home}
-                      opponent={m.score?.away}
-                      levinsName={teamLabel(teams, "ヤクルトレビンズ戸田")}
-                      opponentName={teamLabel(teams, m.opponent)}
-                      levinsLogo={teamLogo(teams, "ヤクルトレビンズ戸田")}
-                      opponentLogo={teamLogo(teams, m.opponent)}
-                    />
-                    <div className="mt-3 space-y-1 text-sm text-muted-foreground">
-                      <p>📆 {m.date}</p>
-                      {m.kickoff ? <p>🕜 {m.kickoff} K.O.</p> : null}
-                      {m.venue ? (
-                        <p>
-                          🏟️ {m.venue}（{m.side || "未定"}）
-                          <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.venue)}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="ml-2 text-accent hover:underline"
-                          >
-                            Google Map
-                          </a>
-                        </p>
-                      ) : null}
-                    </div>
-                    <div className="mt-2">
-                      <span className="inline-flex items-center text-sm">
-                        📊{" "}
-                        <Link
-                          to="/h2h/$opponent"
-                          params={{ opponent: encodeURIComponent(m.opponent) }}
-                          className="text-accent hover:underline"
-                        >
-                          過去の対戦記録
-                        </Link>
-                      </span>
-                    </div>
-                  </Link>
+                {matches.map((lineup) => (
+                  <MatchCard key={lineup.id} lineup={lineup} teams={teams} lineups={HISTORICAL_LINEUPS} />
                 ))}
               </div>
             )}
