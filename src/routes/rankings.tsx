@@ -35,6 +35,17 @@ function RankingsPage() {
   const topAppearances = [...appearances.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20);
   const topTries = [...tries.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20);
   
+  // Position stats
+  const positionApps = new Map<string, number>();
+  for (const lineup of HISTORICAL_LINEUPS) {
+    for (const slot of lineup.slots) {
+      if (slot.position) {
+        positionApps.set(slot.position, (positionApps.get(slot.position) ?? 0) + 1);
+      }
+    }
+  }
+  const topPositions = [...positionApps.entries()].sort((a, b) => b[1] - a[1]);
+  
   return (
     <div className="space-y-8">
       <header>
@@ -59,6 +70,18 @@ function RankingsPage() {
               </div>
             );
           })}
+        </div>
+      </section>
+      
+      <section>
+        <h2 className="font-display text-xl">ポジション別出場</h2>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {topPositions.map(([pos, count]) => (
+            <div key={pos} className="rounded-lg bg-card px-3 py-2 text-center">
+              <div className="font-medium">{pos}</div>
+              <div className="text-sm text-muted-foreground">{count}回</div>
+            </div>
+          ))}
         </div>
       </section>
       
