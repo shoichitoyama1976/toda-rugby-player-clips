@@ -1215,6 +1215,38 @@ export function playersBySchool(
     });
 }
 
+/** 同じ出身地の選手一覧。 */
+export function playersByOrigin(players: Player[], origin: string): Player[] {
+  const target = origin.trim();
+  if (!target) return [];
+  return players
+    .filter((p) => p.origin === target)
+    .sort((a, b) => {
+      const status = Number(a.status === "former") - Number(b.status === "former");
+      if (status !== 0) return status;
+      const ba = a.birthday || "9999-99-99";
+      const bb = b.birthday || "9999-99-99";
+      if (ba !== bb) return ba < bb ? -1 : 1;
+      return a.name.localeCompare(b.name, "ja");
+    });
+}
+
+/** 同じ加入年の選手一覧。 */
+export function playersByJoinYear(players: Player[], year: string): Player[] {
+  const target = year.trim();
+  if (!target) return [];
+  return players
+    .filter((p) => p.joined === target)
+    .sort((a, b) => {
+      const status = Number(a.status === "former") - Number(b.status === "former");
+      if (status !== 0) return status;
+      const ba = a.birthday || "9999-99-99";
+      const bb = b.birthday || "9999-99-99";
+      if (ba !== bb) return ba < bb ? -1 : 1;
+      return a.name.localeCompare(b.name, "ja");
+    });
+}
+
 /** 今期の対戦相手との試合一覧。今期は9月始まり。 */
 
 /** 日付と対戦相手から試合IDを提案。英語名があればそれを使う。 */
