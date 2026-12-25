@@ -19,9 +19,9 @@
   --font-display: "Aptos Display", "Aptos", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --radius-xs: 4px;
+  --radius-xs: 8px;
   --radius-sm: 8px;
-  --radius-md: 12px;
+  --radius-md: 16px;
   --radius-lg: 16px;
   --radius-xl: 24px;
 
