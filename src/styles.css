@@ -29,6 +29,22 @@
   --shadow-border-hover: 0 0 0 1px color-mix(in oklab, #e8eaee 14%, transparent);
 }
 
+/* Light mode (when .dark is not present) */
+html:not(.dark) {
+  --color-background: #f8f9fa;
+  --color-foreground: #1a1a1a;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a1a;
+  --color-muted: #e9ecef;
+  --color-muted-foreground: #6c757d;
+  --color-primary: #1a1a1a;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #4a6fa5;
+  --color-accent-foreground: #ffffff;
+  --color-border: color-mix(in oklab, #1a1a1a 12%, transparent);
+  --color-ring: #4a6fa5;
+}
+
 @layer base {
   button:not(:disabled),
   [role="button"]:not(:disabled) {
