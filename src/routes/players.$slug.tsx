@@ -89,17 +89,19 @@ function PlayerPage() {
     leagueOneCaps > 0 ? { label: "リーグワンキャップ数", value: `${leagueOneCaps}`, unit: "" } : null,
     totalMinutes > 0 ? { label: "通算出場時間", value: `${totalMinutes}`, unit: "分" } : null,
     totalTries > 0 ? { label: "通算トライ数", value: `${totalTries}`, unit: "" } : null,
-    player.heightCm ? { label: "身長", value: `${player.heightCm}`, unit: "cm" } : null,
-    player.weightKg ? { label: "体重", value: `${player.weightKg}`, unit: "kg" } : null,
-    age !== undefined ? { label: "年齢", value: `${age}`, unit: "歳" } : null,
-    tenure !== undefined ? { label: "在籍", value: `${tenure}`, unit: "年" } : null,
   ].filter((item): item is { label: string; value: string; unit: string } => Boolean(item));
 
   // Use pre-calculated season stats
   const seasonStats = new Map(Object.entries(preStats?.seasons ?? {}));
 
+  const bodyLine = [
+    player.heightCm ? `身長${player.heightCm}cm` : null,
+    player.weightKg ? `体重${player.weightKg}kg` : null,
+  ].filter(Boolean).join(" / ");
+
   const facts = [
-    player.birthday ? { label: "生年月日", value: formatDate(player.birthday) } : null,
+    bodyLine ? { label: "体格", value: bodyLine } : null,
+    player.birthday ? { label: "生年月日", value: `${formatDate(player.birthday)}${age !== undefined ? ` (${age}歳)` : ""}` } : null,
     player.origin ? { label: "出身", value: player.origin } : null,
     career.rugbySchool ? { label: "ラグビースクール", value: career.rugbySchool } : null,
     career.highSchool ? { label: "高校", value: career.highSchool } : null,
@@ -107,7 +109,7 @@ function PlayerPage() {
     career.previousTeam ? { label: "経歴", value: career.previousTeam } : null,
     player.nickname ? { label: "ニックネーム", value: player.nickname } : null,
     player.sutoCall ? { label: "須藤選手ならこう呼ぶ", value: player.sutoCall } : null,
-    player.joined ? { label: "加入", value: `${player.joined}年` } : null,
+    player.joined ? { label: "加入", value: `${player.joined}年${tenure !== undefined ? ` (在籍${tenure}年)` : ""}` } : null,
     player.left ? { label: "退団", value: `${player.left}年` } : null,
     ...(player.extras ?? []).map((fact) => ({ label: fact.label, value: fact.value })),
   ].filter((item): item is { label: string; value: string } => Boolean(item));
@@ -224,34 +226,6 @@ function PlayerPage() {
         ) : null}
       </header>
 
-      {notice ? (
-        <aside className="rounded-[var(--radius-lg)] bg-muted px-4 py-3 text-sm leading-relaxed">
-          <p className="text-[11px] text-muted-foreground">
-            {notice.date ? formatTokyoDate(notice.date) : ""}
-          </p>
-          <p className="mt-1 text-foreground">
-            {notice.kind === "pending"
-              ? "修正依頼が届いています。選手情報の一部に間違った情報が含まれているかもしれません。"
-              : notice.fields.length > 0
-                ? `${notice.fields.join("、")}を修正しました。`
-                : "選手情報を修正しました。"}
-          </p>
-        </aside>
-      ) : null}
-
-      {seasonStats.size > 0 ? (
-        <section className="mt-6">
-          <h2 className="font-display text-xl">シーズン別成績</h2>
-          <div className="mt-3 space-y-2">
-            {[...seasonStats.entries()].map(([season, stats]) => (
-              <div key={season} className="flex items-center justify-between rounded-lg bg-card px-4 py-2">
-                <span>{season}</span>
-                <span className="text-sm text-muted-foreground">{stats.apps}試合 / {stats.tries}トライ</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
       {facts.length > 0 ? (
         <section>
           <h2 className="border-b border-border pb-2 font-display text-lg tracking-tight">プロフィール</h2>
@@ -304,6 +278,36 @@ function PlayerPage() {
         >
           プロフィールの修正を依頼する
         </Link>
+
+
+      {notice ? (
+        <aside className="rounded-[var(--radius-lg)] bg-muted px-4 py-3 text-sm leading-relaxed">
+          <p className="text-[11px] text-muted-foreground">
+            {notice.date ? formatTokyoDate(notice.date) : ""}
+          </p>
+          <p className="mt-1 text-foreground">
+            {notice.kind === "pending"
+              ? "修正依頼が届いています。選手情報の一部に間違った情報が含まれているかもしれません。"
+              : notice.fields.length > 0
+                ? `${notice.fields.join("、")}を修正しました。`
+                : "選手情報を修正しました。"}
+          </p>
+        </aside>
+      ) : null}
+
+      {seasonStats.size > 0 ? (
+        <section className="mt-6">
+          <h2 className="font-display text-xl">シーズン別成績</h2>
+          <div className="mt-3 space-y-2">
+            {[...seasonStats.entries()].map(([season, stats]) => (
+              <div key={season} className="flex items-center justify-between rounded-lg bg-card px-4 py-2">
+                <span>{season}</span>
+                <span className="text-sm text-muted-foreground">{stats.apps}試合 / {stats.tries}トライ</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
       )}
 
       <section>
