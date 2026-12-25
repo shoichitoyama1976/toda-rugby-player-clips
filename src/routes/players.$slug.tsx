@@ -324,7 +324,6 @@ function PlayerPage() {
           </div>
         </section>
       ) : null}
-      )}
 
       <section>
         <h2 className="border-b border-border pb-2 font-display text-lg tracking-tight">
