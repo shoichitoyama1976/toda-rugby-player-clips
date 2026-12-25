@@ -10,6 +10,7 @@ import { ageFromBirthday, formatDate, formatTokyoDate, yearsOnRoster } from "@/l
 import { breadcrumbJsonLd, catalogFromHeadMatches, clipCount, playerJsonLd, playerSeo, SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
 import { HISTORICAL_LINEUPS } from "@/data/historical-lineups";
+import playerStats from "@/data/player-stats.json";
 
 const LEGACY_PLAYER_SLUGS: Record<string, string> = {
   "saito-sota-36": "saito-sota",
@@ -115,21 +116,8 @@ function PlayerPage() {
     tenure !== undefined ? { label: "在籍", value: `${tenure}`, unit: "年" } : null,
   ].filter((item): item is { label: string; value: string; unit: string } => Boolean(item));
 
-  // Season-by-season stats
-  const seasonStats = new Map<string, { apps: number; tries: number }>();
-  for (const lineup of HISTORICAL_LINEUPS) {
-    const year = lineup.date.slice(0, 4);
-    const season = parseInt(year) >= 2025 && parseInt(lineup.date.slice(5, 7)) >= 9 ? `${year}-${parseInt(year.slice(2)) + 1}` : `${parseInt(year) - 1}-${year.slice(2)}`;
-    const inLineup = lineup.slots.some((s) => normalizeName(s.name) === playerNorm);
-    if (inLineup) {
-      const stats = seasonStats.get(season) ?? { apps: 0, tries: 0 };
-      stats.apps++;
-      if (lineup.tries) {
-        stats.tries += lineup.tries.filter((t) => t.scorer?.includes(player.name.split(" ")[0] || player.name)).length;
-      }
-      seasonStats.set(season, stats);
-    }
-  }
+  // Use pre-calculated season stats
+  const seasonStats = new Map(Object.entries(preStats?.seasons ?? {}));
 
   const facts = [
     player.birthday ? { label: "生年月日", value: formatDate(player.birthday) } : null,
