@@ -109,11 +109,19 @@ https://league-one.jp/match/{試合ID}/print
 
 ## ドキュメント
 
-仕様や設計の詳細は、以下のMarkdownファイルに記載しています。
+仕様や設計の詳細は、以下のファイルに記載しています。
+
+### 仕様書（docs/）
 
 | ファイル | 内容 |
 |---|---|
-| `README.md` | このファイル。サイトの概要と使い方 |
-| `docs/site-spec-2026-12-25.md` | サイト仕様（2026-12-25時点） |
-| `docs/league-one-extraction.md` | リーグワン公式記録の抽出仕様 |
-| `docs/text-style.md` | テキスト表記ルール |
+| `site-spec-2026-12-25.md` | サイト仕様（最新） |
+| `league-one-extraction.md` | リーグワン公式記録の抽出概要 |
+| `automation-lineup.md` | 出場記録の自動取得 |
+| `text-style.md` | テキスト表記ルール |
+
+### Skill（.grok/skills/）
+
+| ファイル | 内容 |
+|---|---|
+| `league-one-extract/SKILL.md` | 公式記録からの抽出ロジック詳細 |
