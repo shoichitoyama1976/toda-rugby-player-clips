@@ -79,11 +79,15 @@ function PlayerPage() {
   ]);
   const notice = notices.find((item) => item.playerSlug === player.slug);
 
+  // Normalize name for matching (handle 崎/﨑 and spaces)
+  const normalizeName = (name: string) => name.replace(/\s/g, "").replace(/﨑/g, "崎");
+  const playerNorm = normalizeName(player.name);
+
   // Calculate League One caps
   let leagueOneCaps = 0;
   for (const lineup of HISTORICAL_LINEUPS) {
-    const inStarters = lineup.slots.filter((s) => s.unit !== "R").some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
-    const inReserves = lineup.slots.filter((s) => s.unit === "R").some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+    const inStarters = lineup.slots.filter((s) => s.unit !== "R").some((s) => normalizeName(s.name) === playerNorm);
+    const inReserves = lineup.slots.filter((s) => s.unit === "R").some((s) => normalizeName(s.name) === playerNorm);
     if (inStarters || inReserves) leagueOneCaps++;
   }
 
@@ -91,13 +95,13 @@ function PlayerPage() {
   let totalTries = 0;
   let totalMinutes = 0;
   for (const lineup of HISTORICAL_LINEUPS) {
-    const inStarters = lineup.slots.filter((s) => s.unit !== "R").some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
-    const inReserves = lineup.slots.filter((s) => s.unit === "R").some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+    const inStarters = lineup.slots.filter((s) => s.unit !== "R").some((s) => normalizeName(s.name) === playerNorm);
+    const inReserves = lineup.slots.filter((s) => s.unit === "R").some((s) => normalizeName(s.name) === playerNorm);
     if (inStarters || inReserves) {
       totalMinutes += 80; // Simplified
     }
     if (lineup.tries) {
-      totalTries += lineup.tries.filter((t) => t.scorer?.includes(player.name.split(" ")[0] || player.name)).length;
+      totalTries += lineup.tries.filter((t) => normalizeName(t.scorer || "").includes(playerNorm.slice(0, 2))).length;
     }
   }
 
@@ -116,7 +120,7 @@ function PlayerPage() {
   for (const lineup of HISTORICAL_LINEUPS) {
     const year = lineup.date.slice(0, 4);
     const season = parseInt(year) >= 2025 && parseInt(lineup.date.slice(5, 7)) >= 9 ? `${year}-${parseInt(year.slice(2)) + 1}` : `${parseInt(year) - 1}-${year.slice(2)}`;
-    const inLineup = lineup.slots.some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+    const inLineup = lineup.slots.some((s) => normalizeName(s.name) === playerNorm);
     if (inLineup) {
       const stats = seasonStats.get(season) ?? { apps: 0, tries: 0 };
       stats.apps++;
