@@ -67,14 +67,21 @@ function AboutPage() {
           掲載記事と選手名簿の元データは Google スプレッドシートです。行を足すと、サイトがその内容を読んで一覧にします。記事本文は保存していません。
         </p>
         <p>
-          画面の設計と実装には Grok（Grok Build）を使っています。サーバーを別に契約してはいません。公開後のURLも Grok 側のものです。
+          過去シーズン（2024-25、2025-26）の試合データは、リーグワン公式記録の印刷ページ（league-one.jp/match/試合ID/print）から抽出しています。出場メンバー、スコア、トライ、交代情報を取得し、出場記録や選手統計に使用しています。
+        </p>
+        <p>
+          画面の設計と実装には Grok（Grok Build）を使っています。ソースコードと仕様書は GitHub に公開しています。
         </p>
         <p>
           列の型やシートのつなぎ方は
           <Link to="/source" className="mx-1 text-accent hover:text-foreground">
             使い方
           </Link>
-          にあります。
+          にあります。仕様の詳細は
+          <a href="https://github.com/shoichitoyama1976/toda-rugby-player-clips" target="_blank" rel="noreferrer" className="mx-1 text-accent hover:text-foreground">
+            GitHub
+          </a>
+          の docs フォルダを参照してください。
         </p>
       </section>
       <section className="max-w-2xl space-y-4 text-sm leading-relaxed text-muted-foreground">
