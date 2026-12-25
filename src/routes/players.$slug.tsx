@@ -150,9 +150,18 @@ function PlayerPage() {
           <p className="text-[11px] tracking-[0.22em] text-accent">{roleLine}</p>
           <p className="font-display text-sm tracking-[0.2em] text-muted-foreground">{mark}</p>
         </div>
-        <h1 className="mt-4 break-words font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
+        <div className="mt-4 flex items-center gap-3">
+          <h1 className="break-words font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
           {player.name}
-        </h1>
+          </h1>
+          <button
+            type="button"
+            onClick={() => navigator.share?.({ title: player.name, url: window.location.href })}
+            className="text-sm text-muted-foreground hover:text-accent"
+          >
+            共有
+          </button>
+        </div>
         {player.nameKana ? (
           <p className="mt-2 text-sm tracking-wide text-muted-foreground">{player.nameKana}</p>
         ) : null}
