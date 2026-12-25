@@ -248,6 +248,22 @@ function PlayerPage() {
                       >
                         {fact.value}
                       </Link>
+                    ) : fact.label === "出身" ? (
+                      <Link
+                        to="/origins/$name"
+                        params={{ name: encodeURIComponent(fact.value) }}
+                        className="text-accent hover:underline"
+                      >
+                        {fact.value}
+                      </Link>
+                    ) : fact.label === "加入" ? (
+                      <Link
+                        to="/joined/$year"
+                        params={{ year: encodeURIComponent(player.joined ?? "") }}
+                        className="text-accent hover:underline"
+                      >
+                        {fact.value}
+                      </Link>
                     ) : lines.length > 1 ? (
                       <span className="flex flex-col gap-1">
                         {lines.map((line) => (
