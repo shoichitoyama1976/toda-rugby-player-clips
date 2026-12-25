@@ -3,6 +3,7 @@ import { MatchHeading } from "@/components/match-heading";
 import { matchesAgainst } from "@/lib/catalog";
 import { useCatalog } from "@/lib/use-catalog";
 import { SITE_NAME } from "@/lib/seo";
+import { HISTORICAL_LINEUPS } from "@/data/historical-lineups";
 
 export const Route = createFileRoute("/h2h/$opponent")({
   component: H2HPage,
@@ -22,7 +23,9 @@ function H2HPage() {
   const { opponent } = Route.useParams();
   const { lineups, teams } = useCatalog();
   const name = decodeURIComponent(opponent);
-  const list = matchesAgainst(lineups, name);
+  const currentList = matchesAgainst(lineups, name);
+  const historicalList = HISTORICAL_LINEUPS.filter((l) => l.opponent === name);
+  const list = [...currentList, ...historicalList].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className="space-y-6">
@@ -32,7 +35,7 @@ function H2HPage() {
         </Link>
         <h1 className="mt-2 font-display text-2xl tracking-tight">📊 過去の対戦記録</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          今期の {name} 戦 {list.length}試合
+          {name} 戦 {list.length}試合（全シーズン）
         </p>
       </div>
       {list.length === 0 ? (
