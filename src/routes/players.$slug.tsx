@@ -294,7 +294,7 @@ function PlayerPage() {
         >
           プロフィールの修正を依頼する
         </Link>
-
+      )}
 
       {notice ? (
         <aside className="rounded-[var(--radius-lg)] bg-muted px-4 py-3 text-sm leading-relaxed">
