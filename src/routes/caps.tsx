@@ -118,9 +118,18 @@ function CapsPage() {
   return (
     <div className="space-y-6">
       <header className="max-w-2xl">
-        <h1 className="font-display text-3xl tracking-tight">
-          {filterPlayer ? `${filterPlayer.name}の出場記録` : "出場記録"}
-        </h1>
+        <div className="flex items-center justify-between">
+          <h1 className="font-display text-3xl tracking-tight">
+            {filterPlayer ? `${filterPlayer.name}の出場記録` : "出場記録"}
+          </h1>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="text-sm text-muted-foreground hover:text-accent print:hidden"
+          >
+            印刷
+          </button>
+        </div>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           先発は 1〜15、リザーブは 16〜23 の背番号です。数字は試合ごとの番号です。
           {filterSlug && (
