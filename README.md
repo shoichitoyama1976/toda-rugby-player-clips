@@ -126,3 +126,13 @@ https://league-one.jp/match/{試合ID}/print
 | ファイル | 内容 |
 |---|---|
 | `league-one-extract/SKILL.md` | 公式記録からの抽出ロジック詳細 |
+
+### 定期メンテナンス（docs/routines/）
+
+| ファイル | 内容 |
+|---|---|
+| `README.md` | Routine一覧 |
+| `official-record.md` | 公式記録取得（毎日） |
+| `player-stats.md` | 選手統計再計算（週1） |
+| `link-check.md` | リンク切れチェック（月1） |
+| `doc-consistency.md` | ドキュメント整合性（月1） |
