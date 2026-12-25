@@ -116,6 +116,7 @@ https://league-one.jp/match/{試合ID}/print
 | ファイル | 内容 |
 |---|---|
 | `site-spec-2026-12-25.md` | サイト仕様（最新） |
+| `DESIGN.md` | デザイン仕様（カラー・フォント・レイアウト） |
 | `league-one-extraction.md` | リーグワン公式記録の抽出概要 |
 | `automation-lineup.md` | 出場記録の自動取得 |
 | `text-style.md` | テキスト表記ルール |
