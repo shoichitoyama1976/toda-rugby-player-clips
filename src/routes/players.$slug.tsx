@@ -111,6 +111,22 @@ function PlayerPage() {
     tenure !== undefined ? { label: "在籍", value: `${tenure}`, unit: "年" } : null,
   ].filter((item): item is { label: string; value: string; unit: string } => Boolean(item));
 
+  // Season-by-season stats
+  const seasonStats = new Map<string, { apps: number; tries: number }>();
+  for (const lineup of HISTORICAL_LINEUPS) {
+    const year = lineup.date.slice(0, 4);
+    const season = parseInt(year) >= 2025 && parseInt(lineup.date.slice(5, 7)) >= 9 ? `${year}-${parseInt(year.slice(2)) + 1}` : `${parseInt(year) - 1}-${year.slice(2)}`;
+    const inLineup = lineup.slots.some((s) => s.name === player.name || s.name === player.name.replace(/\s/g, ""));
+    if (inLineup) {
+      const stats = seasonStats.get(season) ?? { apps: 0, tries: 0 };
+      stats.apps++;
+      if (lineup.tries) {
+        stats.tries += lineup.tries.filter((t) => t.scorer?.includes(player.name.split(" ")[0] || player.name)).length;
+      }
+      seasonStats.set(season, stats);
+    }
+  }
+
   const facts = [
     player.birthday ? { label: "生年月日", value: formatDate(player.birthday) } : null,
     player.origin ? { label: "出身", value: player.origin } : null,
@@ -154,6 +170,20 @@ function PlayerPage() {
           <h1 className="break-words font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
           {player.name}
           </h1>
+          <button
+            type="button"
+            onClick={() => {
+              const favs = JSON.parse(localStorage.getItem("favorites") || "[]");
+              const idx = favs.indexOf(player.slug);
+              if (idx >= 0) favs.splice(idx, 1);
+              else favs.push(player.slug);
+              localStorage.setItem("favorites", JSON.stringify(favs));
+              window.location.reload();
+            }}
+            className="text-sm text-muted-foreground hover:text-accent"
+          >
+            {JSON.parse(typeof window !== "undefined" ? localStorage.getItem("favorites") || "[]" : "[]").includes(player.slug) ? "★" : "☆"}
+          </button>
           <button
             type="button"
             onClick={() => navigator.share?.({ title: player.name, url: window.location.href })}
@@ -238,6 +268,19 @@ function PlayerPage() {
         </aside>
       ) : null}
 
+      {seasonStats.size > 0 ? (
+        <section className="mt-6">
+          <h2 className="font-display text-xl">シーズン別成績</h2>
+          <div className="mt-3 space-y-2">
+            {[...seasonStats.entries()].map(([season, stats]) => (
+              <div key={season} className="flex items-center justify-between rounded-lg bg-card px-4 py-2">
+                <span>{season}</span>
+                <span className="text-sm text-muted-foreground">{stats.apps}試合 / {stats.tries}トライ</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
       {facts.length > 0 ? (
         <section>
           <h2 className="border-b border-border pb-2 font-display text-lg tracking-tight">プロフィール</h2>
