@@ -11,7 +11,6 @@ const NAV = [
   { to: "/matches", label: "試合" },
   { to: "/players", label: "選手" },
   { to: "/caps", label: "出場" },
-    { to: "/rankings", label: "順位" },
   { to: "/articles", label: "記事" },
   { to: "/links", label: "リンク" },
   { to: "/saved", label: "保存した記事" },
