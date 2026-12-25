@@ -9,7 +9,6 @@ import { articlesForPlayer, findPlayer, instagramHandle, noteHandle, playerCaree
 import { ageFromBirthday, formatDate, formatTokyoDate, yearsOnRoster } from "@/lib/format";
 import { breadcrumbJsonLd, catalogFromHeadMatches, clipCount, playerJsonLd, playerSeo, SITE_NAME } from "@/lib/seo";
 import { useCatalog } from "@/lib/use-catalog";
-import { HISTORICAL_LINEUPS } from "@/data/historical-lineups";
 import playerStats from "@/data/player-stats.json";
 
 const LEGACY_PLAYER_SLUGS: Record<string, string> = {
@@ -80,31 +79,11 @@ function PlayerPage() {
   ]);
   const notice = notices.find((item) => item.playerSlug === player.slug);
 
-  // Normalize name for matching (handle 崎/﨑 and spaces)
-  const normalizeName = (name: string) => name.replace(/\s/g, "").replace(/﨑/g, "崎");
-  const playerNorm = normalizeName(player.name);
-
-  // Calculate League One caps
-  let leagueOneCaps = 0;
-  for (const lineup of HISTORICAL_LINEUPS) {
-    const inStarters = lineup.slots.filter((s) => s.unit !== "R").some((s) => normalizeName(s.name) === playerNorm);
-    const inReserves = lineup.slots.filter((s) => s.unit === "R").some((s) => normalizeName(s.name) === playerNorm);
-    if (inStarters || inReserves) leagueOneCaps++;
-  }
-
-  // Calculate player stats from historical lineups
-  let totalTries = 0;
-  let totalMinutes = 0;
-  for (const lineup of HISTORICAL_LINEUPS) {
-    const inStarters = lineup.slots.filter((s) => s.unit !== "R").some((s) => normalizeName(s.name) === playerNorm);
-    const inReserves = lineup.slots.filter((s) => s.unit === "R").some((s) => normalizeName(s.name) === playerNorm);
-    if (inStarters || inReserves) {
-      totalMinutes += 80; // Simplified
-    }
-    if (lineup.tries) {
-      totalTries += lineup.tries.filter((t) => normalizeName(t.scorer || "").includes(playerNorm.slice(0, 2))).length;
-    }
-  }
+  // Use pre-calculated stats
+  const preStats = (playerStats as Record<string, { caps: number; tries: number; minutes: number; seasons: Record<string, { apps: number; tries: number }> }>)[player.name];
+  const leagueOneCaps = preStats?.caps ?? 0;
+  const totalTries = preStats?.tries ?? 0;
+  const totalMinutes = preStats?.minutes ?? 0;
 
   const glance = [
     leagueOneCaps > 0 ? { label: "リーグワンキャップ数", value: `${leagueOneCaps}`, unit: "" } : null,
