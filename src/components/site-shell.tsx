@@ -86,26 +86,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </nav>
           <button
             type="button"
-            onClick={() => document.documentElement.classList.toggle("dark")}
+            onClick={() => {
+              const isDark = document.documentElement.classList.toggle("dark");
+              localStorage.setItem("theme", isDark ? "dark" : "light");
+            }}
             className="flex h-11 shrink-0 items-center px-2 text-sm"
             aria-label="ダークモード切替"
           >
             🌙
           </button>
-          <button
-            type="button"
-            aria-pressed={outdoor}
-            aria-label={outdoor ? "通常の表示に戻す" : "屋外向けの明るい表示にする"}
-            onClick={() => {
-              const next = !outdoor;
-              setOutdoor(next);
-              localStorage.setItem(OUTDOOR_KEY, next ? "1" : "0");
-              applyOutdoor(next);
-            }}
-            className="flex h-11 shrink-0 items-center px-2 text-sm text-foreground"
-          >
-            {outdoor ? "通常" : "屋外"}
-          </button>
+          
           <Button
             variant="ghost"
             size="icon"
