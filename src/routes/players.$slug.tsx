@@ -202,6 +202,20 @@ function PlayerPage() {
           </dl>
         ) : null}
 
+        {seasonStats.size > 0 ? (
+          <div className="mt-4">
+            <p className="text-[10px] tracking-[0.16em] text-muted-foreground">シーズン別成績</p>
+            <div className="mt-2 space-y-1">
+              {[...seasonStats.entries()].map(([season, stats]) => (
+                <div key={season} className="flex items-center justify-between text-sm">
+                  <span>{season}</span>
+                  <span className="text-muted-foreground">{stats.apps}試合 / {stats.tries}トライ</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
         {player.profileUrl || player.xUrl || player.instagramUrl || player.noteUrl || gettyUrl ? (
           <div className="mt-6 flex flex-wrap gap-2">
             {player.profileUrl ? (
@@ -317,20 +331,6 @@ function PlayerPage() {
                 : "選手情報を修正しました。"}
           </p>
         </aside>
-      ) : null}
-
-      {seasonStats.size > 0 ? (
-        <section className="mt-6">
-          <h2 className="font-display text-xl">シーズン別成績</h2>
-          <div className="mt-3 space-y-2">
-            {[...seasonStats.entries()].map(([season, stats]) => (
-              <div key={season} className="flex items-center justify-between rounded-lg bg-card px-4 py-2">
-                <span>{season}</span>
-                <span className="text-sm text-muted-foreground">{stats.apps}試合 / {stats.tries}トライ</span>
-              </div>
-            ))}
-          </div>
-        </section>
       ) : null}
 
       <section>
