@@ -25,6 +25,13 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "2.川地光節"
       }
     ],
+    "subs": [
+      {
+        "time": "前半6分",
+        "off": 8,
+        "on": 19
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -195,6 +202,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "10.ニック・イブミー"
       }
     ],
+    "subs": [
+      {
+        "time": "前半19分",
+        "off": 1,
+        "on": 16
+      },
+      {
+        "time": "前半36分",
+        "off": 11,
+        "on": 23
+      },
+      {
+        "time": "後半0分",
+        "off": 8,
+        "on": 19
+      },
+      {
+        "time": "後半9分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半16分",
+        "off": 13,
+        "on": 22
+      },
+      {
+        "time": "後半27分",
+        "off": 5,
+        "on": 20
+      },
+      {
+        "time": "後半29分",
+        "off": 2,
+        "on": 17
+      },
+      {
+        "time": "後半32分",
+        "off": 9,
+        "on": 21
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -363,6 +412,43 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "34分",
         "team": "Ｌ戸田",
         "scorer": "12.古川拓実"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半3分",
+        "off": 6,
+        "on": 19
+      },
+      {
+        "time": "後半15分",
+        "off": 14,
+        "on": 22
+      },
+      {
+        "time": "後半17分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半23分",
+        "off": 8,
+        "on": 20
+      },
+      {
+        "time": "後半32分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半32分",
+        "off": 11,
+        "on": 23
+      },
+      {
+        "time": "後半37分",
+        "off": 3,
+        "on": 18
       }
     ],
     "slots": [
@@ -540,6 +626,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "15.サキ(山に竒)口銀二朗"
       }
     ],
+    "subs": [
+      {
+        "time": "前半31分",
+        "off": 8,
+        "on": 20
+      },
+      {
+        "time": "後半10分",
+        "off": 3,
+        "on": 17
+      },
+      {
+        "time": "後半18分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半18分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半18分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半25分",
+        "off": 20,
+        "on": 19
+      },
+      {
+        "time": "後半25分",
+        "off": 13,
+        "on": 22
+      },
+      {
+        "time": "後半28分",
+        "off": 1,
+        "on": 18
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -708,6 +836,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "13分",
         "team": "狭山RG",
         "scorer": "8.フェトゥカモカモ・ダグラス"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半13分",
+        "off": 6,
+        "on": 20
+      },
+      {
+        "time": "後半19分",
+        "off": 3,
+        "on": 17
+      },
+      {
+        "time": "後半24分",
+        "off": 13,
+        "on": 22
+      },
+      {
+        "time": "後半33分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半33分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半35分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半35分",
+        "off": 17,
+        "on": 18
+      },
+      {
+        "time": "後半36分",
+        "off": 14,
+        "on": 23
       }
     ],
     "slots": [
@@ -895,6 +1065,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "13.八文字雅和"
       }
     ],
+    "subs": [
+      {
+        "time": "後半8分",
+        "off": 6,
+        "on": 20
+      },
+      {
+        "time": "後半12分",
+        "off": 5,
+        "on": 19
+      },
+      {
+        "time": "後半23分",
+        "off": 3,
+        "on": 17
+      },
+      {
+        "time": "後半23分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半24分",
+        "off": 13,
+        "on": 23
+      },
+      {
+        "time": "後半24分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半24分",
+        "off": 10,
+        "on": 22
+      },
+      {
+        "time": "後半29分",
+        "off": 1,
+        "on": 18
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -1058,6 +1270,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "24分",
         "team": "Ｌ戸田",
         "scorer": "5.ジェームス・タッカー"
+      }
+    ],
+    "subs": [
+      {
+        "time": "前半16分",
+        "off": 6,
+        "on": 20
+      },
+      {
+        "time": "後半13分",
+        "off": 13,
+        "on": 22
+      },
+      {
+        "time": "後半13分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半29分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半29分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半29分",
+        "off": 7,
+        "on": 19
+      },
+      {
+        "time": "後半29分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半35分",
+        "off": 2,
+        "on": 16
       }
     ],
     "slots": [
@@ -1235,6 +1489,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "2.北林佑介"
       }
     ],
+    "subs": [
+      {
+        "time": "後半9分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半12分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半16分",
+        "off": 13,
+        "on": 22
+      },
+      {
+        "time": "後半16分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半25分",
+        "off": 4,
+        "on": 20
+      },
+      {
+        "time": "後半25分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半31分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半33分",
+        "off": 8,
+        "on": 19
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -1410,6 +1706,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "11.神座立樹"
       }
     ],
+    "subs": [
+      {
+        "time": "後半0分",
+        "off": 3,
+        "on": 17
+      },
+      {
+        "time": "後半14分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半18分",
+        "off": 5,
+        "on": 20
+      },
+      {
+        "time": "後半18分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半21分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半27分",
+        "off": 1,
+        "on": 18
+      },
+      {
+        "time": "後半27分",
+        "off": 13,
+        "on": 22
+      },
+      {
+        "time": "後半33分",
+        "off": 8,
+        "on": 19
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -1578,6 +1916,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "44分",
         "team": "Ｌ戸田",
         "scorer": "3.古屋篤史"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半0分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半0分",
+        "off": 7,
+        "on": 20
+      },
+      {
+        "time": "後半16分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半16分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半21分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半26分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半30分",
+        "off": 6,
+        "on": 19
+      },
+      {
+        "time": "後半39分",
+        "off": 13,
+        "on": 22
       }
     ],
     "slots": [
@@ -1765,6 +2145,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "5.デーモン・レエスアス"
       }
     ],
+    "subs": [
+      {
+        "time": "前半31分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "前半35分",
+        "off": 15,
+        "on": 23
+      },
+      {
+        "time": "後半0分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半15分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半15分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半15分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半21分",
+        "off": 6,
+        "on": 20
+      },
+      {
+        "time": "後半21分",
+        "off": 12,
+        "on": 22
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -1938,6 +2360,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "39分",
         "team": "ＳＡ広島",
         "scorer": "14.中村悠人"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半17分",
+        "off": 3,
+        "on": 17
+      },
+      {
+        "time": "後半17分",
+        "off": 11,
+        "on": 22
+      },
+      {
+        "time": "後半21分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半21分",
+        "off": 1,
+        "on": 18
+      },
+      {
+        "time": "後半24分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半24分",
+        "off": 12,
+        "on": 23
+      },
+      {
+        "time": "後半27分",
+        "off": 6,
+        "on": 20
+      },
+      {
+        "time": "後半27分",
+        "off": 8,
+        "on": 19
       }
     ],
     "slots": [
@@ -2135,6 +2599,43 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "11.松田武蔵"
       }
     ],
+    "subs": [
+      {
+        "time": "前半32分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "前半32分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半0分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半35分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半35分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半39分",
+        "off": 6,
+        "on": 20
+      },
+      {
+        "time": "後半39分",
+        "off": 9,
+        "on": 21
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -2303,6 +2804,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "34分",
         "team": "LR福岡",
         "scorer": "11.八文字雅和"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半10分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半10分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半21分",
+        "off": 8,
+        "on": 19
+      },
+      {
+        "time": "後半25分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半30分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半30分",
+        "off": 7,
+        "on": 20
+      },
+      {
+        "time": "後半30分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半30分",
+        "off": 12,
+        "on": 22
       }
     ],
     "slots": [
@@ -2475,6 +3018,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "11.土井將聖"
       }
     ],
+    "subs": [
+      {
+        "time": "後半14分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半17分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半22分",
+        "off": 12,
+        "on": 22
+      },
+      {
+        "time": "後半25分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半25分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半25分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半32分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半36分",
+        "off": 6,
+        "on": 20
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -2638,6 +3223,43 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "3分",
         "team": "中国ＲＲ",
         "scorer": "10.宮嵜隼人"
+      }
+    ],
+    "subs": [
+      {
+        "time": "前半36分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半7分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半11分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半11分",
+        "off": 6,
+        "on": 19
+      },
+      {
+        "time": "後半18分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半18分",
+        "off": 12,
+        "on": 22
+      },
+      {
+        "time": "後半24分",
+        "off": 4,
+        "on": 20
       }
     ],
     "slots": [
@@ -2818,6 +3440,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "8分",
         "team": "狭山RG",
         "scorer": "10.ダニエル・ウェイト"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半9分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半9分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半9分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半9分",
+        "off": 11,
+        "on": 22
+      },
+      {
+        "time": "後半9分",
+        "off": 10,
+        "on": 23
+      },
+      {
+        "time": "後半12分",
+        "off": 5,
+        "on": 19
+      },
+      {
+        "time": "後半12分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半29分",
+        "off": 8,
+        "on": 20
       }
     ],
     "slots": [
@@ -3010,6 +3674,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "12.ノックスクリントン"
       }
     ],
+    "subs": [
+      {
+        "time": "後半0分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半0分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半12分",
+        "off": 10,
+        "on": 23
+      },
+      {
+        "time": "後半18分",
+        "off": 8,
+        "on": 19
+      },
+      {
+        "time": "後半21分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半24分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半24分",
+        "off": 13,
+        "on": 22
+      },
+      {
+        "time": "後半25分",
+        "off": 5,
+        "on": 20
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -3173,6 +3879,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "35分",
         "team": "ＷＧ昭島",
         "scorer": "11.カウリ・ティペネグレース"
+      }
+    ],
+    "subs": [
+      {
+        "time": "前半12分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半11分",
+        "off": 7,
+        "on": 20
+      },
+      {
+        "time": "後半16分",
+        "off": 15,
+        "on": 22
+      },
+      {
+        "time": "後半19分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半25分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半31分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半35分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半35分",
+        "off": 14,
+        "on": 23
       }
     ],
     "slots": [
@@ -3350,6 +4098,53 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "15.テイン・クレイグランガ"
       }
     ],
+    "subs": [
+      {
+        "time": "前半18分",
+        "off": 14,
+        "on": 22
+      },
+      {
+        "time": "後半7分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半12分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半17分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半22分",
+        "off": 13,
+        "on": 22
+      },
+      {
+        "time": "後半22分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半22分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半28分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半32分",
+        "off": 6,
+        "on": 20
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -3513,6 +4308,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "21分",
         "team": "中国ＲＲ",
         "scorer": "3.宮田賢斗"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半12分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半14分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半14分",
+        "off": 12,
+        "on": 22
+      },
+      {
+        "time": "後半22分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半22分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半28分",
+        "off": 6,
+        "on": 20
+      },
+      {
+        "time": "後半32分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半32分",
+        "off": 5,
+        "on": 19
       }
     ],
     "slots": [
@@ -3695,6 +4532,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "10.忽那鐘太"
       }
     ],
+    "subs": [
+      {
+        "time": "前半31分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半0分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半20分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半20分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半20分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半23分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半23分",
+        "off": 7,
+        "on": 20
+      },
+      {
+        "time": "後半29分",
+        "off": 13,
+        "on": 22
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -3868,6 +4747,43 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "39分",
         "team": "ＬＲ福岡",
         "scorer": "14.アマナキ・リサラ"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半7分",
+        "off": 8,
+        "on": 20
+      },
+      {
+        "time": "後半7分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半15分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半15分",
+        "off": 15,
+        "on": 23
+      },
+      {
+        "time": "後半15分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半15分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半35分",
+        "off": 7,
+        "on": 19
       }
     ],
     "slots": [
@@ -4045,6 +4961,43 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "11.山本快"
       }
     ],
+    "subs": [
+      {
+        "time": "前半27分",
+        "off": 10,
+        "on": 22
+      },
+      {
+        "time": "後半10分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半15分",
+        "off": 12,
+        "on": 23
+      },
+      {
+        "time": "後半16分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半22分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半22分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半36分",
+        "off": 6,
+        "on": 19
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -4218,6 +5171,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "38分",
         "team": "狭山RG",
         "scorer": "15.チェイス・ティアティア"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半11分",
+        "off": 12,
+        "on": 23
+      },
+      {
+        "time": "後半15分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半15分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半15分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半15分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半15分",
+        "off": 15,
+        "on": 22
+      },
+      {
+        "time": "後半23分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半25分",
+        "off": 6,
+        "on": 20
       }
     ],
     "slots": [
@@ -4400,6 +5395,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "23.白井吾士矛"
       }
     ],
+    "subs": [
+      {
+        "time": "後半7分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半11分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半11分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半18分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半18分",
+        "off": 13,
+        "on": 23
+      },
+      {
+        "time": "後半24分",
+        "off": 8,
+        "on": 20
+      },
+      {
+        "time": "後半24分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半39分",
+        "off": 10,
+        "on": 22
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -4580,6 +5617,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "scorer": "7.占部航典"
       }
     ],
+    "subs": [
+      {
+        "time": "前半34分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "前半37分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半8分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半8分",
+        "off": 12,
+        "on": 22
+      },
+      {
+        "time": "後半19分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半19分",
+        "off": 6,
+        "on": 20
+      },
+      {
+        "time": "後半22分",
+        "off": 15,
+        "on": 23
+      },
+      {
+        "time": "後半28分",
+        "off": 9,
+        "on": 21
+      }
+    ],
     "slots": [
       {
         "unit": "FW",
@@ -4753,6 +5832,48 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "30分",
         "team": "中国ＲＲ",
         "scorer": "11.中野将宏"
+      }
+    ],
+    "subs": [
+      {
+        "time": "後半5分",
+        "off": 7,
+        "on": 20
+      },
+      {
+        "time": "後半15分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半15分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半17分",
+        "off": 5,
+        "on": 19
+      },
+      {
+        "time": "後半17分",
+        "off": 12,
+        "on": 22
+      },
+      {
+        "time": "後半17分",
+        "off": 14,
+        "on": 23
+      },
+      {
+        "time": "後半32分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半34分",
+        "off": 2,
+        "on": 16
       }
     ],
     "slots": [
@@ -4933,6 +6054,43 @@ export const HISTORICAL_LINEUPS: Lineup[] = [
         "minute": "28分",
         "team": "Ｌ戸田",
         "scorer": "13.白井吾士矛"
+      }
+    ],
+    "subs": [
+      {
+        "time": "前半38分",
+        "off": 3,
+        "on": 18
+      },
+      {
+        "time": "後半7分",
+        "off": 9,
+        "on": 21
+      },
+      {
+        "time": "後半10分",
+        "off": 1,
+        "on": 17
+      },
+      {
+        "time": "後半13分",
+        "off": 12,
+        "on": 23
+      },
+      {
+        "time": "後半23分",
+        "off": 2,
+        "on": 16
+      },
+      {
+        "time": "後半36分",
+        "off": 4,
+        "on": 19
+      },
+      {
+        "time": "後半39分",
+        "off": 6,
+        "on": 20
       }
     ],
     "slots": [
