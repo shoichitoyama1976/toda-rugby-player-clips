@@ -67,3 +67,25 @@ https://league-one.jp/match/{matchId}/print
 
 - `.grok/skills/league-one-extract/SKILL.md` — 抽出ロジックの詳細
 - `docs/automation-lineup.md` — 自動取得の仕様
+
+## 出場時間の計算
+
+交代データから各選手の出場時間を算出する。詳細は `.grok/skills/league-one-extract/SKILL.md` を参照。
+
+### 計算方法
+
+| 状況 | 計算 |
+|---|---|
+| 先発・フル出場 | 80分 |
+| 先発・交代で下がる | 交代時刻まで |
+| リザーブ・途中出場 | 入替時刻から終了まで |
+| リザーブ・未出場 | 0分 |
+
+### 時間の変換
+
+- 前半X分 → X分
+- 後半X分 → 40 + X分
+
+### 保存先
+
+`src/data/player-stats.json` の `minutes` フィールドに保存。
