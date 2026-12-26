@@ -113,3 +113,55 @@ def normalize(name):
 例: `20251214-luriro`、`20251221-red-dolphins`
 
 英語名は Teamsシートの「チーム英語名」を使用する。
+
+## 出場時間の計算
+
+交代データから各選手の出場時間を算出する。
+
+### 時間の変換
+
+```python
+def parse_time(time_str):
+    """前半X分 → X, 後半X分 → 40+X"""
+    match = re.match(r'(前半|後半)(\d+)分', time_str)
+    if not match:
+        return None
+    half, mins = match.groups()
+    return (40 + int(mins)) if half == "後半" else int(mins)
+```
+
+### 計算ロジック
+
+| 状況 | 計算 |
+|---|---|
+| 先発・フル出場 | 80分 |
+| 先発・交代で下がる | 交代時刻まで |
+| リザーブ・途中出場 | 入替時刻から終了まで |
+| リザーブ・未出場 | 0分 |
+
+```python
+def calculate_minutes(player_num, is_starter, subs):
+    came_on = 0 if is_starter else None
+    went_off = None
+    
+    for sub in subs:
+        if sub["on"] == player_num:
+            came_on = parse_time(sub["time"])
+        if sub["off"] == player_num:
+            went_off = parse_time(sub["time"])
+    
+    if came_on is None:
+        return 0
+    if went_off is None:
+        went_off = 80
+    
+    return max(0, went_off - came_on)
+```
+
+### 例
+
+| 状況 | 計算 | 結果 |
+|---|---|---|
+| 先発 → 後半10分に交代 | 40 + 10 = 50 | 50分 |
+| 後半15分に入替 | 80 - (40 + 15) = 25 | 25分 |
+| 後半19分に入替 → 後半35分に交代 | 35 - 19 = 16 | 16分 |
