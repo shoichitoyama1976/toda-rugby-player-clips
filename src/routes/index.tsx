@@ -133,6 +133,11 @@ function Home() {
               過去の試合結果
             </Link>
           </p>
+          {laterMatch ? (
+            <p className="pt-2">
+              次の試合: {formatDate(laterMatch.date)} vs {laterMatch.opponent}
+            </p>
+          ) : null}
         </div>
       ) : null}
       {homeNote === "bye" ? (
@@ -156,6 +161,11 @@ function Home() {
               過去の試合結果
             </Link>
           </p>
+          {laterMatch ? (
+            <p className="pt-2">
+              次の試合: {formatDate(laterMatch.date)} vs {laterMatch.opponent}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
