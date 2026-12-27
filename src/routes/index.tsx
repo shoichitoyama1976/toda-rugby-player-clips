@@ -126,17 +126,32 @@ function Home() {
         </p>
       ) : null}
       {homeNote === "byeweek" ? (
-        <div className="max-w-xl space-y-1 text-sm leading-relaxed text-muted-foreground">
-          <p>バイ・ウィーク</p>
-          <p>
-            <Link to="/matches" className="text-accent hover:text-foreground">
-              過去の試合結果
-            </Link>
-          </p>
-          {laterMatch ? (
-            <p className="pt-2">
-              次の試合: {formatDate(laterMatch.date)} vs {laterMatch.opponent}
+        <div className="max-w-xl space-y-3">
+          <div className="space-y-1 text-sm leading-relaxed text-muted-foreground">
+            <p>バイ・ウィーク</p>
+            <p>
+              <Link to="/matches" className="text-accent hover:text-foreground">
+                過去の試合結果
+              </Link>
             </p>
+          </div>
+          {laterMatch ? (
+            <div className="rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]">
+              {laterMatch.slots.length > 0 ? (
+                <Link to="/matches/$id" params={{ id: laterMatch.id }} className="block p-5">
+                  <MatchHeading lineup={laterMatch} teams={teams} />
+                  <p className="mt-3 inline-flex items-center gap-1 text-sm text-foreground">
+                    出場メンバーを見る
+                    <ArrowRight className="size-3.5" />
+                  </p>
+                </Link>
+              ) : (
+                <div className="block p-5">
+                  <MatchHeading lineup={laterMatch} teams={teams} />
+                  <p className="mt-3 text-sm text-muted-foreground">出場メンバーは未発表です</p>
+                </div>
+              )}
+            </div>
           ) : null}
         </div>
       ) : null}
@@ -154,17 +169,32 @@ function Home() {
         </div>
       ) : null}
       {homeNote === "off" ? (
-        <div className="max-w-xl space-y-1 text-sm leading-relaxed text-muted-foreground">
-          <p>オフシーズンです。</p>
-          <p>
-            <Link to="/matches" className="text-accent hover:text-foreground">
-              過去の試合結果
-            </Link>
-          </p>
-          {laterMatch ? (
-            <p className="pt-2">
-              次の試合: {formatDate(laterMatch.date)} vs {laterMatch.opponent}
+        <div className="max-w-xl space-y-3">
+          <div className="space-y-1 text-sm leading-relaxed text-muted-foreground">
+            <p>オフシーズンです。</p>
+            <p>
+              <Link to="/matches" className="text-accent hover:text-foreground">
+                過去の試合結果
+              </Link>
             </p>
+          </div>
+          {laterMatch ? (
+            <div className="rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]">
+              {laterMatch.slots.length > 0 ? (
+                <Link to="/matches/$id" params={{ id: laterMatch.id }} className="block p-5">
+                  <MatchHeading lineup={laterMatch} teams={teams} />
+                  <p className="mt-3 inline-flex items-center gap-1 text-sm text-foreground">
+                    出場メンバーを見る
+                    <ArrowRight className="size-3.5" />
+                  </p>
+                </Link>
+              ) : (
+                <div className="block p-5">
+                  <MatchHeading lineup={laterMatch} teams={teams} />
+                  <p className="mt-3 text-sm text-muted-foreground">出場メンバーは未発表です</p>
+                </div>
+              )}
+            </div>
           ) : null}
         </div>
       ) : null}
