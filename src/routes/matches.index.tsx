@@ -145,20 +145,21 @@ function MatchCard({
       <Link to="/matches/$id" params={{ id: lineup.id }} className="block p-4">
         <MatchHeading lineup={lineup} teams={teams} />
       </Link>
-      {h2hCount >= 2 || lineup.reportUrl ? (
-        <div className="px-4 pb-4">
+      {h2hCount >= 2 || lineup.reportUrl || lineup.pressUrl ? (
+        <div className="flex flex-col gap-1 px-4 pb-4">
+          {lineup.pressUrl ? <PressLink href={lineup.pressUrl} /> : null}
+          {lineup.reportUrl ? <ReportLink href={lineup.reportUrl} /> : null}
           {h2hCount >= 2 ? (
-            <span className="inline-flex items-center text-sm">
-              📊{" "}
-              <Link
-                to="/h2h/$opponent"
-                params={{ opponent: encodeURIComponent(lineup.opponent) }}
-                className="text-accent hover:underline"
-              >
-                過去の対戦記録
-              </Link>
-            </span>
+            <Link
+              to="/h2h/$opponent"
+              params={{ opponent: lineup.opponent }}
+              className="inline-flex items-center text-sm text-accent hover:text-foreground"
+            >
+              📊過去の対戦記録
+            </Link>
           ) : null}
+        </div>
+      ) : null}
           {lineup.reportUrl ? <ReportLink href={lineup.reportUrl} /> : null}
           {lineup.pressUrl ? <PressLink href={lineup.pressUrl} /> : null}
         </div>
