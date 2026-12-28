@@ -13,6 +13,7 @@ import { useCatalog } from "@/lib/use-catalog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://toda-rugby-player-clips.app/" }],
     meta: [
       { title: "戸田ラグビー選手記事帖｜ヤクルトレビンズ戸田の選手記事" },
       {
