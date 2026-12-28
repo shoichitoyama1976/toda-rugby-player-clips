@@ -40,6 +40,7 @@ export const Route = createFileRoute("/caps")({
   }),
   component: CapsPage,
   head: () => ({
+    links: [{ rel: "canonical", href: "https://toda-rugby-player-clips.app/caps" }],
     meta: [
       { title: `出場記録｜${SITE_NAME}` },
       { name: "description", content: "シーズンを通した出場メンバーの背番号一覧です。" },
