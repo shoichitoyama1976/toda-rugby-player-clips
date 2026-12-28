@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { LineupSlot, LineupUnit } from "@/data/lineups";
 import { matchPlayerSlug, matchesAgainst } from "@/lib/catalog";
-import { MatchHeading, ReportLink } from "@/components/match-heading";
+import { MatchHeading, ReportLink, PressLink } from "@/components/match-heading";
 import { formatMonthDay } from "@/lib/format";
 import { catalogFromHeadMatches, SITE_NAME, sportsEventJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
@@ -86,7 +86,10 @@ function MatchPage() {
         ) : null}
         {lineup.reportUrl ? (
           <p className="mt-3">
-            <ReportLink href={lineup.reportUrl} />
+            <div className="flex flex-col gap-1">
+              {lineup.pressUrl ? <PressLink href={lineup.pressUrl} /> : null}
+              <ReportLink href={lineup.reportUrl} />
+            </div>
             {lineup.highlightUrl && (
               <a href={lineup.highlightUrl} target="_blank" rel="noreferrer" className="text-sm text-accent hover:underline">
                 試合ハイライト
