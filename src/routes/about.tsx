@@ -1,6 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/about")({ component: AboutPage });
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://toda-rugby-player-clips.app/about" }],
+  }),
+  component: AboutPage,
+});
 
 function AboutPage() {
   return (
