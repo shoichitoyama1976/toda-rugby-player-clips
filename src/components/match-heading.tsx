@@ -37,7 +37,7 @@ export function MatchHeading({
             </span>
           ) : null}
         </p>
-        <p>🕜 {lineup.kickoff === "未定" || !lineup.kickoff ? "未定" : `${lineup.kickoff} K.O.`}</p>
+        <p>🕘 {lineup.kickoff === "未定" || !lineup.kickoff ? "未定" : `${lineup.kickoff} キックオフ`}</p>
         <p>
           🏟️ {lineup.venue || "未定"}
           {lineup.side ? `（${lineup.side}）` : ""}
