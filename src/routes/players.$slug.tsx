@@ -197,14 +197,9 @@ function PlayerPage() {
             <p className="text-[10px] tracking-[0.16em] text-muted-foreground">シーズン別成績</p>
             <div className="mt-2 space-y-1">
               {[...seasonStats.entries()].map(([season, stats]) => (
-                <div key={season} className="flex items-baseline gap-3 text-sm">
-                  <span className="w-20 shrink-0">{season}</span>
-                  <span className="text-muted-foreground">
-                    {stats.apps}試合
-                    {(stats as { minutes?: number }).minutes != null ? ` / ${(stats as { minutes?: number }).minutes}分` : ""}
-                    {" / "}
-                    {stats.tries}トライ
-                  </span>
+                <div key={season} className="flex items-center justify-between text-sm">
+                  <span>{season}</span>
+                  <span className="text-muted-foreground">{stats.apps}試合 / {stats.tries}トライ</span>
                 </div>
               ))}
             </div>
@@ -212,7 +207,7 @@ function PlayerPage() {
         ) : null}
 
         {player.profileUrl || player.xUrl || player.instagramUrl || player.noteUrl || gettyUrl ? (
-          <div className="mt-6 flex flex-col gap-2">
+          <div className="mt-6 flex flex-wrap gap-2">
             {player.profileUrl ? (
               <ProfileLink href={player.profileUrl} label="公式プロフィール" />
             ) : null}
@@ -385,7 +380,7 @@ function CareerLine({
   if (!logo) return <span>{line}</span>;
   return (
     <span className="inline-flex items-center gap-1.5">
-      <img src={logo} alt="" className="size-5 shrink-0 rounded-sm object-contain" />
+      <img loading="lazy" src={logo} alt="" className="size-5 shrink-0 rounded-sm object-contain" />
       <span>{line}</span>
     </span>
   );
