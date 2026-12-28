@@ -38,7 +38,7 @@ export function MatchScore({
 
 function TeamFace({ name, logo, logoAfter }: { name: string; logo?: string; logoAfter?: boolean }) {
   const mark = logo ? (
-    <img src={logo} alt="" width={32} height={32} className="size-8 object-contain" />
+    <img loading="lazy" src={logo} alt="" width={32} height={32} className="size-8 object-contain" />
   ) : null;
   return (
     <span className="inline-flex items-center gap-1.5">
