@@ -160,10 +160,6 @@ function MatchCard({
           ) : null}
         </div>
       ) : null}
-          {lineup.reportUrl ? <ReportLink href={lineup.reportUrl} /> : null}
-          {lineup.pressUrl ? <PressLink href={lineup.pressUrl} /> : null}
-        </div>
-      ) : null}
     </div>
   );
 }
