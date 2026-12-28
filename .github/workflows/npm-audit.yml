@@ -2,7 +2,7 @@ name: Weekly npm audit
 
 on:
   schedule:
-    - cron: '0 0 * * 0'  # Every Sunday at 00:00 UTC
+    - cron: '0 0 * * 0'  # Every Sunday at 00:00 UTC (09:00 JST)
   workflow_dispatch:
 
 jobs:
@@ -19,22 +19,6 @@ jobs:
       - run: npm ci
 
       - name: Run npm audit
-        id: audit
         run: |
-          npm audit --audit-level=moderate > audit-result.txt 2>&1 || true
-          echo "result<<EOF" >> $GITHUB_OUTPUT
-          cat audit-result.txt >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
-        continue-on-error: true
-
-      - name: Send email
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          username: ${{ secrets.GMAIL_USERNAME }}
-          password: ${{ secrets.GMAIL_APP_PASSWORD }}
-          subject: "[npm audit] 戸田ラグビー選手記事帖"
-          to: ${{ secrets.GMAIL_TO }}
-          from: ${{ secrets.GMAIL_USERNAME }}
-          body: ${{ steps.audit.outputs.result }}
+          echo "## npm audit result" >> $GITHUB_STEP_SUMMARY
+          npm audit 2>&1 | tee -a $GITHUB_STEP_SUMMARY || true
