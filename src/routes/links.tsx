@@ -5,6 +5,7 @@ import { SITE_NAME } from "@/lib/seo";
 
 export const Route = createFileRoute("/links")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://toda-rugby-player-clips.app/links" }],
     meta: [
       { title: `リンク｜${SITE_NAME}` },
       {
