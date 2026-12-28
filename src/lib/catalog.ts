@@ -424,7 +424,7 @@ export function matchSheet(csv: string | null | undefined): Record<string, Sheet
       levinsScore: scoreNumber(pick(row, index, ["レビンズ得点"])),
       opponentScore: scoreNumber(pick(row, index, ["相手得点"])),
       side: matchSide(pick(row, index, ["ホームビジター", "ホーム／ビジター"])),
-      reportUrl: httpUrl(pick(row, index, ["リーグワン公式試合レポート"])) ?? "",
+      reportUrl: httpUrl(pick(row, index, ["リーグワン公式記録", "リーグワン公式試合レポート"])) ?? "",
         pressUrl: httpUrl(pick(row, index, ["マッチレポート"])) ?? "",
       highlightUrl: httpUrl(pick(row, index, ["ハイライトURL", "ハイライト"])) ?? "",
       attendance: pick(row, index, ["来場者数", "観客数"]) || undefined,
