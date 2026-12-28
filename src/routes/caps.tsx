@@ -108,7 +108,11 @@ function CapsPage() {
         position: posByKey.get(key) ?? "",
       };
     })
-    .sort((a, b) => positionRank(a.position) - positionRank(b.position) || a.name.localeCompare(b.name, "ja"))
+    .sort((a, b) => {
+      const aNum = Math.min(...Array.from(a.cells.values()).map(c => c.number));
+      const bNum = Math.min(...Array.from(b.cells.values()).map(c => c.number));
+      return aNum - bNum || a.name.localeCompare(b.name, "ja");
+    })
     .filter((row) => !filterSlug || row.slug === filterSlug);
 
   const filterPlayer = filterSlug ? players.find((p) => p.slug === filterSlug) : null;
