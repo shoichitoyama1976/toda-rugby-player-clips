@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { Lineup } from "@/data/lineups";
-import { MatchHeading, ReportLink } from "@/components/match-heading";
+import { MatchHeading, ReportLink, PressLink } from "@/components/match-heading";
 import { MatchScore } from "@/components/match-score";
 import { teamLabel, teamLogo } from "@/lib/catalog";
 import { matchesAgainst, type SheetTeam } from "@/lib/catalog";
@@ -160,6 +160,7 @@ function MatchCard({
             </span>
           ) : null}
           {lineup.reportUrl ? <ReportLink href={lineup.reportUrl} /> : null}
+          {lineup.pressUrl ? <PressLink href={lineup.pressUrl} /> : null}
         </div>
       ) : null}
     </div>
