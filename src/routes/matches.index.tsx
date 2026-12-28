@@ -12,6 +12,7 @@ import { HISTORICAL_LINEUPS } from "@/data/historical-lineups";
 export const Route = createFileRoute("/matches/")({
   component: MatchesPage,
   head: () => ({
+    links: [{ rel: "canonical", href: "https://toda-rugby-player-clips.app/matches" }],
     meta: [
       { title: `試合メンバー｜${SITE_NAME}` },
       {
