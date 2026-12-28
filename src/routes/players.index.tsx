@@ -7,7 +7,12 @@ import { comparePlayers, searchPlayers } from "@/lib/catalog";
 import { useCatalog } from "@/lib/use-catalog";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/players/")({ component: PlayersPage });
+export const Route = createFileRoute("/players/")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://toda-rugby-player-clips.app/players" }],
+  }),
+  component: PlayersPage,
+});
 
 function isRosterPlayer(player: Player): boolean {
   return !player.unlisted && !player.related && (player.category ?? "選手") === "選手";
