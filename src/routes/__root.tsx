@@ -47,6 +47,10 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      { rel: "preconnect", href: "https://league-one.jp" },
+      { rel: "dns-prefetch", href: "https://league-one.jp" },
+      { rel: "preconnect", href: "https://www.google.com" },
+      { rel: "dns-prefetch", href: "https://www.google.com" },
     ],
   }),
   component: () => (
