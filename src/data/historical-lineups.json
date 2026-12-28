@@ -130,8 +130,8 @@
           "kickoff": "12:00",
           "side": "ビジター",
           "score": {
-            "home": 19,
-            "away": 0
+            "home": 17,
+            "away": 25
           },
           "referee": "平川哲也",
           "tries": [
@@ -145,7 +145,9 @@
               "team": "Ｌ戸田",
               "scorer": "2.川地光節"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27611/print",
+          "pressUrl": "https://league-one.jp/match_reports/27611"
         },
         {
           "id": "20241228-water-gush",
@@ -309,8 +311,8 @@
           "kickoff": "12:00",
           "side": "ビジター",
           "score": {
-            "home": 15,
-            "away": 1
+            "home": 16,
+            "away": 29
           },
           "referee": "稲西輝紀",
           "tries": [
@@ -329,7 +331,9 @@
               "team": "Ｌ戸田",
               "scorer": "10.ニック・イブミー"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27612/print",
+          "pressUrl": "https://league-one.jp/match_reports/27612"
         },
         {
           "id": "20250112-red-regulions",
@@ -488,8 +492,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 15,
-            "away": 0
+            "home": 20,
+            "away": 26
           },
           "referee": "大内想太",
           "tries": [
@@ -508,7 +512,9 @@
               "team": "Ｌ戸田",
               "scorer": "12.古川拓実"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27617/print",
+          "pressUrl": "https://league-one.jp/match_reports/27617"
         },
         {
           "id": "20250119-skyactivs",
@@ -672,8 +678,8 @@
           "kickoff": "13:00",
           "side": "ビジター",
           "score": {
-            "home": 10,
-            "away": 1
+            "home": 45,
+            "away": 13
           },
           "referee": "稲西輝紀",
           "tries": [
@@ -697,7 +703,9 @@
               "team": "ＳＡ広島",
               "scorer": "15.サキ(山に竒)口銀二朗"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27619/print",
+          "pressUrl": "https://league-one.jp/match_reports/27619"
         },
         {
           "id": "20250202-secom",
@@ -861,8 +869,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 12,
-            "away": 0
+            "home": 6,
+            "away": 36
           },
           "referee": "平川哲也",
           "tries": [
@@ -881,7 +889,9 @@
               "team": "狭山RG",
               "scorer": "8.フェトゥカモカモ・ダグラス"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27622/print",
+          "pressUrl": "https://league-one.jp/match_reports/27622"
         },
         {
           "id": "20250216-luriro",
@@ -1045,8 +1055,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 6,
-            "away": 1
+            "home": 39,
+            "away": 34
           },
           "referee": "桑井亜乃",
           "tries": [
@@ -1080,7 +1090,9 @@
               "team": "LR福岡",
               "scorer": "13.八文字雅和"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27626/print",
+          "pressUrl": "https://league-one.jp/match_reports/27626"
         },
         {
           "id": "20250222-red-regulions",
@@ -1244,8 +1256,8 @@
           "kickoff": "12:00",
           "side": "ビジター",
           "score": {
-            "home": 8,
-            "away": 1
+            "home": 23,
+            "away": 18
           },
           "referee": "廣瀬亮治",
           "tries": [
@@ -1259,7 +1271,9 @@
               "team": "Ｌ戸田",
               "scorer": "5.ジェームス・タッカー"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27628/print",
+          "pressUrl": "https://league-one.jp/match_reports/27628"
         },
         {
           "id": "20250308-skyactivs",
@@ -1423,8 +1437,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 17,
-            "away": 1
+            "home": 10,
+            "away": 42
           },
           "referee": "廣瀬亮治",
           "tries": [
@@ -1448,7 +1462,9 @@
               "team": "ＳＡ広島",
               "scorer": "2.北林佑介"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27634/print",
+          "pressUrl": "https://league-one.jp/match_reports/27634"
         },
         {
           "id": "20250322-secom",
@@ -1612,8 +1628,8 @@
           "kickoff": "12:00",
           "side": "ビジター",
           "score": {
-            "home": 16,
-            "away": 2
+            "home": 38,
+            "away": 17
           },
           "referee": "廣瀬亮治",
           "tries": [
@@ -1637,7 +1653,9 @@
               "team": "狭山RG",
               "scorer": "11.神座立樹"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27636/print",
+          "pressUrl": "https://league-one.jp/match_reports/27636"
         },
         {
           "id": "20250405-red-regulions",
@@ -1801,8 +1819,8 @@
           "kickoff": "12:00",
           "side": "ビジター",
           "score": {
-            "home": 19,
-            "away": 1
+            "home": 14,
+            "away": 27
           },
           "referee": "桑井亜乃",
           "tries": [
@@ -1821,7 +1839,9 @@
               "team": "Ｌ戸田",
               "scorer": "3.古屋篤史"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27641/print",
+          "pressUrl": "https://league-one.jp/match_reports/27641"
         },
         {
           "id": "20250412-water-gush",
@@ -1985,8 +2005,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 11,
-            "away": 1
+            "home": 14,
+            "away": 68
           },
           "referee": "稲西輝紀",
           "tries": [
@@ -2020,7 +2040,9 @@
               "team": "ＷＧ昭島",
               "scorer": "5.デーモン・レエスアス"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27644/print",
+          "pressUrl": "https://league-one.jp/match_reports/27644"
         },
         {
           "id": "20250420-skyactivs",
@@ -2184,8 +2206,8 @@
           "kickoff": "14:00",
           "side": "ビジター",
           "score": {
-            "home": 10,
-            "away": 1
+            "home": 48,
+            "away": 3
           },
           "referee": "稲西輝紀",
           "tries": [
@@ -2209,7 +2231,9 @@
               "team": "ＳＡ広島",
               "scorer": "14.中村悠人"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27645/print",
+          "pressUrl": "https://league-one.jp/match_reports/27645"
         },
         {
           "id": "20250427-secom",
@@ -2368,8 +2392,8 @@
           "kickoff": "13:00",
           "side": "ビジター",
           "score": {
-            "home": 9,
-            "away": 1
+            "home": 47,
+            "away": 50
           },
           "referee": "桑井亜乃",
           "tries": [
@@ -2413,7 +2437,9 @@
               "team": "狭山RG",
               "scorer": "11.松田武蔵"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27649/print",
+          "pressUrl": "https://league-one.jp/match_reports/27649"
         },
         {
           "id": "20250511-luriro",
@@ -2578,7 +2604,7 @@
           "side": "ホーム",
           "score": {
             "home": 15,
-            "away": 1
+            "away": 27
           },
           "referee": "桑井亜乃",
           "tries": [
@@ -2597,7 +2623,9 @@
               "team": "LR福岡",
               "scorer": "11.八文字雅和"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/27652/print",
+          "pressUrl": "https://league-one.jp/match_reports/27652"
         }
       ]
     },
@@ -2765,8 +2793,8 @@
           "venue": "アースケア敷島サッカー・ラグビー場",
           "kickoff": "12:00",
           "score": {
-            "home": 19,
-            "away": 12
+            "home": 22,
+            "away": 27
           },
           "side": "ホーム",
           "referee": "延原梨輝翔",
@@ -2786,7 +2814,9 @@
               "team": "Ｌ戸田",
               "scorer": "11.土井將聖"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29421/print",
+          "pressUrl": "https://league-one.jp/match_reports/29421"
         },
         {
           "id": "20251221-red-regulions",
@@ -2945,8 +2975,8 @@
           "kickoff": "12:00",
           "side": "ビジター",
           "score": {
-            "home": 14,
-            "away": 2
+            "home": 10,
+            "away": 18
           },
           "referee": "池田韻",
           "tries": [
@@ -2960,7 +2990,9 @@
               "team": "中国ＲＲ",
               "scorer": "10.宮嵜隼人"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29423/print",
+          "pressUrl": "https://league-one.jp/match_reports/29423"
         },
         {
           "id": "20260110-secom",
@@ -3124,8 +3156,8 @@
           "kickoff": "12:00",
           "side": "ビジター",
           "score": {
-            "home": 5,
-            "away": 0
+            "home": 70,
+            "away": 3
           },
           "referee": "延原梨輝翔",
           "tries": [
@@ -3154,7 +3186,9 @@
               "team": "狭山RG",
               "scorer": "10.ダニエル・ウェイト"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29425/print",
+          "pressUrl": "https://league-one.jp/match_reports/29425"
         },
         {
           "id": "20260125-skyactivs",
@@ -3318,8 +3352,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 8,
-            "away": 1
+            "home": 24,
+            "away": 66
           },
           "referee": "平川哲也",
           "tries": [
@@ -3358,7 +3392,9 @@
               "team": "ＳＡ広島",
               "scorer": "12.ノックスクリントン"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29430/print",
+          "pressUrl": "https://league-one.jp/match_reports/29430"
         },
         {
           "id": "20260131-water-gush",
@@ -3522,8 +3558,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 11,
-            "away": 1
+            "home": 25,
+            "away": 20
           },
           "referee": "村田優作",
           "tries": [
@@ -3537,7 +3573,9 @@
               "team": "ＷＧ昭島",
               "scorer": "11.カウリ・ティペネグレース"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29431/print",
+          "pressUrl": "https://league-one.jp/match_reports/29431"
         },
         {
           "id": "20260207-skyactivs",
@@ -3706,8 +3744,8 @@
           "kickoff": "13:00",
           "side": "ビジター",
           "score": {
-            "home": 8,
-            "away": 1
+            "home": 40,
+            "away": 14
           },
           "referee": "延原梨輝翔",
           "tries": [
@@ -3731,7 +3769,9 @@
               "team": "ＳＡ広島",
               "scorer": "15.テイン・クレイグランガ"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29434/print",
+          "pressUrl": "https://league-one.jp/match_reports/29434"
         },
         {
           "id": "20260222-red-regulions",
@@ -3895,8 +3935,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 13,
-            "away": 1
+            "home": 10,
+            "away": 25
           },
           "referee": "稲西輝紀",
           "tries": [
@@ -3910,7 +3950,9 @@
               "team": "中国ＲＲ",
               "scorer": "3.宮田賢斗"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29439/print",
+          "pressUrl": "https://league-one.jp/match_reports/29439"
         },
         {
           "id": "20260228-secom",
@@ -4074,8 +4116,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 9,
-            "away": 1
+            "home": 7,
+            "away": 50
           },
           "referee": "デイヴィット・ヴォサレヴ（フィジー協会）",
           "tries": [
@@ -4104,7 +4146,9 @@
               "team": "狭山RG",
               "scorer": "10.忽那鐘太"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29442/print",
+          "pressUrl": "https://league-one.jp/match_reports/29442"
         },
         {
           "id": "20260307-luriro",
@@ -4263,8 +4307,8 @@
           "kickoff": "13:00",
           "side": "ビジター",
           "score": {
-            "home": 8,
-            "away": 1
+            "home": 26,
+            "away": 24
           },
           "referee": "関谷惇大",
           "tries": [
@@ -4288,7 +4332,9 @@
               "team": "ＬＲ福岡",
               "scorer": "14.アマナキ・リサラ"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29443/print",
+          "pressUrl": "https://league-one.jp/match_reports/29443"
         },
         {
           "id": "20260321-water-gush",
@@ -4447,8 +4493,8 @@
           "kickoff": "12:00",
           "side": "ビジター",
           "score": {
-            "home": 10,
-            "away": 1
+            "home": 22,
+            "away": 28
           },
           "referee": "延原梨輝翔",
           "tries": [
@@ -4472,7 +4518,9 @@
               "team": "ＷＧ昭島",
               "scorer": "11.山本快"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29446/print",
+          "pressUrl": "https://league-one.jp/match_reports/29446"
         },
         {
           "id": "20260405-secom",
@@ -4636,8 +4684,8 @@
           "kickoff": "13:00",
           "side": "ビジター",
           "score": {
-            "home": 13,
-            "away": 1
+            "home": 47,
+            "away": 0
           },
           "referee": "稲西輝紀",
           "tries": [
@@ -4661,7 +4709,9 @@
               "team": "狭山RG",
               "scorer": "15.チェイス・ティアティア"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29450/print",
+          "pressUrl": "https://league-one.jp/match_reports/29450"
         },
         {
           "id": "20260411-skyactivs",
@@ -4825,8 +4875,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 7,
-            "away": 1
+            "home": 21,
+            "away": 40
           },
           "referee": "平川哲也",
           "tries": [
@@ -4855,7 +4905,9 @@
               "team": "Ｌ戸田",
               "scorer": "23.白井吾士矛"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29452/print",
+          "pressUrl": "https://league-one.jp/match_reports/29452"
         },
         {
           "id": "20260426-water-gush",
@@ -5019,8 +5071,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 12,
-            "away": 1
+            "home": 17,
+            "away": 38
           },
           "referee": "清水鳴哲",
           "tries": [
@@ -5049,7 +5101,9 @@
               "team": "Ｌ戸田",
               "scorer": "7.占部航典"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29456/print",
+          "pressUrl": "https://league-one.jp/match_reports/29456"
         },
         {
           "id": "20260503-red-regulions",
@@ -5213,8 +5267,8 @@
           "kickoff": "12:00",
           "side": "ホーム",
           "score": {
-            "home": 6,
-            "away": 1
+            "home": 25,
+            "away": 26
           },
           "referee": "村田優作",
           "tries": [
@@ -5238,7 +5292,9 @@
               "team": "中国ＲＲ",
               "scorer": "11.中野将宏"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29459/print",
+          "pressUrl": "https://league-one.jp/match_reports/29459"
         },
         {
           "id": "20260510-luriro",
@@ -5397,8 +5453,8 @@
           "kickoff": "13:00",
           "side": "ビジター",
           "score": {
-            "home": 9,
-            "away": 2
+            "home": 29,
+            "away": 25
           },
           "referee": "大内想太",
           "tries": [
@@ -5427,7 +5483,9 @@
               "team": "Ｌ戸田",
               "scorer": "13.白井吾士矛"
             }
-          ]
+          ],
+          "reportUrl": "https://league-one.jp/match/29463/print",
+          "pressUrl": "https://league-one.jp/match_reports/29463"
         }
       ]
     }
