@@ -38,6 +38,9 @@ function mediaGroup(article: Article): MediaGroup {
 }
 
 export const Route = createFileRoute("/articles/")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://toda-rugby-player-clips.app/articles" }],
+  }),
   validateSearch: (search: Record<string, unknown>): Search => ({
     media: typeof search.media === "string" && search.media.trim() ? search.media : undefined,
     group: typeof search.group === "string" && GROUP_IDS.has(search.group) ? (search.group as MediaGroup) : undefined,
