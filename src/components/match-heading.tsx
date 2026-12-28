@@ -16,7 +16,11 @@ export function MatchHeading({
   const day = lineup.weekday || (lineup.date === "未定" ? "" : weekday(lineup.date));
   return (
     <>
-      <p className="text-[11px] tracking-[0.18em] text-accent">{lineup.label}</p>
+      {lineup.label ? (
+        <p className="inline-block rounded bg-accent/15 px-2.5 py-1 text-sm font-medium tracking-wide text-accent">
+          {lineup.label}
+        </p>
+      ) : null}
       <Title className="mt-2 font-display text-3xl leading-tight tracking-tight sm:text-4xl">
         ヤクルトレビンズ戸田 vs {lineup.opponent}
       </Title>
