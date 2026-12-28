@@ -16,11 +16,7 @@ export function MatchHeading({
   const day = lineup.weekday || (lineup.date === "未定" ? "" : weekday(lineup.date));
   return (
     <>
-      {lineup.label ? (
-        <p className="inline-block rounded bg-accent/15 px-2.5 py-1 text-sm font-medium tracking-wide text-accent">
-          {lineup.label}
-        </p>
-      ) : null}
+      <p className="text-[11px] tracking-[0.18em] text-accent">{lineup.label}</p>
       <Title className="mt-2 font-display text-3xl leading-tight tracking-tight sm:text-4xl">
         ヤクルトレビンズ戸田 vs {lineup.opponent}
       </Title>
@@ -41,7 +37,7 @@ export function MatchHeading({
             </span>
           ) : null}
         </p>
-        <p>🕘 {lineup.kickoff === "未定" || !lineup.kickoff ? "未定" : `${lineup.kickoff} キックオフ`}</p>
+        <p>🕜 {lineup.kickoff === "未定" || !lineup.kickoff ? "未定" : `${lineup.kickoff} K.O.`}</p>
         <p>
           🏟️ {lineup.venue || "未定"}
           {lineup.side ? `（${lineup.side}）` : ""}
@@ -76,6 +72,20 @@ export function ReportLink({ href }: { href?: string }) {
       className="inline-flex min-h-11 items-center text-sm text-accent hover:text-foreground"
     >
       公式記録を開く
+    </a>
+  );
+}
+
+export function PressLink({ href }: { href?: string }) {
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex min-h-11 items-center text-sm text-accent hover:text-foreground"
+    >
+      リーグワン・マッチレポート（記者会見）
     </a>
   );
 }
