@@ -69,26 +69,14 @@ function AboutPage() {
       <section className="max-w-2xl space-y-4 text-sm leading-relaxed text-muted-foreground">
         <h2 className="font-display text-xl tracking-tight text-foreground">作り方</h2>
         <p>
-          掲載記事と選手名簿の元データは Google スプレッドシートです。行を足すと、サイトがその内容を読んで一覧にします。記事本文は保存していません。
-        </p>
-        <p>
-          過去シーズン（2024-25、2025-26）の試合データは、リーグワン公式記録の印刷ページ（league-one.jp/match/試合ID/print）から抽出しています。出場メンバー、スコア、トライ、交代情報を取得し、出場記録や選手統計に使用しています。
-        </p>
-        <p>
-          画面の設計と実装には Grok（Grok Build）を使っています。ソースコードと仕様書は GitHub に公開し、Cloudflare で公開サイトを配信しています。
-        </p>
-        <p>
-          列の型やシートのつなぎ方は
-          <Link to="/source" className="mx-1 text-accent hover:text-foreground">
-            使い方
-          </Link>
-          にあります。仕様の詳細は
+          仕様の詳細は
           <a href="https://github.com/shoichitoyama1976/toda-rugby-player-clips" target="_blank" rel="noreferrer" className="mx-1 text-accent hover:text-foreground">
             GitHub
           </a>
           の docs フォルダを参照してください。
         </p>
       </section>
+
       <section className="max-w-2xl space-y-4 text-sm leading-relaxed text-muted-foreground">
         <h2 className="font-display text-xl tracking-tight text-foreground">アクセスについて</h2>
         <p>
