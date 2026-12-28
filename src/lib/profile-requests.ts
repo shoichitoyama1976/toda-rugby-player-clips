@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { PLAYERS } from "@/data/players";
 import {
   formatProposed,
@@ -114,6 +115,13 @@ export const submitProfileRequest = createServerFn({ method: "POST" })
       .parse(data),
   )
   .handler(async ({ data }) => {
+    // Rate limit check
+    const ip = "global"; // Global rate limit
+    const limit = checkRateLimit(ip);
+    if (!limit.ok) {
+      return { ok: false as const, error: "リクエストが多すぎます。しばらく待ってから再試行してください。" };
+    }
+
     if (!isProfileFieldKey(data.fieldKey)) {
       return { ok: false as const, error: "その項目は扱えません。" };
     }
