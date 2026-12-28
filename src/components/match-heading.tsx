@@ -71,7 +71,7 @@ export function ReportLink({ href }: { href?: string }) {
       rel="noreferrer"
       className="inline-flex min-h-11 items-center text-sm text-accent hover:text-foreground"
     >
-      公式記録を開く
+      📋 公式記録を開く
     </a>
   );
 }
@@ -85,7 +85,7 @@ export function PressLink({ href }: { href?: string }) {
       rel="noreferrer"
       className="inline-flex min-h-11 items-center text-sm text-accent hover:text-foreground"
     >
-      リーグワン・マッチレポート（記者会見）
+      🎤 リーグワン・マッチレポート（記者会見）
     </a>
   );
 }
