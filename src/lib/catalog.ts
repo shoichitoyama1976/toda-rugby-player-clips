@@ -362,6 +362,7 @@ export type SheetMatch = {
   opponentScore?: number;
   side: "" | "ホーム" | "ビジター" | "中立";
   reportUrl: string;
+  pressUrl: string;
   highlightUrl: string;
   attendance?: string;
   weather?: string;
@@ -424,6 +425,7 @@ export function matchSheet(csv: string | null | undefined): Record<string, Sheet
       opponentScore: scoreNumber(pick(row, index, ["相手得点"])),
       side: matchSide(pick(row, index, ["ホームビジター", "ホーム／ビジター"])),
       reportUrl: httpUrl(pick(row, index, ["リーグワン公式試合レポート"])) ?? "",
+        pressUrl: httpUrl(pick(row, index, ["マッチレポート"])) ?? "",
       highlightUrl: httpUrl(pick(row, index, ["ハイライトURL", "ハイライト"])) ?? "",
       attendance: pick(row, index, ["来場者数", "観客数"]) || undefined,
       weather: pick(row, index, ["天気"]) || undefined,
@@ -573,6 +575,7 @@ export function buildSheetLineups(
         opponentScore: meta?.opponentScore,
         side: meta?.side || "",
         reportUrl: meta?.reportUrl || "",
+        pressUrl: meta?.pressUrl || "",
         highlightUrl: meta?.highlightUrl || "",
         attendance: (matchReports as Record<string, {attendance?: string}>)[id]?.attendance,
         weather: (matchReports as Record<string, {weather?: string}>)[id]?.weather,
@@ -615,6 +618,7 @@ export function buildSheetLineups(
       opponentScore: meta.opponentScore,
       side: meta.side || "",
       reportUrl: meta.reportUrl || "",
+      pressUrl: meta.pressUrl || "",
       slots: [],
     });
   }
