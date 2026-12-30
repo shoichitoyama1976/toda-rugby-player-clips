@@ -186,17 +186,47 @@ export function sportsEventJsonLd(origin: string, match: {
   opponent: string;
   venue?: string;
   kickoff?: string;
+  levinsScore?: number;
+  opponentScore?: number;
+  label?: string;
 }) {
   if (!origin) return null;
+
+  const hasScore = match.levinsScore != null && match.opponentScore != null;
+  const eventStatus = hasScore ? "https://schema.org/EventCompleted" : "https://schema.org/EventScheduled";
+
+  // Estimate endDate as startDate + 2 hours if kickoff is available
+  let endDate: string | undefined;
+  if (match.date && match.kickoff && match.kickoff !== "未定") {
+    const [hours, minutes] = match.kickoff.split(":").map(Number);
+    if (!isNaN(hours) && !isNaN(minutes)) {
+      const endHours = hours + 2;
+      endDate = `${match.date}T${String(endHours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:00+09:00`;
+    }
+  }
+
+  const startDate = match.kickoff && match.kickoff !== "未定"
+    ? `${match.date}T${match.kickoff}:00+09:00`
+    : match.date;
+
+  const description = hasScore
+    ? `${match.label || "リーグワン"} ${match.date} ヤクルトレビンズ戸田 ${match.levinsScore} - ${match.opponentScore} ${match.opponent}`
+    : `${match.label || "リーグワン"} ${match.date} ヤクルトレビンズ戸田 vs ${match.opponent}`;
+
   return {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     name: `ヤクルトレビンズ戸田 vs ${match.opponent}`,
-    startDate: match.date,
+    description,
+    startDate,
+    endDate,
+    eventStatus,
     url: `${origin}/matches/${match.id}`,
+    image: `${origin}/og.jpg`,
     location: match.venue ? { "@type": "Place", name: match.venue } : undefined,
     homeTeam: { "@type": "SportsTeam", name: "ヤクルトレビンズ戸田" },
     awayTeam: { "@type": "SportsTeam", name: match.opponent },
+    organizer: { "@type": "Organization", name: "ジャパンラグビーリーグワン", url: "https://league-one.jp" },
     sport: "Rugby",
   };
 }
