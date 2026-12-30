@@ -5,7 +5,8 @@ import { MatchHeading, ReportLink, PressLink } from "@/components/match-heading"
 import { MatchScore } from "@/components/match-score";
 import { teamLabel, teamLogo } from "@/lib/catalog";
 import { matchesAgainst, type SheetTeam } from "@/lib/catalog";
-import { SITE_NAME } from "@/lib/seo";
+import { SITE_NAME, sportsEventJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import { useCatalog } from "@/lib/use-catalog";
 import { HISTORICAL_LINEUPS } from "@/data/historical-lineups";
 
@@ -33,8 +34,24 @@ function MatchesPage() {
   const rising = sorted.filter((l) => l.label.includes("ライジング"));
   const preseason = sorted.filter((l) => !l.label.startsWith("リーグワン"));
 
+  // Generate JSON-LD for all matches
+  const allMatches = [...sorted, ...HISTORICAL_LINEUPS];
+  const eventsLd = allMatches.map((lineup) =>
+    sportsEventJsonLd("https://toda-rugby-player-clips.app", {
+      id: lineup.id,
+      date: lineup.date,
+      opponent: lineup.opponent,
+      venue: lineup.venue,
+      kickoff: lineup.kickoff,
+      levinsScore: lineup.levinsScore,
+      opponentScore: lineup.opponentScore,
+      label: lineup.label,
+    })
+  ).filter(Boolean);
+
   return (
     <div className="space-y-6">
+      {eventsLd.map((ld, i) => ld ? <JsonLd key={i} data={ld} /> : null)}
       <header className="max-w-2xl">
         <h1 className="font-display text-3xl tracking-tight">試合メンバー</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
