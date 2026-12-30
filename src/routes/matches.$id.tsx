@@ -63,6 +63,9 @@ function MatchPage() {
     opponent: lineup.opponent,
     venue: lineup.venue,
     kickoff: lineup.kickoff,
+    levinsScore: lineup.levinsScore,
+    opponentScore: lineup.opponentScore,
+    label: lineup.label,
   });
 
   return (
