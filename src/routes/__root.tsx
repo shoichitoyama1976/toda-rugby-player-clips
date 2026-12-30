@@ -1,4 +1,4 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, redirect } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SiteShell } from "@/components/site-shell";
@@ -10,6 +10,17 @@ import appCss from "../styles.css?url";
 const APP_NAME = "戸田ラグビー選手記事帖";
 
 export const Route = createRootRoute({
+  beforeLoad: ({ location }) => {
+    // Redirect trailing slashes to non-trailing versions (except root)
+    const path = location.pathname;
+    if (path.length > 1 && path.endsWith("/")) {
+      throw redirect({
+        to: path.slice(0, -1),
+        search: location.search,
+        statusCode: 301,
+      });
+    }
+  },
   loader: async () => {
     const [sheet, notices, origin] = await Promise.all([
       loadPublicSheet(),
