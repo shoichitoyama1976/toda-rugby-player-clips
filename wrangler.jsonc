@@ -1,5 +1,6 @@
 {
   "name": "toda-rugby-player-clips",
+  "workers_dev": false,
   "main": ".output/server/index.mjs",
   "compatibility_date": "2026-10-15",
   "compatibility_flags": ["nodejs_compat"],
